@@ -1,0 +1,10 @@
+.astro/
+.cloudflare/
+.emdash/
+.wrangler/
+brand/
+design/
+public/
+*.md
+pnpm-lock.yaml
+emdash-env.d.ts

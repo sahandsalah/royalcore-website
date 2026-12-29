@@ -1,0 +1,40 @@
+---
+interface Props {
+  tone: "ready" | "progress" | "info" | "neutral";
+}
+const { tone } = Astro.props;
+---
+
+<span class:list={["label", tone]}>
+  <slot />
+</span>
+
+<style>
+  .label {
+    display: inline-block;
+    justify-self: start;
+    padding: 0.1875rem 0.625rem;
+    border-radius: var(--corner-label);
+    font: 600 1rem / 1.5 var(--font-text);
+  }
+
+  .ready {
+    background: #e6f2e7;
+    color: #256b2f;
+  }
+
+  .progress {
+    background: #fbf0dc;
+    color: #7d4e00;
+  }
+
+  .info {
+    background: #e7eff9;
+    color: #275c9e;
+  }
+
+  .neutral {
+    background: #e8eeed;
+    color: var(--grey);
+  }
+</style>

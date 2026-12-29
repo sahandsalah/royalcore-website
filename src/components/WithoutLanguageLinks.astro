@@ -1,0 +1,8 @@
+---
+// EmDash writes English addresses without /en/ in its language links. Base.astro
+// writes the correct links, so the ones from EmDash are taken out here.
+const html = await Astro.slots.render("default");
+const cleaned = html.replace(/<link(?=[^>]*\shreflang=)[^>]*>\s*/g, "");
+---
+
+<Fragment set:html={cleaned} />

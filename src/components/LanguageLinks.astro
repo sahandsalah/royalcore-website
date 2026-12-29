@@ -1,0 +1,72 @@
+---
+import { LOCALES, LOCALE_INFO, localePath, type Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  /** Current page without its language. */
+  path: string;
+}
+const { locale, path } = Astro.props;
+---
+
+<nav class="languages" aria-label={WORDS[locale].language}>
+  <ul class="list">
+    {LOCALES.map((code) => (
+      <li>
+        <a
+          href={localePath(code, path)}
+          lang={code}
+          hreflang={code}
+          data-locale={code}
+          aria-current={code === locale ? "true" : undefined}
+        >
+          {LOCALE_INFO[code].name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  import { LOCALE_COOKIE } from "../i18n/config";
+
+  // Only a deliberate choice is remembered.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    "[data-locale]",
+  )) {
+    link.addEventListener("click", () => {
+      const secure = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `${LOCALE_COOKIE}=${link.dataset.locale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    });
+  }
+</script>
+
+<style>
+  .list {
+    display: flex;
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a[aria-current] {
+    color: var(--teal-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--teal);
+    text-decoration-thickness: 2px;
+  }
+</style>

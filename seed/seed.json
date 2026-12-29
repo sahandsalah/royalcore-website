@@ -1,0 +1,615 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "ROYALCORE",
+    "description": "Content types of the ROYALCORE website. No content.",
+    "author": "ROYALCORE"
+  },
+  "settings": {
+    "title": "ROYALCORE",
+    "tagline": "Strong core. Fast forward."
+  },
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/{slug}",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder, not real content",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "services",
+      "label": "Services",
+      "labelSingular": "Service",
+      "urlPattern": "/services/{slug}",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "benefits",
+          "label": "Benefits",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "text",
+                "label": "Benefit",
+                "type": "string",
+                "required": true
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "steps",
+          "label": "Work steps",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Step",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "Explanation",
+                "type": "text"
+              }
+            ],
+            "maxItems": 8
+          }
+        },
+        {
+          "slug": "image",
+          "label": "Picture",
+          "type": "image",
+          "translatable": false
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": 0
+        },
+        {
+          "slug": "featured",
+          "label": "Show on homepage",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder, not real content",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "industries",
+      "label": "Industries",
+      "labelSingular": "Industry",
+      "supports": ["drafts", "revisions", "search"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "needs",
+          "label": "Example needs",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "text",
+                "label": "Need",
+                "type": "string",
+                "required": true
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": 0
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder, not real content",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "products",
+      "label": "Products",
+      "labelSingular": "Product",
+      "urlPattern": "/products/{slug}",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Name",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "features",
+          "label": "Features",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Feature",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "Explanation",
+                "type": "text"
+              }
+            ],
+            "maxItems": 30
+          }
+        },
+        {
+          "slug": "audience",
+          "label": "Who it is for",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "product_status",
+          "label": "Product status",
+          "type": "select",
+          "required": true,
+          "translatable": false,
+          "validation": {
+            "options": ["under_development", "ready"]
+          },
+          "defaultValue": "under_development",
+          "indexed": true
+        },
+        {
+          "slug": "gallery",
+          "label": "Pictures",
+          "type": "repeater",
+          "translatable": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Picture",
+                "type": "image",
+                "required": true
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "demo_url",
+          "label": "Demo link",
+          "type": "url",
+          "translatable": false
+        },
+        {
+          "slug": "price_plans",
+          "label": "Price plans",
+          "type": "repeater",
+          "translatable": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "plan_key",
+                "label": "Permanent name, for example standard-monthly",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "type",
+                "label": "Type",
+                "type": "select",
+                "required": true,
+                "options": ["monthly", "annual", "one_payment", "contact"]
+              },
+              {
+                "slug": "price_usd",
+                "label": "Price in US cents",
+                "type": "integer"
+              },
+              {
+                "slug": "price_iqd",
+                "label": "Price in Iraqi dinars",
+                "type": "integer"
+              },
+              {
+                "slug": "approved",
+                "label": "Price approved",
+                "type": "boolean"
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "industries",
+          "label": "Industries",
+          "type": "reference",
+          "translatable": false,
+          "validation": {
+            "targetCollection": "industries",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": 0
+        },
+        {
+          "slug": "featured",
+          "label": "Show on homepage",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder, not real content",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "label": "Projects",
+      "labelSingular": "Project",
+      "urlPattern": "/projects/{slug}",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "challenge",
+          "label": "Case study: challenge",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "solution",
+          "label": "Case study: solution",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "result",
+          "label": "Case study: result",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "project_status",
+          "label": "Project status",
+          "type": "select",
+          "required": true,
+          "translatable": false,
+          "validation": {
+            "options": ["under_development", "completed"]
+          },
+          "defaultValue": "under_development",
+          "indexed": true
+        },
+        {
+          "slug": "client_name",
+          "label": "Client name",
+          "type": "string",
+          "translatable": false
+        },
+        {
+          "slug": "client_permission",
+          "label": "The client agreed to be named",
+          "type": "boolean",
+          "translatable": false,
+          "defaultValue": false
+        },
+        {
+          "slug": "gallery",
+          "label": "Pictures",
+          "type": "repeater",
+          "translatable": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Picture",
+                "type": "image",
+                "required": true
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "year",
+          "label": "Year",
+          "type": "integer",
+          "translatable": false,
+          "validation": {
+            "min": 2000,
+            "max": 2100
+          }
+        },
+        {
+          "slug": "services",
+          "label": "Services",
+          "type": "reference",
+          "translatable": false,
+          "validation": {
+            "targetCollection": "services",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "industries",
+          "label": "Industries",
+          "type": "reference",
+          "translatable": false,
+          "validation": {
+            "targetCollection": "industries",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": 0
+        },
+        {
+          "slug": "featured",
+          "label": "Show on homepage",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder, not real content",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "articles",
+      "label": "Articles",
+      "labelSingular": "Article",
+      "urlPattern": "/insights/{slug}",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "body",
+          "label": "Text",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "cover",
+          "label": "Cover picture",
+          "type": "image",
+          "translatable": false
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder, not real content",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "faqs",
+      "label": "Questions",
+      "labelSingular": "Question",
+      "supports": ["drafts", "revisions", "search"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Question",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "answer",
+          "label": "Answer",
+          "type": "portableText",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "topic",
+          "label": "Topic",
+          "type": "string",
+          "translatable": false,
+          "indexed": true
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": 0
+        },
+        {
+          "slug": "featured",
+          "label": "Show on homepage",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder, not real content",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": true,
+      "collections": ["articles"],
+      "terms": []
+    },
+    {
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "hierarchical": false,
+      "collections": ["articles"],
+      "terms": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "local-database",
+  "compatibility_date": "2026-02-24",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "local",
+      "database_id": "DB-royalcore-website-test",
+      "migrations_dir": "."
+    }
+  ]
+}

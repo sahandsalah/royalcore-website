@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.astro/
+.cloudflare/
+.wrangler/
+.emdash/
+*.db
+*.db-*
+uploads/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+# Secrets. Only the example without values is kept.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*

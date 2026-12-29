@@ -1,0 +1,54 @@
+---
+import { PortableText } from "emdash/ui";
+import type { loadPage } from "../content/load-page";
+import { localePath, type Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import Button from "./Button.astro";
+import NotFound from "./NotFound.astro";
+
+interface Props {
+  locale: Locale;
+  result: Awaited<ReturnType<typeof loadPage>>;
+}
+const { locale, result } = Astro.props;
+const words = WORDS[locale];
+---
+
+{result.state === "missing" && <NotFound locale={locale} />}
+{result.state === "untranslated" && (
+  <Base locale={locale} title={words.untranslated} noindex>
+    <div class="wrap section stack">
+      <h1>{words.untranslated}</h1>
+      <div>
+        <Button href={localePath("en", result.slug)}>
+          {words.readEnglish}
+        </Button>
+      </div>
+    </div>
+  </Base>
+)}
+{result.state === "found" && (
+  <Base
+    locale={locale}
+    title={result.entry.data.title}
+    available={result.available}
+    content={{
+      collection: "pages",
+      id: result.entry.data.id,
+      slug: result.slug,
+    }}
+  >
+    <article class="wrap section stack">
+      <h1 {...result.entry.edit.title}>{result.entry.data.title}</h1>
+      <PortableText value={result.entry.data.content} />
+    </article>
+  </Base>
+)}
+
+<style>
+  .stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import { env } from "cloudflare:workers";
+import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import StatusLabel from "../components/StatusLabel.astro";
+import Base from "../layouts/Base.astro";
+
+// For checking the building blocks. The live website does not show it.
+if ((env as { SITE_MODE?: string }).SITE_MODE === "live") {
+  return Astro.rewrite("/404");
+}
+---
+
+<Base locale="en" title="Design system" noindex>
+  <div class="wrap section stack">
+    <h1>Design system</h1>
+    <p class="intro">Building blocks from DESIGN_SYSTEM.md.</p>
+    <h2>Buttons</h2>
+    <div class="row">
+      <Button>Request a demo</Button>
+      <Button kind="second">See our services</Button>
+      <Button disabled>Not available</Button>
+    </div>
+    <h2>Status labels</h2>
+    <div class="row">
+      <StatusLabel tone="ready">Ready to use</StatusLabel>
+      <StatusLabel tone="progress">Under development</StatusLabel>
+      <StatusLabel tone="info">Example</StatusLabel>
+      <StatusLabel tone="neutral">Closed</StatusLabel>
+    </div>
+    <h2>Cards</h2>
+    <div class="cards">
+      <Card title="Card title">
+        <p>One sentence about this item.</p>
+      </Card>
+      <Card title="Card title">
+        <p>One sentence about this item.</p>
+      </Card>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+  }
+</style>

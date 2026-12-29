@@ -1,0 +1,90 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/sora";
+import "@fontsource-variable/vazirmatn";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import WithoutLanguageLinks from "../components/WithoutLanguageLinks.astro";
+import {
+  LOCALE_INFO,
+  LOCALES,
+  localePath,
+  splitPath,
+  type Locale,
+} from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string | null;
+  /** Languages this page is published in. */
+  available?: readonly Locale[];
+  noindex?: boolean;
+  content?: { collection: string; id: string; slug?: string | null };
+}
+
+const {
+  locale,
+  title,
+  description,
+  available = LOCALES,
+  noindex = false,
+  content,
+} = Astro.props;
+
+const words = WORDS[locale];
+const path = splitPath(Astro.url.pathname).path;
+const address = (code: Locale) =>
+  new URL(localePath(code, path), Astro.url).href;
+const fullTitle = title.includes("ROYALCORE") ? title : `${title} | ROYALCORE`;
+
+const page = createPublicPageContext({
+  Astro,
+  kind: content ? "content" : "custom",
+  pageType: "website",
+  title: fullTitle,
+  pageTitle: title,
+  description,
+  canonical: address(locale),
+  content,
+  siteName: "ROYALCORE",
+});
+---
+
+<!doctype html>
+<html lang={locale} dir={LOCALE_INFO[locale].dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <link rel="icon" href="/royalcore-mark-color.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex &&
+      available.map((code) => (
+        <link rel="alternate" hreflang={code} href={address(code)} />
+      ))}
+    {!noindex && available.includes("en") && (
+      <link rel="alternate" hreflang="x-default" href={address("en")} />
+    )}
+    <WithoutLanguageLinks>
+      <EmDashHead page={page} />
+    </WithoutLanguageLinks>
+  </head>
+  <body>
+    <EmDashBodyStart page={page} />
+    <a class="skip" href="#content">
+      {words.skip}
+    </a>
+    <Header locale={locale} path={path} />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <EmDashBodyEnd page={page} />
+  </body>
+</html>

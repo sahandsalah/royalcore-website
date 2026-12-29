@@ -1,0 +1,29 @@
+---
+import { localePath, type Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import Button from "./Button.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const words = WORDS[locale];
+---
+
+<Base locale={locale} title={words.notFoundTitle} noindex>
+  <div class="wrap section stack">
+    <h1>{words.notFoundTitle}</h1>
+    <p class="intro">{words.notFoundText}</p>
+    <div>
+      <Button href={localePath(locale)}>{words.backHome}</Button>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+</style>

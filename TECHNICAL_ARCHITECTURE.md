@@ -1,6 +1,6 @@
 # ROYALCORE Website: Technical Architecture
 
-Phase 5 document. Version 1, 29 December 2026. **Waiting for approval.**
+Phase 5 document. Version 1, 29 December 2026. **Approved 29 December 2026.**
 
 No website code has been written. Prices and limits were read on 29 December 2026 and are listed with their sources in section 14.
 

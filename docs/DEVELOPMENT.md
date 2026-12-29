@@ -1,0 +1,56 @@
+# Development guide
+
+## Standards
+
+- TypeScript in strict mode. Prettier decides the formatting.
+- Prefer the platform and EmDash's own functions before adding a package. Package versions are exact.
+- Colors, sizes and fonts come from `src/styles/tokens.css`. Do not write them directly in a component.
+- Use logical CSS (`margin-inline`, `inset-inline-start`), so right-to-left pages need no separate styles.
+- Browser scripts go in files, not in the page. The security policy blocks inline scripts.
+- Never invent clients, numbers, prices or reviews. Mark sample content with `is_placeholder`.
+- Every change to behavior comes with a test. Commit messages say what changed and why.
+
+## Languages
+
+- Visitors see `/en/…`, `/ar/…` and `/ckb/…`. `src/i18n/routing.ts` decides every redirect.
+- Inside Astro, English has no prefix. A prefix breaks the admin area. Keep it this way.
+- Do not add an Astro `fallback`. It shows English text on Arabic and Kurdish addresses.
+- Fixed words (menus, buttons) are in `src/i18n/ui.ts`, always in all three languages.
+- A page that is not published in a language offers a link to the English page.
+
+## Content types and database
+
+- `seed/seed.json` defines the content types. EmDash reads it only once, when the database is empty. After that, change a type in the admin area and copy the change to this file.
+- `migrations/` holds ROYALCORE's own tables (`rc_…`). Never edit a file that has already run. Add the next number.
+- EmDash updates its own tables by itself.
+- `migrations/local.wrangler.json` only connects the migration tool to the database on this computer.
+
+## Test website and live website
+
+| | Test | Live |
+|---|---|---|
+| Build | `pnpm build:test` | `pnpm build` |
+| Name on Cloudflare | `royalcore-website-test` | `royalcore-website` |
+| Who can open it | Only someone with the key | Everyone |
+| Search engines | Blocked | Allowed |
+
+Each has its own database and pictures. Other projects in the same Cloudflare account are not touched.
+
+The test lock (`src/test-lock.ts`) stays closed when no key is set. This also protects the setup page, where the first visitor becomes the administrator.
+
+**The live website must not be deployed before its administrator exists.** The setup page of an empty live website is open to everyone. The safe order is part of Phase 10.
+
+## Deploying
+
+Nothing deploys automatically. Deployment needs the owner's permission each time.
+
+1. All checks pass.
+2. Set the secrets on Cloudflare: `TEST_ACCESS_KEY` (test only) and `EMDASH_ENCRYPTION_KEY`.
+3. Build, then `pnpm exec cf deploy --prebuilt --mode test`.
+4. Apply the migrations: `pnpm exec cf d1 migrations apply <database ID>`.
+
+These steps have not been run on a real account yet.
+
+## Package security
+
+`pnpm audit` must report nothing. The `overrides` in `package.json` replace old versions of `css-select`, `css-what`, `domutils` and `parse5` that other packages still ask for. Remove an override when its parent package updates.

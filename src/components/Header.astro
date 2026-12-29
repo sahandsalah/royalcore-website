@@ -1,0 +1,76 @@
+---
+import { getMenu } from "emdash";
+import { localePath, type Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import LanguageLinks from "./LanguageLinks.astro";
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const menu = await getMenu("primary", { locale });
+const items = menu?.locale === locale ? menu.items : [];
+---
+
+<header class="header">
+  <div class="wrap row">
+    <a class="logo" href={localePath(locale)}>
+      <img
+        src="/royalcore-wordmark-color.svg"
+        alt="ROYALCORE"
+        width="160"
+        height="26"
+      />
+    </a>
+    {items.length > 0 && (
+      <nav aria-label={WORDS[locale].menu}>
+        <ul class="menu">
+          {items.map((item) => (
+            <li>
+              <a href={item.url}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <LanguageLinks locale={locale} path={path} />
+  </div>
+</header>
+
+<style>
+  .header {
+    background: var(--tint);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    min-height: 5.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .logo {
+    margin-inline-end: auto;
+    padding-block: 0.75rem;
+  }
+
+  .logo img {
+    width: 10rem;
+    height: auto;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  .menu a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+  }
+</style>

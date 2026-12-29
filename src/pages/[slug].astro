@@ -1,0 +1,15 @@
+---
+import ContentPage from "../components/ContentPage.astro";
+import HomePage from "../components/HomePage.astro";
+import { loadPage } from "../content/load-page";
+import { isLocale } from "../i18n/config";
+
+// "/ar/" and "/ckb/" arrive here too: they are the homepages of those languages.
+const { slug } = Astro.params;
+const home = isLocale(slug) ? slug : null;
+const result = home ? null : await loadPage("en", slug);
+if (result && result.state !== "found") Astro.response.status = 404;
+---
+
+{home && <HomePage locale={home} />}
+{result && <ContentPage locale="en" result={result} />}

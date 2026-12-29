@@ -1,0 +1,66 @@
+{
+  "name": "royalcore-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "emdash": {
+    "seed": "seed/seed.json"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:test": "astro build --mode test",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "lint": "prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e:build": "RC_STATE_DIR=.cloudflare/e2e-state astro build --mode test",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --persist-to .cloudflare/state -c migrations/local.wrangler.json"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "15.0.1",
+    "@astrojs/react": "7.1.11",
+    "@emdash-cms/cloudflare": "1.8.0",
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/sora": "6.0.1",
+    "@fontsource-variable/vazirmatn": "6.0.1",
+    "astro": "7.5.4",
+    "emdash": "1.8.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@cloudflare/workers-types": "5.20261225.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "cf": "1.4.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ],
+    "overrides": {
+      "svgo>css-select": "7.0.0",
+      "svgo>css-what": "8.1.0",
+      "css-select>css-what": "8.1.0",
+      "css-select>domutils": "4.1.0",
+      "@emdash-cms/gutenberg-to-portable-text>parse5": "8.1.1",
+      "htmlparser2>domutils": "4.1.0"
+    }
+  }
+}

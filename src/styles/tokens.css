@@ -1,0 +1,50 @@
+/* Values from BRAND_GUIDELINES.md and DESIGN_SYSTEM.md. */
+:root {
+  --teal: #00827a;
+  --teal-dark: #005b55;
+  --tint: #eef5f3;
+  --ink: #14211f;
+  --grey: #51625f;
+  --field: #6e817e;
+  --line: #d3e0de;
+  --night: #0a1210;
+  --mint: #a6e3da;
+  --white: #ffffff;
+
+  --font-title: "Sora Variable", "Vazirmatn Variable", sans-serif;
+  --font-text: "Inter Variable", "Vazirmatn Variable", sans-serif;
+
+  --title-page: clamp(2.125rem, 4.4vw, 3.5rem);
+  --title-section: clamp(1.75rem, 3vw, 2.25rem);
+  --title-card: clamp(1.3125rem, 1.8vw, 1.5rem);
+  --text-intro: clamp(1.125rem, 1.5vw, 1.25rem);
+  --text: 1.0625rem;
+  --text-small: 1rem;
+
+  --corner-top: clamp(2rem, 3.4vw, 3rem);
+  --corner-card: 1.5rem;
+  --corner-field: 0.875rem;
+  --corner-label: 0.25rem;
+
+  --side: 1.25rem;
+  --section: 4.5rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text: 1.125rem;
+    --side: 2.5rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  :root {
+    --side: 4rem;
+    --section: 8rem;
+  }
+}
+
+/* The first font wins, so letters shared by both languages match the text. */
+[dir="rtl"] {
+  --font-title: "Vazirmatn Variable", "Sora Variable", sans-serif;
+}

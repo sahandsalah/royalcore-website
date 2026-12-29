@@ -1,6 +1,6 @@
 # ROYALCORE Website: Database Design
 
-Phase 5 document. Version 1, 29 December 2026. **Waiting for approval.** Nothing has been created yet.
+Phase 5 document. Version 1, 29 December 2026. **Approved 29 December 2026.** Nothing has been created yet.
 
 Database: Cloudflare D1 (SQLite). See `TECHNICAL_ARCHITECTURE.md`.
 

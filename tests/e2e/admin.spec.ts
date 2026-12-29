@@ -179,7 +179,7 @@ test("an editor edits content but not users or settings", async ({
   }
 });
 
-test("pictures can be uploaded, other files are refused", async () => {
+test("pictures are stored, shown and deleted, other files are refused", async () => {
   const upload = (name: string, type: string, base64: string) =>
     owner.evaluate(
       async ({ name, type, base64 }) => {
@@ -191,16 +191,28 @@ test("pictures can be uploaded, other files are refused", async () => {
           headers: { "X-EmDash-Request": "1" },
           body: form,
         });
-        return response.status;
+        const json: any = await response.json();
+        return { status: response.status, item: json.data?.item };
       },
       { name, type, base64 },
     );
   const png =
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
-  expect(await upload("dot.png", "image/png", png)).toBe(201);
+  const { status, item } = await upload("dot.png", "image/png", png);
+  expect(status).toBe(201);
+
+  const address = `/_emdash/api/media/file/${item.storageKey}`;
+  const shown = await owner.request.get(address);
+  expect(shown.status()).toBe(200);
+  expect(shown.headers()["content-type"]).toBe("image/png");
+  expect((await shown.body()).toString("base64")).toBe(png);
+
+  expect((await api(owner, "DELETE", `/media/${item.id}`)).status).toBe(200);
+  expect((await owner.request.get(address)).status()).toBe(404);
+
   const harmful = Buffer.from("<script>alert(1)</script>").toString("base64");
-  expect(await upload("a.svg", "image/svg+xml", harmful)).toBe(400);
-  expect(await upload("a.html", "text/html", harmful)).toBe(400);
+  expect((await upload("a.svg", "image/svg+xml", harmful)).status).toBe(400);
+  expect((await upload("a.html", "text/html", harmful)).status).toBe(400);
 });
 
 test("strangers cannot create an account", async ({ browser }) => {

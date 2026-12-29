@@ -49,7 +49,11 @@ Nothing deploys automatically. Deployment needs the owner's permission each time
 3. Build, then `pnpm exec cf deploy --prebuilt --mode test`.
 4. Apply the migrations: `pnpm exec cf d1 migrations apply <database ID>`.
 
-These steps have not been run on a real account yet.
+Step 3 does not work from the Claude cloud session: its proxy replaces the short-lived key that Cloudflare gives for uploading design files. The test of 29 December 2026 therefore kept those files in a temporary KV store (`royalcore-website-test-static-temporary`). Choose a permanent method, for example GitHub Actions, before launch.
+
+## Pictures
+
+`src/storage/kv.ts` keeps uploaded files in Workers KV: 25 MiB per file, 1 GB and 1,000 changes a day on the free plan. To move to R2, use `r2({ binding: "MEDIA" })` in `astro.config.mjs`, change the binding in `cloudflare.config.ts` and copy the files.
 
 ## Package security
 

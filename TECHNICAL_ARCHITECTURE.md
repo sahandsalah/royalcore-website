@@ -11,7 +11,7 @@ No website code has been written. Prices and limits were read on 29 December 202
 | Website (frontend and backend) | **Astro 7**, written in TypeScript |
 | Admin area (CMS) | **EmDash 1.8**, with small ROYALCORE additions |
 | Database | **Cloudflare D1** (SQLite) |
-| Pictures and files | **Cloudflare R2** |
+| Pictures and files | **Cloudflare Workers KV** (changed in Phase 6, because R2 asks for a payment card) |
 | Hosting | **Cloudflare Workers** |
 | Login | **Passkeys**: fingerprint, face or device PIN. No password |
 | Spam protection | **Cloudflare Turnstile** |
@@ -22,7 +22,7 @@ Expected cost: **0 US dollars a month to start**, or **5 US dollars a month** if
 Two points need care:
 
 1. **EmDash is young.** Its first version appeared in April 2026. Section 3 says why it is still recommended, and section 12 says what protects the project.
-2. **The free plan is not proven yet for this website.** It can only be tested on a real Cloudflare account. That test is the first step of Phase 6.
+2. **The free plan works, but with little room.** Section 15 has the results of the test on the real Cloudflare account.
 
 ## 2. What the choice must satisfy
 
@@ -86,7 +86,7 @@ Visitor or owner
       |
 Cloudflare Workers: website pages, contact form, admin area
       |                      |
-D1: texts, prices,       R2: pictures,
+D1: texts, prices,       KV: pictures,
 inquiries, users         database backups
 ```
 
@@ -190,20 +190,20 @@ Editing text or prices in the admin area needs none of these steps.
 |---|---|---|
 | Cloudflare Workers | $0: 100,000 requests a day, 10 ms processing each | $5 a month: 10 million requests included |
 | Database D1 | $0: 500 MB per database | Included in the $5 plan, then by use |
-| Pictures R2 | $0: 10 GB | $0.0185 per GB a month from 1 January 2027 |
+| Pictures KV | $0: 1 GB, 25 MB per file | Included in the $5 plan, then by use. R2 is the choice for many pictures |
 | Picture resizing | $0: 5,000 versions a month | $0.50 per 1,000 more |
 | Turnstile, email to the owner | $0 | $0 |
 | Astro, EmDash | $0 | $0 |
 | Domain | Not needed for testing | Yearly price, shown before purchase |
 
-**Possible obstacle:** Cloudflare asks for a checkout step to switch on R2. Some guides say it may ask for a payment card, even at $0. Cloudflare's own pages read for this document do not settle it. If a card is required, work stops and you decide. No card is entered and nothing is paid without your approval.
+**R2 asked for a payment card** on 29 December 2026. The owner chose Workers KV instead, which needs no card.
 
 ## 12. Main risks
 
 | Risk | Plan |
 |---|---|
-| The free plan is too small | Test first in Phase 6. Then choose: reduce the work per page, or pay $5 a month |
-| R2 needs a card | You decide. The alternative is another free Cloudflare store, with a small part written by us and tested first |
+| The free plan is too small | Measured in Phase 6, measured again in Phases 8 and 9. Then choose: reduce the work per page, or pay $5 a month |
+| Pictures outgrow KV | Move them to R2. One setting changes and the files are copied once |
 | EmDash changes or stops | Fixed versions, updates tested first, content exportable, and it runs outside Cloudflare |
 | EmDash cannot do something important | Phase 6 stops and option B is presented again before the admin area is built |
 
@@ -231,3 +231,18 @@ Read on 29 December 2026.
 - Hetzner: [price change](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), [2026 review with prices](https://www.bitdoze.com/hetzner-cloud-cost-optimized-plans/)
 - Supabase free plan: [comparison written by its competitor Neon](https://neon.com/guides/neon-vs-supabase-free-plan)
 - R2 payment card: [third-party guide](https://tech-insider.org/how-to-set-up-cloudflare-r2-2026/)
+
+## 15. Free plan test, 29 December 2026
+
+The foundation ran as a locked test website on the owner's Cloudflare account. The free limit is 10 ms of processing per visit.
+
+| Measured | Result |
+|---|---|
+| 415 page visits in 45 seconds | All answered. None was stopped by a limit |
+| Simple page, steady visits | 2 to 3 ms (median) |
+| Page with content from the admin area, steady visits | 8 to 9 ms (median). About 1 in 6 took more than 10 ms and still worked |
+| First visit after a quiet time | Up to 163 ms of processing, and 1 to 5 seconds of waiting |
+| Admin actions | Often 10 to 40 ms, publishing up to 169 ms. All worked |
+| Sign-in, roles, languages, publishing, pictures | The same browser tests passed on Cloudflare |
+
+**Conclusion:** the free plan is enough to build and test. It is not certain that it is enough for the finished website: Cloudflare may stop visits that are often over 10 ms, and the real pages will do more work. The live website can also keep ready copies of pages, which the test website does not. The finished pages are measured again before launch. The $5 plan removes this limit.

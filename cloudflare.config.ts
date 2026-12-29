@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
       env: {
         SITE_MODE: bindings.text(live ? "live" : "test"),
         DB: bindings.d1({ name }),
-        MEDIA: bindings.r2({ name: `${name}-media` }),
+        MEDIA: bindings.kv(),
         EMDASH_ROOMS: bindings.durableObject({
           worker: name,
           exportName: "EmDashRoom",

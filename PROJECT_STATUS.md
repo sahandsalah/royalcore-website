@@ -3,7 +3,7 @@
 Updated: 29 December 2026
 
 **Current phase:** Phase 6, Development Foundation
-**Status:** Foundation built and tested. The test on the real Cloudflare account is waiting for the owner
+**Status:** Finished and tested, waiting for approval
 **Next phase:** Phase 7, admin area (starts only after Phase 6 is approved)
 
 ## Phases
@@ -16,7 +16,7 @@ Updated: 29 December 2026
 | 3. Brand identity and design system | Approved 29 December 2026 |
 | 4. UI/UX design and prototypes | Approved 29 December 2026 |
 | 5. Technical architecture | Approved 29 December 2026 |
-| 6. Development foundation | In progress: the Cloudflare test is left |
+| 6. Development foundation | Waiting for approval |
 | 7 to 10 | Not started |
 
 ## Completed work
@@ -30,6 +30,7 @@ Updated: 29 December 2026
 - Designed the pages and wrote `PAGE_DESIGNS.md` (Phase 4). The preview is in `design/page-designs/`.
 - Compared five technology options, tried the recommended one outside the repository, and wrote `TECHNICAL_ARCHITECTURE.md` and `DATABASE.md` (Phase 5).
 - Built the foundation (Phase 6): application, three languages, design parts, content types, database tables, sign-in, test lock, automatic checks, `README.md` and `docs/DEVELOPMENT.md`.
+- Tested the foundation on the real Cloudflare account, as a locked test website. The results are in `TECHNICAL_ARCHITECTURE.md`, section 15.
 - Removed all known security reports in the packages used (14 before, 0 now).
 
 ## Approved decisions
@@ -53,16 +54,18 @@ Updated: 29 December 2026
 | The homepage scene and the file that creates it are kept in the repository | 29 December 2026 |
 | The page designs, version 2, are approved | 29 December 2026 |
 | The technical architecture and database design are approved, including sign-in with a passkey instead of a password | 29 December 2026 |
+| Pictures are stored in Cloudflare KV instead of R2, because R2 asks for a payment card | 29 December 2026 |
+| A locked test website may run on Cloudflare | 29 December 2026 |
 
 ## Pending approvals
 
-- Switching on picture storage (R2) in Cloudflare. Only the owner can do this. If Cloudflare asks for a payment card, stop and decide first
-- Putting a locked test website on Cloudflare, to measure the free plan
-- Phase 6, after that test
+- Phase 6: the development foundation
 
 ## Known issues
 
-- The free Cloudflare plan has not been tested with this website. R2 is not switched on in the account, so the test could not start.
+- The free Cloudflare plan works, but content pages are close to its limit. The finished pages are measured again before launch.
+- The first visit after a quiet time takes 1 to 5 seconds on the test website.
+- Updating the website on Cloudflare still needs a permanent method. The test used a temporary one. This is needed before launch.
 - Only Chromium was tested. Safari, Firefox and real phones are not tested yet.
 - The Arabic and Kurdish fixed words need a check by a native reader.
 - The proposed admin area has no Sorani Kurdish screens. It can be used in English or Arabic. Website content in Kurdish works.

@@ -2,23 +2,25 @@
 
 Updated: 29 December 2026
 
-**Current phase:** Phase 1, Business Discovery and Requirements
+**Current phase:** Phase 2, Sitemap and Website Strategy
 **Status:** Written, waiting for approval
-**Next phase:** Phase 2, Sitemap and Website Strategy (starts only after Phase 1 is approved)
+**Next phase:** Phase 3, Brand Identity and Design System (starts only after Phase 2 is approved)
 
 ## Phases
 
 | Phase | Status |
 |---|---|
 | 0. Project initialization | Approved 29 December 2026 |
-| 1. Business discovery and requirements | Waiting for approval |
-| 2 to 10 | Not started |
+| 1. Business discovery and requirements | Approved 29 December 2026 |
+| 2. Sitemap and website strategy | Waiting for approval |
+| 3 to 10 | Not started |
 
 ## Completed work
 
 - Checked the GitHub project, the logo files and the Figma link (Phase 0).
 - Added the 16 official logo files, unchanged, in `brand/logo/`.
-- Wrote `PROJECT_REQUIREMENTS.md` (Phase 1, not approved yet).
+- Wrote `PROJECT_REQUIREMENTS.md` (Phase 1).
+- Wrote `PROJECT_SITEMAP.md` (Phase 2, not approved yet).
 
 ## Approved decisions
 
@@ -32,17 +34,18 @@ Updated: 29 December 2026
 | Products can also be sold for one payment, besides monthly, annual and contact-based pricing. This adds to section 5.4 of the brief | 29 December 2026 |
 | Prices can be in US dollars, Iraqi dinars or both | 29 December 2026 |
 | The owner is the only administrator at the start | 29 December 2026 |
+| Everything marked as a proposal in `PROJECT_REQUIREMENTS.md` is now a requirement | 29 December 2026 |
 
 ## Pending approvals
 
-- Phase 1: `PROJECT_REQUIREMENTS.md`
+- Phase 2: `PROJECT_SITEMAP.md`, including the choices S1, S2 and S3
 
 ## Known issues
 
 - **The Figma design has not been inspected.** Figma refuses automatic access. Screenshots or a PDF are needed before Phase 3.
 - The brand guide names purple as the main color. The brief asks for teal on the website. The brief is followed and the logo is not recolored.
 - The brand fonts (Sora and Inter files) have no Arabic or Kurdish letters. A matching font is chosen in Phase 3.
-- Business information is missing. The list is in `PROJECT_REQUIREMENTS.md`, section 6.
+- Business information is missing. The list is in `PROJECT_REQUIREMENTS.md`, section 6, and `PROJECT_SITEMAP.md`, section 9.
 
 ---
 

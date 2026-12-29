@@ -1,6 +1,6 @@
 # ROYALCORE Website: Requirements
 
-Phase 1 document. Version 1, 29 December 2026. **Waiting for approval.**
+Phase 1 document. Version 1, 29 December 2026. **Approved 29 December 2026.**
 
 This document says what the website must do and why. How it looks is decided in Phases 3 and 4. The technology is decided in Phase 5.
 

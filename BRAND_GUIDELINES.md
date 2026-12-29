@@ -1,6 +1,6 @@
 # ROYALCORE Website: Brand Guidelines
 
-Phase 3 document. Version 1, 29 December 2026. **Waiting for approval.**
+Phase 3 document. Version 2, 29 December 2026. **Waiting for approval.**
 
 These rules are for the website. The separate brand guide PDF (26 December 2026) still applies to the logo and to printed material. Where the two differ on website colors, this document wins, because the approved brief asks for teal.
 
@@ -21,31 +21,27 @@ Files: `brand/logo/`. Use them exactly as supplied.
 - The logo stays the same in Arabic and Kurdish. It is never mirrored or translated.
 - The purple in the logo is not used anywhere else on the website.
 
-## 2. Teal: three options
+## 2. Style and teal
 
-| Option | Teal | Dark teal | White text on teal |
-|---|---|---|---|
-| **A. Deep teal (recommended)** | `#0A6A6C` | `#07494B` | 6.4 : 1 |
-| B. Bright teal | `#00827A` | `#005B55` | 4.7 : 1 |
-| C. Blue teal | `#10677F` | `#0B4757` | 6.4 : 1 |
+The owner chose **bright teal** and the **soft and friendly** style on 29 December 2026.
 
-Normal text needs at least 4.5 : 1. Option A is recommended because it is calm, clearly teal beside the purple in the logo, and easy to read.
+Options considered and not chosen: deep teal `#0A6A6C`, blue teal `#10677F`; the styles "big and open" and "strong color".
 
-## 3. Palette (with option A)
+## 3. Palette
 
 | Name | HEX | Use |
 |---|---|---|
-| Deep teal | `#0A6A6C` | Main buttons, links, active menu item |
-| Dark teal | `#07494B` | Button when hovered or pressed |
-| Light teal | `#E3F0EF` | One highlighted area on a page, at most |
-| Charcoal | `#182022` | Headings and text |
-| Grey | `#566164` | Secondary text |
-| Control grey | `#7C888B` | Borders of form fields |
-| Line grey | `#D8DFE0` | Card borders and dividing lines |
-| Light grey | `#F4F7F7` | Background of alternate sections |
-| White | `#FFFFFF` | Main background |
+| Bright teal | `#00827A` | Main buttons, border of second buttons, the final call to action |
+| Dark teal | `#005B55` | Links, text on second buttons, active menu item, button when hovered or pressed |
+| Light teal | `#E2F5F2` | Top area of pages, and cards on white |
+| White | `#FFFFFF` | Main background, and cards on light teal |
+| Charcoal | `#14211F` | Headings and text |
+| Grey | `#51625F` | Secondary text |
+| Field grey | `#6E817E` | Borders of form fields |
+| Line grey | `#D3E0DE` | Thin lines inside cards and lists |
+| Pale grey | `#E8EEED` | Buttons that are not available |
 
-**Amount:** most of every page is white, with charcoal text. Teal marks what can be pressed.
+**Rule:** bright teal is never used for normal text on light teal (4.2 : 1 is too low). Use dark teal there.
 
 ### Status colors
 
@@ -56,19 +52,21 @@ Normal text needs at least 4.5 : 1. Option A is recommended because it is calm, 
 | Error | `#B3261E` | `#FBE9E7` | 5.6 : 1 |
 | Information | `#275C9E` | `#E7EFF9` | 5.8 : 1 |
 
-A status is always written in words. Color alone never carries the meaning.
+A status is always written in words. Color alone never carries the meaning. On light teal, the "Ready to use" label gets a white background so it stays visible.
 
 ### Calculated contrast
 
 | Text | Background | Contrast |
 |---|---|---|
 | Charcoal | White | 16.6 : 1 |
-| Charcoal | Light teal | 14.2 : 1 |
+| Charcoal | Light teal | 14.7 : 1 |
 | Grey | White | 6.4 : 1 |
-| Grey | Light grey | 5.9 : 1 |
-| Deep teal | White | 6.4 : 1 |
-| Deep teal | Light teal | 5.5 : 1 |
-| Control grey (field border, needs 3 : 1) | White | 3.7 : 1 |
+| Grey | Light teal | 5.7 : 1 |
+| White | Bright teal | 4.7 : 1 |
+| Dark teal | White | 8.0 : 1 |
+| Dark teal | Light teal | 7.1 : 1 |
+| Field grey (border, needs 3 : 1) | White | 4.1 : 1 |
+| Field grey (border, needs 3 : 1) | Light teal | 3.6 : 1 |
 
 ## 4. Fonts
 
@@ -86,7 +84,7 @@ A status is always written in words. Color alone never carries the meaning.
 ## 5. Pictures
 
 - Use real screenshots of real products, without private data.
-- Show them straight, inside a simple border. No tilted screens and no invented screens.
+- Show them straight, inside a white card with soft corners. No tilted screens and no invented screens.
 - No cartoon illustrations and no stock photos of people presented as ROYALCORE staff or clients.
 
 ## 6. Voice

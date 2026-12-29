@@ -38,10 +38,11 @@ Updated: 29 December 2026
 | The owner is the only administrator at the start | 29 December 2026 |
 | Everything marked as a proposal in `PROJECT_REQUIREMENTS.md` is now a requirement | 29 December 2026 |
 | Case studies are inside project pages, Industries is one page, and the homepage questions come before the final call to action (S1, S2, S3) | 29 December 2026 |
+| Website teal is B, bright teal `#00827A`, and the style is 3, soft and friendly | 29 December 2026 |
 
 ## Pending approvals
 
-- Phase 3: `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md`, including the choice of teal: A, B or C
+- Phase 3: `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md`, version 2, with bright teal and the soft and friendly style
 
 ## Known issues
 

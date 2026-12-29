@@ -1,12 +1,19 @@
 # ROYALCORE Website: Design System
 
-Phase 3 document. Version 1, 29 December 2026. **Waiting for approval.**
+Phase 3 document. Version 2, 29 December 2026. **Waiting for approval.**
 
 Colors, fonts and logo rules are in `BRAND_GUIDELINES.md`. This document says how the parts are built. Full page layouts are designed in Phase 4.
 
 ## 1. The main idea
 
-The "c" and "o" in the logo form a switch. The website uses that shape for one purpose: **buttons are fully round, and nothing else is.** Visitors learn quickly what they can press. Everything around the buttons is quiet: white space, thin lines, no shadows and no gradients.
+The style is **soft and friendly**. The "c" and "o" in the logo form a switch, and the website repeats its round shape:
+
+- **Buttons** are fully round, like the switch.
+- **Cards** have large soft corners.
+- Each page opens on **light teal**, then a white area with rounded top corners follows.
+- White cards sit on light teal, and light teal cards sit on white.
+
+There are no shadows and no gradients. The colors separate the areas.
 
 ## 2. Text sizes
 
@@ -42,8 +49,10 @@ The "c" and "o" in the logo form a switch. The website uses that shape for one p
 | Part | Corner |
 |---|---|
 | Buttons | Fully round |
-| Cards and pictures | 8 px |
-| Form fields | 6 px |
+| White area under the page top | 48 px, on phones 32 px |
+| Final call to action | 28 px |
+| Cards and pictures | 24 px |
+| Form fields | 14 px |
 | Status labels | 4 px |
 
 ## 5. Components
@@ -52,26 +61,26 @@ The "c" and "o" in the logo form a switch. The website uses that shape for one p
 
 | State | Look |
 |---|---|
-| Main | Teal, white text |
-| Second | White, teal border and text |
+| Main | Bright teal, white text |
+| Second | White, bright teal border, dark teal text |
 | Hovered or pressed | Main: dark teal. Second: light teal background |
-| Chosen by keyboard | 3 px teal ring with a 3 px gap |
-| Not available | Light grey background, grey text |
+| Chosen by keyboard | 3 px dark teal ring with a 3 px gap |
+| Not available | Pale grey background, grey text |
 | Sending | Same size, text changes to "Sending", cannot be pressed twice |
 
 At least 52 px high. On phones, main buttons fill the width. One main button per area. The text says what happens: "Request a demo", not "Submit".
 
 ### Text links
 
-Teal, semi-bold, underlined. No arrows.
+Dark teal, semi-bold, underlined. No arrows.
 
 ### Menu
 
-White, with a thin line below. The current page is teal with a line under it. It stays at the top while scrolling. On phones it opens over the full screen and closes with the close button or the Escape key.
+Light teal at the top of the page. It stays at the top while scrolling and turns white over the white area. The current page is dark teal with a line under it. On phones it opens over the full screen and closes with the close button or the Escape key.
 
 ### Cards
 
-Thin border, no shadow. A product card has picture, status, name, one sentence and a link. A service card has name, one sentence and a link. Use a card only for something that opens a page. Other lists are plain text with dividing lines.
+White on light teal, or light teal on white. No border and no shadow. A product card has picture, status, name, one sentence and a link. A service card has name, one sentence and a link. Inside a card, lists use thin dividing lines.
 
 ### Status labels
 
@@ -89,9 +98,9 @@ Words on a pale background: "Ready to use" or "Under development". They cannot b
 
 A list with dividing lines. Pressing a question opens its answer below.
 
-### Highlight area
+### Final call to action
 
-Light teal, used at most once on a page for the final call to action.
+Bright teal area with white text and a white button. Used once, at the end of a page.
 
 ### Admin area
 

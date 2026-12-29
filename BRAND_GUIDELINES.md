@@ -1,6 +1,6 @@
 # ROYALCORE Website: Brand Guidelines
 
-Phase 3 document. Version 3, 29 December 2026. **Waiting for approval.**
+Phase 3 document. Version 4, 29 December 2026. **Waiting for approval.**
 
 These rules are for the website. The separate brand guide PDF (26 December 2026) still applies to the logo and to printed material. Where the two differ on website colors, this document wins, because the approved brief asks for teal.
 
@@ -13,7 +13,8 @@ Files: `brand/logo/`. Use them exactly as supplied.
 | Menu, on white | `royalcore-wordmark-color.svg`, at least 120 px wide |
 | Footer and other wide places on a light background | `royalcore-horizontal-color.svg`, at least 320 px wide, or the name-only logo when there is less room |
 | Browser tab and app icon | `royalcore-mark-color.svg`, at least 16 px |
-| On a dark background, if one is ever needed | the `dark` versions |
+| Menu on the dark homepage scene | `royalcore-wordmark-dark.svg`, at least 120 px wide |
+| Any other dark background, if one is ever needed | the `dark` versions |
 
 - Leave empty space around the logo equal to half the height of the "o".
 - Never recolor, stretch, tilt, mirror or turn it, or give it a shadow, glow or gradient.
@@ -23,9 +24,9 @@ Files: `brand/logo/`. Use them exactly as supplied.
 
 ## 2. Style and teal
 
-The owner chose **bright teal** and the **soft and friendly** style on 29 December 2026.
+The owner chose **bright teal** on 29 December 2026, then asked for a **luxury** look and chose version A: a dark homepage top. Round buttons and soft cards stay from the earlier "soft and friendly" style.
 
-Options considered and not chosen: deep teal `#0A6A6C`, blue teal `#10677F`; the styles "big and open" and "strong color".
+Options considered and not chosen: deep teal `#0A6A6C`, blue teal `#10677F`; the styles "big and open" and "strong color"; a light version of the luxury scene.
 
 ## 3. Palette
 
@@ -33,7 +34,7 @@ Options considered and not chosen: deep teal `#0A6A6C`, blue teal `#10677F`; the
 |---|---|---|
 | Bright teal | `#00827A` | Main buttons, border of second buttons, the final call to action |
 | Dark teal | `#005B55` | Links, text on second buttons, active menu item, button when hovered or pressed |
-| Light teal | `#E2F5F2` | Top area of pages, and cards on white |
+| Light teal | `#EEF5F3` | Top area of pages, and cards on white |
 | White | `#FFFFFF` | Main background, and cards on light teal |
 | Charcoal | `#14211F` | Headings and text |
 | Grey | `#51625F` | Secondary text |
@@ -42,6 +43,16 @@ Options considered and not chosen: deep teal `#0A6A6C`, blue teal `#10677F`; the
 | Pale grey | `#E8EEED` | Buttons that are not available |
 
 **Rule:** bright teal is never used for normal text on light teal (4.2 : 1 is too low). Use dark teal there.
+
+### Colors on the dark homepage scene only
+
+| Name | HEX | Use |
+|---|---|---|
+| Night green | `#0A1210` | Background behind the scene while it loads, and above it on phones |
+| Mint | `#A6E3DA` | Main button |
+| Deep green | `#0A1F1C` | Text on the mint button |
+| Soft white | `#F2F7F5` | Headline, menu, second button |
+| Mist | `#B4C6C1` | Introduction text |
 
 ### Status colors
 
@@ -59,14 +70,17 @@ A status is always written in words. Color alone never carries the meaning. On l
 | Text | Background | Contrast |
 |---|---|---|
 | Charcoal | White | 16.6 : 1 |
-| Charcoal | Light teal | 14.7 : 1 |
+| Charcoal | Light teal | 15.0 : 1 |
 | Grey | White | 6.4 : 1 |
-| Grey | Light teal | 5.7 : 1 |
+| Grey | Light teal | 5.8 : 1 |
 | White | Bright teal | 4.7 : 1 |
 | Dark teal | White | 8.0 : 1 |
-| Dark teal | Light teal | 7.1 : 1 |
+| Dark teal | Light teal | 7.2 : 1 |
 | Field grey (border, needs 3 : 1) | White | 4.1 : 1 |
-| Field grey (border, needs 3 : 1) | Light teal | 3.6 : 1 |
+| Field grey (border, needs 3 : 1) | Light teal | 3.7 : 1 |
+| Deep green | Mint | 11.9 : 1 |
+| Soft white | Homepage scene, brightest point behind the text | 10.2 : 1 |
+| Mist | Homepage scene, brightest point behind the text | 10.6 : 1 |
 
 ## 4. Fonts
 
@@ -84,8 +98,8 @@ A status is always written in words. Color alone never carries the meaning. On l
 ## 5. Pictures
 
 - On product pages, use real screenshots of the real product, without private data.
-- The homepage opens with a drawn example of a smart system on a laptop and a phone. It shows a general idea, not a product for sale. It has no company names, money amounts or results, and it is described as an example to people who use screen readers.
-- Show them straight, inside a white card with soft corners. No tilted screens. Never present a drawn screen as a real product.
+- The homepage opens with a realistic 3D scene: an example of a smart system on a laptop and a phone. It shows a general idea, not a product for sale. It has no company names, money amounts or results, and it is described as an example to people who use screen readers.
+- Outside the homepage scene, show screens straight, inside a white card with soft corners. No tilted screens. Never present an example screen as a real product.
 - No cartoon illustrations and no stock photos of people presented as ROYALCORE staff or clients.
 
 ## 6. Voice

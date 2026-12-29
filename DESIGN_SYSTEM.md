@@ -1,35 +1,39 @@
 # ROYALCORE Website: Design System
 
-Phase 3 document. Version 3, 29 December 2026. **Waiting for approval.**
+Phase 3 document. Version 4, 29 December 2026. **Waiting for approval.**
 
 Colors, fonts and logo rules are in `BRAND_GUIDELINES.md`. This document says how the parts are built. Full page layouts are designed in Phase 4.
 
 ## 1. The main idea
 
-The style is **soft and friendly**. The "c" and "o" in the logo form a switch, and the website repeats its round shape:
+The style is **quiet luxury with soft shapes**. The "c" and "o" in the logo form a switch, and the website repeats its round shape:
 
 - **Buttons** are fully round, like the switch.
 - **Cards** have large soft corners.
-- Each page opens on **light teal**, then a white area with rounded top corners follows.
+- **The homepage** opens on one dark, realistic scene. Everything below it is light.
+- **Other pages** open on light teal, then a white area with rounded top corners follows.
 - White cards sit on light teal, and light teal cards sit on white.
 
-There are no shadows and no gradients. The colors separate the areas.
+Cards and buttons have no shadows and no gradients. Light and shadow belong only to the homepage scene.
 
-### The big switch
+### The homepage scene
 
-The homepage opens with one large switch, turned on. It is what people should remember.
+The dark top is the one exception to "light mode only", chosen by the owner on 29 December 2026.
 
-- The track is bright teal and the round knob is white, as in the logo.
-- A laptop stands on the track and a phone stands on the knob. Both show a simple smart system: sales, stock and alerts.
-- On phones the switch stands upright: laptop above, phone below.
-- In Arabic and Kurdish it is mirrored with the rest of the page.
-- It is used once, on the homepage only. Other pages stay quiet.
-- The logo itself is never changed, moved or shown as "off".
+- A laptop and a phone stand on dark stone, with soft window light on the wall and a teal glow from one side.
+- The stone has the shape of the switch in the logo. The phone stands on its round, teal part.
+- Both screens show an example of a smart system: sales, stock, orders and alerts.
+- It is a realistic 3D picture made for ROYALCORE, not a stock photo.
+- The headline, text and buttons are real text on the picture, never part of it, so they can be translated and changed.
+- On phones, the text comes first and the scene is below it.
+- In Arabic and Kurdish the text moves to the right, and the scene is made again with the devices on the left. The picture is never simply flipped, because that would mirror the words on the screens.
+- It is used on the homepage only.
 
 ## 2. Text sizes
 
 | Use | Computer | Phone | Line height, English | Line height, Arabic and Kurdish |
 |---|---|---|---|---|
+| Homepage title | 64 px | 43 px | 1.06 | 1.4 |
 | Page title | 56 px | 34 px | 1.15 | 1.45 |
 | Section title | 36 px | 28 px | 1.25 | 1.45 |
 | Card title | 24 px | 21 px | 1.35 | 1.5 |
@@ -81,13 +85,15 @@ The homepage opens with one large switch, turned on. It is what people should re
 
 At least 52 px high. On phones, main buttons fill the width. One main button per area. The text says what happens: "Request a demo", not "Submit".
 
+On the dark homepage scene: the main button is mint with dark text, the second button is transparent with a white border and white text, and the keyboard ring is white.
+
 ### Text links
 
 Dark teal, semi-bold, underlined. No arrows.
 
 ### Menu
 
-Light teal at the top of the page. It stays at the top while scrolling and turns white over the white area. The current page is dark teal with a line under it. On phones it opens over the full screen and closes with the close button or the Escape key.
+On the homepage it lies on the dark scene, with the light logo and white words, and turns white with the color logo after the scene. On other pages it is light teal at the top. It stays at the top while scrolling and turns white over the white area. The current page is dark teal with a line under it. On phones it opens over the full screen and closes with the close button or the Escape key.
 
 ### Cards
 
@@ -126,11 +132,11 @@ It uses the same colors, fonts and form parts, with tighter spacing and tables. 
 
 ## 7. Movement
 
-- **One exception, on the homepage:** when the page opens, the big switch turns on once and the screens light up. It takes about 1.5 seconds, never repeats by itself, and does not delay the text or buttons.
-- Everywhere else, movement only answers an action: a button changes color, the menu opens, an answer unfolds.
+- The homepage scene is a still picture.
+- Movement only answers an action: a button changes color, the menu opens, an answer unfolds.
 - Those movements take between 150 and 250 milliseconds.
 - Text and pictures do not fly in while scrolling.
-- With the visitor's "reduce motion" setting, changes happen at once and the big switch is already on.
+- With the visitor's "reduce motion" setting, changes happen at once.
 
 ## 8. Accessibility rules
 

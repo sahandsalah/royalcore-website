@@ -7,6 +7,7 @@ import {
   type Storage,
   type UploadResult,
 } from "emdash";
+import { fileMatchesType } from "../features/uploads";
 
 /**
  * Keeps pictures in Workers KV, because R2 asks for a payment card.
@@ -29,6 +30,9 @@ class KvStorage implements Storage {
     const { key, contentType } = options;
     try {
       const bytes = await new Response(options.body as BodyInit).arrayBuffer();
+      if (!fileMatchesType(contentType, new Uint8Array(bytes))) {
+        throw new Error(`This is not a real ${contentType} file.`);
+      }
       const metadata: Metadata = {
         contentType,
         size: bytes.byteLength,

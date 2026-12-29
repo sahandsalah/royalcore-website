@@ -54,6 +54,7 @@ Plans are rows inside the product and are shared by all languages. Names such as
 | `order` | Position on the page |
 
 - A plan that is not "contact us" needs at least one price before it can be approved.
+- Only an administrator can approve a price or change an approved one.
 - If a product has no approved price, the page says "Contact us for a price".
 - Dollar and dinar prices are entered separately. Nothing is converted automatically.
 
@@ -87,7 +88,7 @@ Indexes: `status` with `created_at`, `product_group`, and unique `submit_key`. T
 |---|---|---|
 | `id` | text | Primary key |
 | `user_id` | text | Who did it, or empty for the system |
-| `action` | text | For example `product.published`, `price.approved`, `user.invited` |
+| `action` | text | For example `content.published`, `price.changed`, `user.invited` |
 | `target_type`, `target_id` | text | What was changed |
 | `detail` | text | Short facts only. No secrets and no inquiry text |
 | `created_at` | text | UTC time |

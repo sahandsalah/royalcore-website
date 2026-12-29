@@ -25,6 +25,15 @@
 - EmDash updates its own tables by itself.
 - `migrations/local.wrangler.json` only connects the migration tool to the database on this computer.
 
+## Admin area
+
+- EmDash provides the admin area. `src/features/admin/` adds our screens (`screens.tsx`), the price field (`PriceField.tsx`) and the server side (`plugin.ts`) as an EmDash plugin.
+- Every route in `plugin.ts` names its permission. `settings:manage` means administrators, `content:edit_any` means editors too. A new route needs a test for the administrator, the editor and a stranger.
+- EmDash tells plugins about content changes only. Sign-in, users, menus, settings and deleted files are recorded in `src/features/admin/requests.ts`, called by the middleware.
+- Never write the words of an inquiry in the activity record or in a log.
+- When `SITE_MODE` is `live`, placeholders cannot be published and are not shown. New page types must use `isHidden` from `src/features/readiness.ts`.
+- `src/storage/kv.ts` refuses files whose content does not match their type.
+
 ## Test website and live website
 
 | | Test | Live |

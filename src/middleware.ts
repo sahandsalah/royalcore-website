@@ -1,4 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
+import { recordRequest, explainUpload } from "./features/admin/requests";
 import { LOCALE_COOKIE } from "./i18n/config";
 import { decideRoute } from "./i18n/routing";
 import { addSecurityHeaders } from "./security-headers";
@@ -17,9 +18,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
     });
   }
 
-  const response = await (route.type === "rewrite"
+  let response = await (route.type === "rewrite"
     ? next(route.path + url.search)
     : next());
+  if (url.pathname.startsWith("/_emdash/api/")) {
+    await recordRequest(context, response);
+    response = explainUpload(context, response);
+  }
 
   // Signed-in editors get the editing toolbar, which needs its own scripts.
   const isEditor = /astro-session=/.test(request.headers.get("Cookie") ?? "");

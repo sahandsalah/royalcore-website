@@ -2,9 +2,9 @@
 
 Updated: 29 December 2026
 
-**Current phase:** Phase 6, Development Foundation
+**Current phase:** Phase 7, CMS Development
 **Status:** Finished and tested, waiting for approval
-**Next phase:** Phase 7, admin area (starts only after Phase 6 is approved)
+**Next phase:** Phase 8, public website (starts only after Phase 7 is approved)
 
 ## Phases
 
@@ -16,8 +16,9 @@ Updated: 29 December 2026
 | 3. Brand identity and design system | Approved 29 December 2026 |
 | 4. UI/UX design and prototypes | Approved 29 December 2026 |
 | 5. Technical architecture | Approved 29 December 2026 |
-| 6. Development foundation | Waiting for approval |
-| 7 to 10 | Not started |
+| 6. Development foundation | Approved 29 December 2026 |
+| 7. CMS development | Waiting for approval |
+| 8 to 10 | Not started |
 
 ## Completed work
 
@@ -32,6 +33,7 @@ Updated: 29 December 2026
 - Built the foundation (Phase 6): application, three languages, design parts, content types, database tables, sign-in, test lock, automatic checks, `README.md` and `docs/DEVELOPMENT.md`.
 - Tested the foundation on the real Cloudflare account, as a locked test website. The results are in `TECHNICAL_ARCHITECTURE.md`, section 15.
 - Removed all known security reports in the packages used (14 before, 0 now).
+- Built the admin area (Phase 7) on EmDash. Our own parts: inquiries, contact details, price plans with approval, the list of placeholders and missing languages, and the activity record. Tested for the administrator, the editor and strangers.
 
 ## Approved decisions
 
@@ -59,7 +61,8 @@ Updated: 29 December 2026
 
 ## Pending approvals
 
-- Phase 6: the development foundation
+- Phase 7: the admin area
+- Only an administrator can approve a price or change an approved one. Editors can write the rest of a product. This is new in Phase 7
 
 ## Known issues
 
@@ -68,7 +71,11 @@ Updated: 29 December 2026
 - Updating the website on Cloudflare still needs a permanent method. The test used a temporary one. This is needed before launch.
 - Only Chromium was tested. Safari, Firefox and real phones are not tested yet.
 - The Arabic and Kurdish fixed words need a check by a native reader.
-- The proposed admin area has no Sorani Kurdish screens. It can be used in English or Arabic. Website content in Kurdish works.
+- The admin area has no Sorani Kurdish screens. EmDash's screens are in English or Arabic, and our own screens are in English. Website content in Kurdish works.
+- Preview works for simple pages. Services, products, projects, industries, articles and questions get their preview together with their pages in Phase 8.
+- Inquiries arrive after the contact form is built in Phase 8. The screen was tested with example inquiries.
+- Editors see the names of the administrator screens in the menu, but the server refuses to open them.
+- A second passkey or a sign-in email is needed before launch, so the owner cannot be locked out.
 - **The Figma design has not been inspected.** Figma refuses automatic access. Phases 3 and 4 follow the brief and the logo instead.
 - The brand guide names purple as the main color. The brief asks for teal on the website. The brief is followed and the logo is not recolored.
 - The brand fonts (Sora and Inter files) have no Arabic or Kurdish letters. Vazirmatn is used for both languages.

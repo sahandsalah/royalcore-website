@@ -42,6 +42,8 @@
     "@cloudflare/workers-types": "5.20261225.1",
     "@playwright/test": "1.63.0",
     "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "cf": "1.4.0",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",

@@ -1,4 +1,10 @@
 ---
+import { getMenu, getPluginSetting } from "emdash";
+import {
+  CONTACT_SETTING,
+  PLUGIN_ID,
+  type ContactDetails,
+} from "../features/contact";
 import type { Locale } from "../i18n/config";
 import { WORDS } from "../i18n/ui";
 
@@ -6,13 +12,44 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+const [menu, contact] = await Promise.all([
+  getMenu("footer", { locale }),
+  getPluginSetting<ContactDetails>(PLUGIN_ID, CONTACT_SETTING),
+]);
+const items = menu?.locale === locale ? menu.items : [];
+const sentence = contact?.footer[locale];
 ---
 
 <footer class="footer">
   <div class="wrap row">
-    <p lang="en" dir="ltr">
-      {WORDS[locale].tagline}
-    </p>
+    {sentence ? (
+      <p>{sentence}</p>
+    ) : (
+      <p lang="en" dir="ltr">
+        {WORDS[locale].tagline}
+      </p>
+    )}
+    {(items.length > 0 || contact?.whatsapp || contact?.email) && (
+      <ul class="links">
+        {items.map((item) => (
+          <li>
+            <a href={item.url}>{item.label}</a>
+          </li>
+        ))}
+        {contact?.whatsapp && (
+          <li>
+            <a href={`https://wa.me/${contact.whatsapp.slice(1)}`}>
+              WhatsApp <bdi dir="ltr">{contact.whatsapp}</bdi>
+            </a>
+          </li>
+        )}
+        {contact?.email && (
+          <li>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </li>
+        )}
+      </ul>
+    )}
     <p dir="ltr">© {new Date().getFullYear()} ROYALCORE</p>
   </div>
 </footer>
@@ -30,5 +67,17 @@ const { locale } = Astro.props;
     gap: 0.5rem 2rem;
     padding-block: 2.5rem;
     font-size: var(--text-small);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: inherit;
   }
 </style>

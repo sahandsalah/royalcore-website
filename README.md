@@ -35,6 +35,7 @@ GitHub runs the same checks after every push.
 | `src/styles` | Colors, sizes and fonts from `DESIGN_SYSTEM.md` |
 | `src/i18n` | Languages, addresses and fixed words |
 | `src/content` | Reading content from the admin area |
+| `src/features` | Inquiries, prices, activity and our own admin screens |
 | `seed` | Content types. No content |
 | `migrations` | ROYALCORE's own database tables |
 | `tests` | Unit tests and browser tests |

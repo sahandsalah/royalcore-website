@@ -7,7 +7,7 @@ export default defineConfig({
   // The tests share one website and build on each other's content.
   workers: 1,
   timeout: 30_000,
-  use: { baseURL: `http://localhost:${PORT}` },
+  use: { baseURL: `http://localhost:${PORT}`, actionTimeout: 8_000 },
   projects: [{ name: "website", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command: `pnpm exec astro preview --mode test --ignore-lock --allowed-hosts test.example.com --port ${PORT}`,

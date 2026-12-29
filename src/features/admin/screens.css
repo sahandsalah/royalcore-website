@@ -1,0 +1,231 @@
+/* The admin area uses ROYALCORE's teal instead of EmDash's blue. */
+:root {
+  --color-kumo-brand: #00827a;
+  --color-kumo-focus: #00827a;
+}
+
+.rc {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 64rem;
+  color: var(--text-color-kumo-default);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.rc h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.rc p {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.rc a {
+  color: light-dark(#00827a, #5fcdc3);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.rc-soft {
+  color: var(--text-color-kumo-subtle);
+}
+
+.rc-error {
+  color: var(--text-color-kumo-danger);
+}
+
+.rc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.rc-between {
+  justify-content: space-between;
+}
+
+.rc-list {
+  display: grid;
+  border: 1px solid var(--color-kumo-line);
+  border-radius: 0.75rem;
+  background: var(--color-kumo-base);
+}
+
+.rc-list > li {
+  padding: 0.75rem 1rem;
+}
+
+.rc-list > li + li {
+  border-top: 1px solid var(--color-kumo-line);
+}
+
+.rc-widget {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.rc-widget li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.375rem;
+}
+
+.rc-widget li + li {
+  border-top: 1px solid var(--color-kumo-line);
+}
+
+.rc-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.125rem 1rem;
+  width: 100%;
+  min-height: 2.75rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.rc-line span {
+  overflow-wrap: anywhere;
+}
+
+.rc-line .rc-badge {
+  place-self: start end;
+}
+
+.rc-open {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.rc-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rc label,
+.rc-prices label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+.rc .rc-check,
+.rc-prices .rc-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.rc-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: #00827a;
+}
+
+.rc-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #7c8a89;
+  border-radius: 0.5rem;
+  background: var(--color-kumo-control);
+  color: inherit;
+  /* Smaller text makes an iPhone zoom in. */
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.rc-form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 34rem;
+}
+
+.rc-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+}
+
+.rc-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-kumo-line);
+  border-radius: 999px;
+  background: var(--color-kumo-control);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rc-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.rc-main {
+  border-color: #00827a;
+  background: #00827a;
+  color: #fff;
+}
+
+.rc-danger {
+  border-color: currentColor;
+  color: var(--text-color-kumo-danger);
+}
+
+.rc-badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--color-kumo-tint);
+  color: var(--text-color-kumo-default);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.rc .rc-badge[data-tone="warn"] {
+  background: #fff1d6;
+  color: #6b4300;
+}
+
+.rc .rc-badge[data-tone="good"] {
+  background: #dff3f0;
+  color: #005e58;
+}
+
+.rc a.rc-badge {
+  text-decoration: none;
+}
+
+.rc :focus-visible,
+.rc-prices :focus-visible {
+  outline: 2px solid #00827a;
+  outline-offset: 2px;
+}
+
+.rc-prices {
+  display: grid;
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+
+.rc-plan {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-kumo-line);
+  border-radius: 0.75rem;
+}
+
+.rc-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}

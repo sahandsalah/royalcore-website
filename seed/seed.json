@@ -39,7 +39,8 @@
           "indexed": true,
           "defaultValue": false
         }
-      ]
+      ],
+      "sortOrder": 1
     },
     {
       "slug": "services",
@@ -135,7 +136,8 @@
           "indexed": true,
           "defaultValue": false
         }
-      ]
+      ],
+      "sortOrder": 2
     },
     {
       "slug": "industries",
@@ -188,7 +190,8 @@
           "indexed": true,
           "defaultValue": false
         }
-      ]
+      ],
+      "sortOrder": 5
     },
     {
       "slug": "products",
@@ -316,7 +319,8 @@
               }
             ],
             "maxItems": 12
-          }
+          },
+          "widget": "royalcore:prices"
         },
         {
           "slug": "industries",
@@ -352,7 +356,8 @@
           "indexed": true,
           "defaultValue": false
         }
-      ]
+      ],
+      "sortOrder": 3
     },
     {
       "slug": "projects",
@@ -495,7 +500,8 @@
           "indexed": true,
           "defaultValue": false
         }
-      ]
+      ],
+      "sortOrder": 4
     },
     {
       "slug": "articles",
@@ -538,7 +544,8 @@
           "indexed": true,
           "defaultValue": false
         }
-      ]
+      ],
+      "sortOrder": 6
     },
     {
       "slug": "faqs",
@@ -591,7 +598,8 @@
           "indexed": true,
           "defaultValue": false
         }
-      ]
+      ],
+      "sortOrder": 7
     }
   ],
   "taxonomies": [
@@ -610,6 +618,54 @@
       "hierarchical": false,
       "collections": ["articles"],
       "terms": []
+    }
+  ],
+  "menus": [
+    {
+      "id": "menu:primary:en",
+      "name": "primary",
+      "label": "Main menu, English",
+      "locale": "en",
+      "items": []
+    },
+    {
+      "id": "menu:primary:ar",
+      "name": "primary",
+      "label": "Main menu, Arabic",
+      "locale": "ar",
+      "items": [],
+      "translationOf": "menu:primary:en"
+    },
+    {
+      "id": "menu:primary:ckb",
+      "name": "primary",
+      "label": "Main menu, Kurdish",
+      "locale": "ckb",
+      "items": [],
+      "translationOf": "menu:primary:en"
+    },
+    {
+      "id": "menu:footer:en",
+      "name": "footer",
+      "label": "Footer menu, English",
+      "locale": "en",
+      "items": []
+    },
+    {
+      "id": "menu:footer:ar",
+      "name": "footer",
+      "label": "Footer menu, Arabic",
+      "locale": "ar",
+      "items": [],
+      "translationOf": "menu:footer:en"
+    },
+    {
+      "id": "menu:footer:ckb",
+      "name": "footer",
+      "label": "Footer menu, Kurdish",
+      "locale": "ckb",
+      "items": [],
+      "translationOf": "menu:footer:en"
     }
   ]
 }

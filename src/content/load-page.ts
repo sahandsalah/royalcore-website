@@ -1,4 +1,6 @@
 import { decodeSlug, getEmDashEntry, getTranslations } from "emdash";
+import { siteMode } from "../features/environment";
+import { isHidden } from "../features/readiness";
 import { isLocale, type Locale } from "../i18n/config";
 
 /**
@@ -14,7 +16,9 @@ export async function loadPage(locale: Locale, rawSlug: string | undefined) {
     locale,
   });
   if (error) throw error;
-  if (!entry) return { state: "missing" } as const;
+  if (!entry || isHidden(entry.data, siteMode())) {
+    return { state: "missing" } as const;
+  }
   if (fallbackLocale && fallbackLocale !== locale) {
     return { state: "untranslated", slug } as const;
   }

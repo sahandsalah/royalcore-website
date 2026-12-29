@@ -1,6 +1,6 @@
 # ROYALCORE Website: Page Designs
 
-Phase 4 document. Version 1, 29 December 2026. **Waiting for approval.**
+Phase 4 document. Version 2, 29 December 2026. **Waiting for approval.**
 
 The designs are in one file that works like a website: `design/page-designs/royalcore-page-designs.html`. Download it and open it in a browser. It needs no internet. It is a design preview, not the website: it sends nothing, stores nothing and is not online.
 
@@ -27,6 +27,7 @@ The designs are in one file that works like a website: `design/page-designs/roya
 | All other pages start with a light teal area and a white sheet with round corners | One recognisable shape that matches the soft style |
 | A round WhatsApp button stays in the lower corner. It is not on the contact page | WhatsApp is already at the top there, and the button would cover the form |
 | Buttons such as "Request a demo" open the form with the right subject chosen | Less work for the visitor |
+| The product is called "Test Product" and uses the example screens from the homepage scene. The pharmacy product is not shown anywhere (owner, 29 December 2026) | The design can be judged with pictures, and nobody mistakes it for a real product |
 | The product page shows four ways to pay, without any price | No price is approved |
 | The admin dashboard shows what is still missing: example texts and translations | The owner sees what to finish before launch |
 
@@ -37,7 +38,8 @@ Dashed amber labels mark example content. Dashed boxes mark missing pictures. Th
 - Reasons to choose ROYALCORE, and the four work steps
 - Mission, vision and values
 - WhatsApp number and business email
-- Prices, screenshots, projects and articles
+- The test product: its name, texts, screens and "under development" status
+- Prices, projects and articles
 - Everything in the admin area
 - The privacy text
 
@@ -52,6 +54,7 @@ The service, product, industry and question texts are not labelled one by one. T
 | All 24 designs at 6 widths from 360 to 1920 pixels | Nothing is cut off or wider than the screen |
 | All links between pages | Every link opens a page |
 | Phone menu | Opens, closes with the Escape key, returns to the menu button |
+| Pictures on the product page | Open larger, close with the Escape key |
 | Language change | Stays on the same page and changes the direction |
 | Contact form | Explains each missing answer, accepts Arabic digits, confirms at the end |
 | Text on the dark scene, 12 widths, 3 languages | Contrast is 4.5 or better everywhere |
@@ -73,11 +76,11 @@ The service, product, industry and question texts are not labelled one by one. T
 
 ### Known limits
 
-- Without real screenshots, the product page looks empty. Pictures are the largest improvement still open.
+- The test product must be replaced by a real product, or hidden, before launch.
 - The Figma design has not been seen. The designs follow the brief and the approved Phase 3 rules.
 
 ## 5. Needed from the owner
 
 1. Approval or changes.
-2. Permission to use the pharmacy screenshots.
+2. The real product to show at launch, if there is one.
 3. The real content in section 3, by Phase 8.

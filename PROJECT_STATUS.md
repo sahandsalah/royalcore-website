@@ -44,12 +44,12 @@ Updated: 29 December 2026
 | Website teal is B, bright teal `#00827A`, and the style is 3, soft and friendly | 29 December 2026 |
 | Round buttons and soft cards stay. The homepage opens with smart systems on a laptop and a phone, not with the pharmacy product | 29 December 2026 |
 | The homepage opens with a dark luxury scene (version A). This is the one exception to light mode only. All other parts stay light | 29 December 2026 |
+| The pharmacy product is not used. A test product takes its place until the owner names a real one. This replaces the pharmacy entries in `PROJECT_REQUIREMENTS.md` and `PROJECT_SITEMAP.md` | 29 December 2026 |
 | The homepage scene and the file that creates it are kept in the repository | 29 December 2026 |
 
 ## Pending approvals
 
-- Phase 4: the page designs and `PAGE_DESIGNS.md`, version 1
-- Permission to use the pharmacy screenshots on the product page
+- Phase 4: the page designs and `PAGE_DESIGNS.md`, version 2, with the test product
 
 ## Known issues
 

@@ -2,9 +2,9 @@
 
 Updated: 29 December 2026
 
-**Current phase:** Phase 7, CMS Development
+**Current phase:** Phase 8, Public Website Development
 **Status:** Finished and tested, waiting for approval
-**Next phase:** Phase 8, public website (starts only after Phase 7 is approved)
+**Next phase:** Phase 9, testing and quality assurance (starts only after Phase 8 is approved)
 
 ## Phases
 
@@ -17,8 +17,9 @@ Updated: 29 December 2026
 | 4. UI/UX design and prototypes | Approved 29 December 2026 |
 | 5. Technical architecture | Approved 29 December 2026 |
 | 6. Development foundation | Approved 29 December 2026 |
-| 7. CMS development | Waiting for approval |
-| 8 to 10 | Not started |
+| 7. CMS development | Approved 29 December 2026 |
+| 8. Public website development | Waiting for approval |
+| 9 and 10 | Not started |
 
 ## Completed work
 
@@ -34,6 +35,8 @@ Updated: 29 December 2026
 - Tested the foundation on the real Cloudflare account, as a locked test website. The results are in `TECHNICAL_ARCHITECTURE.md`, section 15.
 - Removed all known security reports in the packages used (14 before, 0 now).
 - Built the admin area (Phase 7) on EmDash. Our own parts: inquiries, contact details, price plans with approval, the list of placeholders and missing languages, and the activity record. Tested for the administrator, the editor and strangers.
+- Built the public website (Phase 8): homepage, services, products, projects with case studies, insights, industries, about, contact, privacy, a page for missing translations, and error pages, in three languages. All texts and pictures come from the admin area. The contact form saves messages in the admin area. WhatsApp and email links appear as soon as the owner enters them.
+- Put the finished pages on the locked test website. The owner's account was kept.
 
 ## Approved decisions
 
@@ -58,23 +61,25 @@ Updated: 29 December 2026
 | The technical architecture and database design are approved, including sign-in with a passkey instead of a password | 29 December 2026 |
 | Pictures are stored in Cloudflare KV instead of R2, because R2 asks for a payment card | 29 December 2026 |
 | A locked test website may run on Cloudflare | 29 December 2026 |
+| The admin area is approved. Only an administrator can approve a price or change an approved one. Editors can write the rest of a product | 29 December 2026 |
 
 ## Pending approvals
 
-- Phase 7: the admin area
-- Only an administrator can approve a price or change an approved one. Editors can write the rest of a product. This is new in Phase 7
+- Phase 8: the public website
 
 ## Known issues
 
-- The free Cloudflare plan works, but content pages are close to its limit. The finished pages are measured again before launch.
+- **The finished pages need more computing time than the free Cloudflare plan promises:** 11 to 42 ms for each visit, and the plan promises 10 ms. All 300 measured visits worked, but Cloudflare may stop some visits. The plan is to keep ready copies of the pages on the live website, which is only possible with a real domain. If that is not enough, the $5 monthly plan solves it.
+- The check that a person sends the contact form (Cloudflare Turnstile) is prepared but switched off. It needs the final domain, and it could not be tested. The hidden trap field and the limit of 5 messages a minute for each visitor work now.
+- New messages are visible in the admin area only. An email to the owner needs the domain.
+- These texts are examples and carry a label: about us, reasons to choose ROYALCORE, work steps, service details, privacy, the test product, one project and two articles. The live website hides them until they are approved, so it would have few pages today.
+- The project and the articles are in English only.
 - Saving and publishing in the admin area use more computing time than the free plan promises (10 ms). All worked in the test, but Cloudflare may stop such a request. If that happens, the $5 monthly plan solves it.
 - The first visit after a quiet time takes 1 to 5 seconds on the test website.
 - Updating the website on Cloudflare still needs a permanent method. The test used a temporary one. This is needed before launch.
 - Only Chromium was tested. Safari, Firefox and real phones are not tested yet.
 - The Arabic and Kurdish fixed words need a check by a native reader.
 - The admin area has no Sorani Kurdish screens. EmDash's screens are in English or Arabic, and our own screens are in English. Website content in Kurdish works.
-- Preview works for simple pages. Services, products, projects, industries, articles and questions get their preview together with their pages in Phase 8.
-- Inquiries arrive after the contact form is built in Phase 8. The screen was tested with example inquiries.
 - Editors see the names of the administrator screens in the menu, but the server refuses to open them.
 - A second passkey or a sign-in email is needed before launch, so the owner cannot be locked out.
 - **The Figma design has not been inspected.** Figma refuses automatic access. Phases 3 and 4 follow the brief and the logo instead.

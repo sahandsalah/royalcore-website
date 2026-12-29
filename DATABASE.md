@@ -26,13 +26,14 @@ EmDash's own tables are never changed by hand.
 
 | Type | Translated fields | Shared fields |
 |---|---|---|
-| `pages` (home, about, contact, privacy) | title, content blocks | none |
-| `services` | title, summary, description, benefits, work steps | icon, picture, order, featured |
-| `products` | name, summary, description, features, who it is for | product status, gallery, demo link, order, featured, linked industries |
-| `projects` | title, summary, description, case study (challenge, solution, result) | project status, client name, client permission, gallery, year, linked services and industries |
+| `pages` (one for each fixed page) | title, introduction, content blocks | none |
+| `services` | title, summary, description, benefits, what can be built, work steps | icon, picture, order, featured |
+| `products` | name, summary, description, features, benefits, who it is for, supported devices, gallery | product status, demo link, order, featured, linked services and industries |
+| `projects` | title, summary, description, case study (challenge, solution, result, steps), technologies | project status, client name, client permission, gallery, year, linked services and industries |
 | `industries` | title, description, example needs | icon, order |
-| `articles` | title, summary, body | cover picture, author, categories and tags |
-| `faqs` | question, answer | topic, order, show on homepage |
+| `articles` | title, summary, body | cover picture, author, categories and tags, linked services and products |
+| `faqs` | question, answer | topic (address name of a service or product), order, show on homepage |
+| `page_sections` (parts used by several pages) | title, text, list | none |
 
 - **Product status:** ready to use, or under development.
 - **Project status:** completed, or under development.

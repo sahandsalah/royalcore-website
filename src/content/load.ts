@@ -134,11 +134,26 @@ const frames = new WeakMap<object, Promise<SiteFrame>>();
 export function loadFrame(locals: object, locale: Locale): Promise<SiteFrame> {
   let frame = frames.get(locals);
   if (!frame) {
-    frame = readFrame(locale);
+    // The page is already on its way when the menu is read, so an error here
+    // would cut it off. The usual menu is shown instead.
+    frame = readFrame(locale).catch((error: unknown) => {
+      console.error("Could not read the menus", error);
+      return {
+        menu: usualLinks(locale, "services", "products", "about"),
+        more: usualLinks(locale, "industries"),
+        contact: undefined,
+      };
+    });
     frames.set(locals, frame);
   }
   return frame;
 }
+
+const usualLinks = (locale: Locale, ...pages: (keyof Words)[]) =>
+  pages.map((page) => ({
+    label: WORDS[locale][page],
+    url: localePath(locale, page),
+  }));
 
 async function readFrame(locale: Locale): Promise<SiteFrame> {
   const visible = (table: string, only = "") => `EXISTS (SELECT 1 FROM ${table}
@@ -169,19 +184,24 @@ async function readFrame(locale: Locale): Promise<SiteFrame> {
     menu?.locale === locale
       ? menu.items.map(({ label, url }) => ({ label, url }))
       : [];
-  const words = WORDS[locale];
-  const usual = (...pages: (keyof Words)[]) =>
-    pages.map((page) => ({
-      label: words[page],
-      url: localePath(locale, page),
-    }));
   return {
     menu: chooseMenu(
       links(primary),
-      usual("services", "products", "projects", "insights", "about"),
+      usualLinks(
+        locale,
+        "services",
+        "products",
+        "projects",
+        "insights",
+        "about",
+      ),
       shown,
     ),
-    more: chooseMenu(links(footer), usual("industries", "privacy"), shown),
+    more: chooseMenu(
+      links(footer),
+      usualLinks(locale, "industries", "privacy"),
+      shown,
+    ),
     contact,
   };
 }

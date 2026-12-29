@@ -13,7 +13,7 @@ Needs Node.js 22.13 or newer, and pnpm 10.
 ```sh
 pnpm install
 pnpm dev                # http://localhost:4321
-pnpm db:migrate:local   # ROYALCORE's own tables, after the first start
+pnpm content:local      # tables, starter texts and pictures, after the first start
 ```
 
 The admin area is at `/_emdash/admin`. The first visit creates the administrator, with a passkey.
@@ -36,7 +36,7 @@ GitHub runs the same checks after every push.
 | `src/i18n` | Languages, addresses and fixed words |
 | `src/content` | Reading content from the admin area |
 | `src/features` | Inquiries, prices, activity and our own admin screens |
-| `seed` | Content types. No content |
+| `seed` | Content types, starter texts and their pictures |
 | `migrations` | ROYALCORE's own database tables |
 | `tests` | Unit tests and browser tests |
 | `brand`, `design` | Official logos and approved designs |

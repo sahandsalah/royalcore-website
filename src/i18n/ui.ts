@@ -32,6 +32,9 @@ const en = {
   // Page not found, and pages without a translation
   notFoundTitle: "We cannot find this page",
   notFoundText: "The address may be wrong, or the page may have moved.",
+  brokenTitle: "This page did not open",
+  brokenText:
+    "Something went wrong on our side. Please try again in a few minutes.",
   backHome: "Go to the homepage",
   untranslated: "This page is not available in English yet.",
   readEnglish: "Read it in English",
@@ -156,6 +159,8 @@ const ar: Words = {
   // Page not found, and pages without a translation
   notFoundTitle: "لم نجد هذه الصفحة",
   notFoundText: "قد يكون العنوان غير صحيح، أو ربما نُقلت الصفحة.",
+  brokenTitle: "تعذّر فتح هذه الصفحة",
+  brokenText: "حدث خطأ من جهتنا. يرجى المحاولة مرة أخرى بعد بضع دقائق.",
   backHome: "اذهب إلى الصفحة الرئيسية",
   untranslated: "هذه الصفحة غير متوفرة بالعربية بعد.",
   readEnglish: "اقرأها بالإنجليزية",
@@ -276,6 +281,9 @@ const ckb: Words = {
   // Page not found, and pages without a translation
   notFoundTitle: "ئەم پەڕەیە نادۆزینەوە",
   notFoundText: "لەوانەیە ناونیشانەکە هەڵە بێت، یان پەڕەکە گوازرابێتەوە.",
+  brokenTitle: "ئەم پەڕەیە نەکرایەوە",
+  brokenText:
+    "هەڵەیەک لای ئێمە ڕوویدا. تکایە دوای چەند خولەکێک دووبارە هەوڵ بدەرەوە.",
   backHome: "بڕۆ بۆ پەڕەی سەرەکی",
   untranslated: "ئەم پەڕەیە هێشتا بە کوردی بەردەست نییە.",
   readEnglish: "بە ئینگلیزی بیخوێنەوە",

@@ -148,7 +148,7 @@ Screens the owner does not need are hidden where EmDash allows it.
 | Harmful input | Server-side checks, safe database queries, escaped output, content security policy | Phases 6 to 9 |
 | Forged requests (CSRF) | Same-site cookies and origin checks | Phase 6 |
 | Harmful uploads | Only known picture types and PDF, size limit, no SVG uploads | Phase 7 |
-| Spam | Turnstile, a hidden trap field and a limit per visitor | Phase 8 |
+| Spam | A hidden trap field and a limit per visitor work. Turnstile is prepared and is switched on with the domain | Phases 8 and 10 |
 | Leaked keys | Stored in Cloudflare and GitHub secrets, never in the code. Only an example file without values is in the repository | Phase 6 |
 | Errors that reveal details | Visitors see a simple message. Details go to the private log | Phase 8 |
 | Weak outside parts | Exact versions, automatic alerts, regular updates | Phase 6 onward |
@@ -243,8 +243,10 @@ The foundation ran as a locked test website on the owner's Cloudflare account. T
 | Page with content from the admin area, steady visits | 8 to 9 ms (median). About 1 in 6 took more than 10 ms and still worked |
 | Saving in the admin area (Phase 7) | 20 to 70 ms. Every request worked |
 | Publishing in the admin area (Phase 7) | 65 to 150 ms. Every request worked |
+| Finished pages (Phase 8), about 200 visits | 11 to 42 ms (median of each page), homepage and product page 31 to 33 ms. None was stopped |
+| Contact form (Phase 8) | 7 to 15 ms. The limit stops the 7th message in a row |
 | First visit after a quiet time | Up to 163 ms of processing, and 1 to 5 seconds of waiting |
 | Admin actions | Often 10 to 40 ms, publishing up to 169 ms. All worked |
 | Sign-in, roles, languages, publishing, pictures | The same browser tests passed on Cloudflare |
 
-**Conclusion:** the free plan is enough to build and test. It is not certain that it is enough for the finished website: Cloudflare may stop visits that are often over 10 ms, and the real pages will do more work. The live website can also keep ready copies of pages, which the test website does not. The finished pages are measured again before launch. The $5 plan removes this limit.
+**Conclusion:** the free plan is enough to build and test. It is not certain that it is enough for the finished website: Cloudflare may stop visits that are often over 10 ms, and the real pages will do more work. The live website can also keep ready copies of pages, which the test website does not. The finished pages were measured in Phase 8 and are over the limit, so ready copies are needed on the live domain (they do not work on a `workers.dev` address). The $5 plan removes this limit.

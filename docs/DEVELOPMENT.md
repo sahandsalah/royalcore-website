@@ -21,9 +21,24 @@
 ## Content types and database
 
 - `seed/seed.json` defines the content types. EmDash reads it only once, when the database is empty. After that, change a type in the admin area and copy the change to this file.
+- `seed/content.json` holds the starter texts and `seed/pictures/` their pictures. `pnpm content:local` loads both files into the database of this computer and skips what already exists.
+- `page_sections` holds parts that several pages share: why ROYALCORE, how we work, mission, vision, values.
 - `migrations/` holds ROYALCORE's own tables (`rc_…`). Never edit a file that has already run. Add the next number.
 - EmDash updates its own tables by itself.
 - `migrations/local.wrangler.json` only connects the migration tool to the database on this computer.
+
+## Public pages
+
+- Pages are in `src/pages/[...locale]/`. `pageLocale` gives the language. `src/content/load.ts` reads content and hides examples on the live website.
+- `loadItem` answers "found", "missing" (show `/404`) or "untranslated" (show `/untranslated`, with a link to English).
+- Projects, Insights, About and Privacy leave the menus until they have something to show (`src/features/menu.ts`).
+- The contact form works without scripts. `src/features/contact-form.ts` checks the fields, `contact-request.ts` stops spam and saves.
+- `CONTACT_LIMIT` allows 5 messages a minute for each address. Turnstile is on only when `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are both set. The security policy then allows its address.
+- `src/pages/500.astro` must never read the database.
+
+## Browser tests
+
+`pnpm test:e2e` runs two groups at the same time: `empty` (admin area, starts without content) and `website` (starter content). Run one with `pnpm test:e2e website`, and a part of it with `pnpm test:e2e website sitemap`.
 
 ## Admin area
 

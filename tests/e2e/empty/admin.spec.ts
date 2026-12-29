@@ -440,6 +440,22 @@ test("a draft can be previewed with a private link", async ({ browser }) => {
   const link = new URL(data.url, "http://localhost");
   await visitor.goto(link.pathname + link.search);
   await expect(visitor.locator("h1")).toHaveText("Changed title");
+
+  // The same for a type with its own page design.
+  await api(owner, "PUT", `/content/products/${productId}`, {
+    data: { title: "Changed product" },
+  });
+  const product = await api(
+    owner,
+    "POST",
+    `/content/products/${productId}/preview-url`,
+    {},
+  );
+  await visitor.goto("/en/products/test-product");
+  await expect(visitor.locator("h1")).toHaveText("Test Product");
+  const productLink = new URL(product.data.url, "http://localhost");
+  await visitor.goto(productLink.pathname + productLink.search);
+  await expect(visitor.locator("h1")).toHaveText("Changed product");
 });
 
 test("the list shows placeholders and missing languages", async () => {

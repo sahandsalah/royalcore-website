@@ -67,6 +67,7 @@ Updated: 29 December 2026
 ## Known issues
 
 - The free Cloudflare plan works, but content pages are close to its limit. The finished pages are measured again before launch.
+- Saving and publishing in the admin area use more computing time than the free plan promises (10 ms). All worked in the test, but Cloudflare may stop such a request. If that happens, the $5 monthly plan solves it.
 - The first visit after a quiet time takes 1 to 5 seconds on the test website.
 - Updating the website on Cloudflare still needs a permanent method. The test used a temporary one. This is needed before launch.
 - Only Chromium was tested. Safari, Firefox and real phones are not tested yet.

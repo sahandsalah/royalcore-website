@@ -241,6 +241,8 @@ The foundation ran as a locked test website on the owner's Cloudflare account. T
 | 415 page visits in 45 seconds | All answered. None was stopped by a limit |
 | Simple page, steady visits | 2 to 3 ms (median) |
 | Page with content from the admin area, steady visits | 8 to 9 ms (median). About 1 in 6 took more than 10 ms and still worked |
+| Saving in the admin area (Phase 7) | 20 to 70 ms. Every request worked |
+| Publishing in the admin area (Phase 7) | 65 to 150 ms. Every request worked |
 | First visit after a quiet time | Up to 163 ms of processing, and 1 to 5 seconds of waiting |
 | Admin actions | Often 10 to 40 ms, publishing up to 169 ms. All worked |
 | Sign-in, roles, languages, publishing, pictures | The same browser tests passed on Cloudflare |

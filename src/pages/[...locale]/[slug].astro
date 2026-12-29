@@ -1,0 +1,52 @@
+---
+import { PortableText } from "emdash/ui";
+import HomePage from "../../components/HomePage.astro";
+import PageTop from "../../components/PageTop.astro";
+import Section from "../../components/Section.astro";
+import { loadItem } from "../../content/load";
+import { DEFAULT_LOCALE, isLocale, localePath } from "../../i18n/config";
+import { fallbackPage, pageLocale } from "../../i18n/page";
+import ItemPage from "../../layouts/ItemPage.astro";
+
+/** Pages made in the admin area, such as the privacy page. */
+const { slug, locale: param } = Astro.params;
+// "/ar/" and "/ckb/" arrive here too: they are homepages.
+const home = !param && isLocale(slug) && slug !== DEFAULT_LOCALE ? slug : null;
+const locale = home ?? pageLocale(param);
+if (!locale) return Astro.rewrite("/404");
+const result = home ? null : await loadItem("pages", locale, slug);
+if (result && result.state !== "found") {
+  return Astro.rewrite(fallbackPage(result.state));
+}
+// The texts of the homepage are a page too, but it has its own address.
+if (result?.slug === "home" && !result.isPreview) {
+  return Astro.redirect(localePath(locale), 301);
+}
+---
+
+{home && <HomePage locale={home} />}
+{result?.slug === "home" && <HomePage locale={locale} />}
+{result && result.slug !== "home" && (
+  <ItemPage
+    locale={locale}
+    collection="pages"
+    result={result}
+    summary={result.entry.data.lead}
+  >
+    <PageTop
+      locale={locale}
+      title={result.entry.data.title}
+      lead={result.entry.data.lead}
+      item={result.entry.data}
+    />
+    <div class="sheet">
+      <div>
+        <Section>
+          <div class="rich">
+            <PortableText value={result.entry.data.content} />
+          </div>
+        </Section>
+      </div>
+    </div>
+  </ItemPage>
+)}

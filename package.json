@@ -22,6 +22,7 @@
     "test:e2e:build": "RC_STATE_DIR=.cloudflare/e2e-state astro build --mode test",
     "test:e2e": "node tests/e2e/run.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "content:local": "node scripts/load-content.mjs",
     "db:migrate:local": "wrangler d1 migrations apply DB --local --persist-to .cloudflare/state -c migrations/local.wrangler.json"
   },
   "dependencies": {

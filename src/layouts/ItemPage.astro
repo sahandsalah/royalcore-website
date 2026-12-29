@@ -1,0 +1,31 @@
+---
+import { getSeoMeta } from "emdash";
+import type { loadItem } from "../content/load";
+import type { Locale } from "../i18n/config";
+import Base from "./Base.astro";
+
+/** Page of one item from the admin area. */
+interface Props {
+  locale: Locale;
+  collection: Parameters<typeof loadItem>[0];
+  result: Extract<
+    Awaited<ReturnType<typeof loadItem<Parameters<typeof loadItem>[0]>>>,
+    { state: "found" }
+  >;
+  summary?: string | null;
+}
+const { locale, collection, result, summary } = Astro.props;
+const { entry, available, isPreview, slug } = result;
+const seo = getSeoMeta(entry);
+---
+
+<Base
+  locale={locale}
+  title={seo.title}
+  description={seo.description ?? summary}
+  available={available}
+  preview={isPreview}
+  content={{ collection, id: entry.data.id, slug }}
+>
+  <slot />
+</Base>

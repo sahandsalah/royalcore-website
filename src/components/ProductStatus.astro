@@ -1,0 +1,18 @@
+---
+import type { Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import StatusLabel from "./StatusLabel.astro";
+
+interface Props {
+  locale: Locale;
+  status: string;
+}
+const { locale, status } = Astro.props;
+const words = WORDS[locale];
+---
+
+{status === "ready" ? (
+  <StatusLabel tone="ready">{words.ready}</StatusLabel>
+) : (
+  <StatusLabel tone="progress">{words.underDevelopment}</StatusLabel>
+)}

@@ -1,0 +1,31 @@
+---
+import { PortableText } from "emdash/ui";
+import type { Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import type { loadList } from "../content/load";
+import Section from "./Section.astro";
+
+interface Props {
+  locale: Locale;
+  items: Awaited<ReturnType<typeof loadList<"faqs">>>;
+}
+const { locale, items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <Section>
+    <div class="split">
+      <h2>{WORDS[locale].questions}</h2>
+      <div>
+        {items.map(({ data }) => (
+          <details class="question">
+            <summary>{data.title}</summary>
+            <div class="rich">
+              <PortableText value={data.answer} />
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+)}

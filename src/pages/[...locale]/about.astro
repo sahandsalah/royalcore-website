@@ -1,0 +1,104 @@
+---
+import { PortableText } from "emdash/ui";
+import Call from "../../components/Call.astro";
+import ExampleLabel from "../../components/ExampleLabel.astro";
+import PageTop from "../../components/PageTop.astro";
+import Section from "../../components/Section.astro";
+import Steps from "../../components/Steps.astro";
+import { splitIntro } from "../../content/blocks";
+import { loadItem, loadSections } from "../../content/load";
+import { fallbackPage, pageLocale } from "../../i18n/page";
+import ItemPage from "../../layouts/ItemPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const result = await loadItem("pages", locale, "about");
+if (result.state !== "found") {
+  return Astro.rewrite(fallbackPage(result.state));
+}
+const { data } = result.entry;
+const parts = await loadSections(locale, [
+  "mission",
+  "vision",
+  "values",
+  "how-we-work",
+]);
+const { intro, rest } = splitIntro(data.content);
+const aims = [parts.mission, parts.vision].filter((part) => part?.text);
+const steps = parts["how-we-work"];
+---
+
+<ItemPage
+  locale={locale}
+  collection="pages"
+  result={result}
+  summary={data.lead}
+>
+  <PageTop locale={locale} title={data.title} lead={data.lead} item={data} />
+  <div class="sheet">
+    <div>
+      {intro && (
+        <Section>
+          <div class="statement">
+            <PortableText value={intro} />
+          </div>
+        </Section>
+      )}
+      {rest.length > 0 && (
+        <Section>
+          <div class="rich">
+            <PortableText value={rest} />
+          </div>
+        </Section>
+      )}
+      {aims.length > 0 && (
+        <Section>
+          <div class="cards two aims">
+            {aims.map((part) => (
+              <div class="card">
+                <ExampleLabel locale={locale} item={part} />
+                <h2>{part!.title}</h2>
+                <p class="intro">{part!.text}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+      {parts.values?.items && (
+        <Section>
+          <div class="split">
+            <div>
+              <ExampleLabel locale={locale} item={parts.values} />
+              <h2>{parts.values.title}</h2>
+            </div>
+            <ul class="rows">
+              {parts.values.items.map(({ title, text }) => (
+                <li class="plain">
+                  <h3>{title}</h3>
+                  {text && <p class="grey">{text}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      )}
+      {steps?.items && (
+        <Section title={steps.title}>
+          <ExampleLabel slot="before" locale={locale} item={steps} />
+          <Steps items={steps.items} />
+        </Section>
+      )}
+      <Call locale={locale} topic={data.title} />
+    </div>
+  </div>
+</ItemPage>
+
+<style>
+  .aims {
+    margin: 0;
+  }
+
+  .aims .intro {
+    margin-top: 0.75rem;
+  }
+</style>

@@ -86,11 +86,8 @@ a {
   padding-inline: var(--side);
 }
 
-.section {
-  padding-block: var(--section);
-}
-
 .intro {
+  text-wrap: pretty;
   max-width: 60ch;
   color: var(--grey);
   font-size: var(--text-intro);
@@ -116,4 +113,13 @@ a {
     animation: none !important;
     transition: none !important;
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

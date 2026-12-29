@@ -1,0 +1,57 @@
+---
+import Call from "../../../components/Call.astro";
+import ExampleLabel from "../../../components/ExampleLabel.astro";
+import PageTop from "../../../components/PageTop.astro";
+import Section from "../../../components/Section.astro";
+import ServiceRows from "../../../components/ServiceRows.astro";
+import Steps from "../../../components/Steps.astro";
+import {
+  byOrder,
+  loadList,
+  loadPageText,
+  loadSections,
+} from "../../../content/load";
+import { localePath } from "../../../i18n/config";
+import { pageLocale } from "../../../i18n/page";
+import { WORDS } from "../../../i18n/ui";
+import FixedPage from "../../../layouts/FixedPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const words = WORDS[locale];
+const [text, services, parts] = await Promise.all([
+  loadPageText(locale, "services"),
+  loadList("services", locale, byOrder),
+  loadSections(locale, ["how-we-work"]),
+]);
+const title = text?.entry.data.title ?? words.services;
+const steps = parts["how-we-work"];
+---
+
+<FixedPage locale={locale} text={text} title={title}>
+  <PageTop
+    locale={locale}
+    title={title}
+    lead={text?.entry.data.lead}
+    item={text?.entry.data}
+  />
+  <div class="sheet">
+    <div>
+      <Section>
+        <ServiceRows locale={locale} items={services} />
+      </Section>
+      {steps?.items && (
+        <Section title={steps.title}>
+          <ExampleLabel slot="before" locale={locale} item={steps} />
+          <Steps items={steps.items} />
+        </Section>
+      )}
+      <Section title={words.industries}>
+        <a class="text-link" href={localePath(locale, "industries")}>
+          {words.allIndustries}
+        </a>
+      </Section>
+      <Call locale={locale} topic={title} />
+    </div>
+  </div>
+</FixedPage>

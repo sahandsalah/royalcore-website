@@ -1,83 +1,208 @@
 ---
-import { getMenu, getPluginSetting } from "emdash";
-import {
-  CONTACT_SETTING,
-  PLUGIN_ID,
-  type ContactDetails,
-} from "../features/contact";
-import type { Locale } from "../i18n/config";
+import { loadFrame } from "../content/load";
+import { whatsappLink } from "../features/contact-form";
+import { localePath, type Locale } from "../i18n/config";
 import { WORDS } from "../i18n/ui";
+import LanguageLinks from "./LanguageLinks.astro";
 
 interface Props {
   locale: Locale;
+  path: string;
+  title: string;
 }
-const { locale } = Astro.props;
-const [menu, contact] = await Promise.all([
-  getMenu("footer", { locale }),
-  getPluginSetting<ContactDetails>(PLUGIN_ID, CONTACT_SETTING),
-]);
-const items = menu?.locale === locale ? menu.items : [];
+const { locale, path, title } = Astro.props;
+const words = WORDS[locale];
+const { menu, more, contact } = await loadFrame(Astro.locals, locale);
 const sentence = contact?.footer[locale];
 ---
 
 <footer class="footer">
-  <div class="wrap row">
-    {sentence ? (
-      <p>{sentence}</p>
-    ) : (
-      <p lang="en" dir="ltr">
-        {WORDS[locale].tagline}
-      </p>
-    )}
-    {(items.length > 0 || contact?.whatsapp || contact?.email) && (
-      <ul class="links">
-        {items.map((item) => (
-          <li>
-            <a href={item.url}>{item.label}</a>
-          </li>
-        ))}
-        {contact?.whatsapp && (
-          <li>
-            <a href={`https://wa.me/${contact.whatsapp.slice(1)}`}>
-              WhatsApp <bdi dir="ltr">{contact.whatsapp}</bdi>
-            </a>
-          </li>
+  <div class="wrap">
+    <div class="parts">
+      <div>
+        <img
+          src="/royalcore-wordmark-color.svg"
+          alt="ROYALCORE"
+          width="170"
+          height="43"
+          loading="lazy"
+        />
+        {sentence ? (
+          <p class="sentence">{sentence}</p>
+        ) : (
+          <p class="sentence" lang="en" dir="ltr">
+            {words.tagline}
+          </p>
         )}
-        {contact?.email && (
+      </div>
+      {[
+        { heading: words.pages, links: menu },
+        { heading: words.more, links: more },
+      ].map(
+        ({ heading, links }) =>
+          links.length > 0 && (
+            <nav aria-label={heading}>
+              <h2>{heading}</h2>
+              <ul class="links">
+                {links.map((item) => (
+                  <li>
+                    <a href={item.url}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ),
+      )}
+      <div>
+        <h2>{words.contact}</h2>
+        <ul class="links">
+          {contact?.whatsapp && (
+            <li>
+              <a href={whatsappLink(contact.whatsapp, words.whatsappHello)}>
+                {words.whatsapp} <bdi dir="ltr">{contact.whatsapp}</bdi>
+              </a>
+            </li>
+          )}
+          {contact?.email && (
+            <li>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </li>
+          )}
           <li>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={localePath(locale, "contact")}>{words.sendMessage}</a>
           </li>
-        )}
-      </ul>
-    )}
-    <p dir="ltr">© {new Date().getFullYear()} ROYALCORE</p>
+        </ul>
+      </div>
+    </div>
+    <div class="last">
+      <p dir="ltr">© {new Date().getFullYear()} ROYALCORE</p>
+      <LanguageLinks locale={locale} path={path} />
+    </div>
   </div>
+  {contact?.whatsapp && path !== "/contact" && (
+    <a
+      class="round"
+      href={whatsappLink(contact.whatsapp, words.whatsappHello + title)}
+      aria-label={words.whatsapp}
+    >
+      <svg
+        width="30"
+        height="30"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"></path>
+        <path
+          d="M9 8.2c-.6 2.8 3.4 7 6.5 6.6l.7-1.7-2-1.2-1 .8c-.9-.4-1.8-1.3-2.2-2.2l.8-1-1.1-2z"
+          fill="currentColor"
+          stroke="none"
+        ></path>
+      </svg>
+    </a>
+  )}
 </footer>
 
 <style>
   .footer {
     background: var(--tint);
+  }
+
+  .footer > .wrap {
+    padding-block: 4rem 2.5rem;
+  }
+
+  .parts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 1.875rem 1.25rem;
+  }
+
+  .parts > :is(:first-child, :last-child) {
+    grid-column: 1 / -1;
+  }
+
+  h2 {
+    margin-bottom: 0.625rem;
+    font-size: 1.125rem;
+    letter-spacing: 0;
+  }
+
+  .sentence {
+    width: fit-content;
+    max-width: 22rem;
+    margin-top: 1rem;
     color: var(--grey);
-  }
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-small);
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
   }
 
   .links a {
     display: inline-block;
-    padding-block: 0.25rem;
+    padding-block: 0.5625rem;
     color: inherit;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+
+  .last {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 2.75rem;
+    padding-top: 1.375rem;
+    border-top: 1px solid var(--line);
+    color: var(--grey);
+    font-size: 1rem;
+  }
+
+  .round {
+    position: fixed;
+    inset-inline-end: 1rem;
+    bottom: 1rem;
+    z-index: 15;
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--teal-dark);
+  }
+
+  .round:hover {
+    background: var(--tint);
+  }
+
+  .round:focus-visible {
+    border-radius: 50%;
+  }
+
+  @media (min-width: 48rem) {
+    .round {
+      inset-inline-end: 1.5rem;
+      bottom: 1.5rem;
+    }
+  }
+
+  @media (min-width: 68.75rem) {
+    .parts {
+      grid-template-columns: 2fr 1fr 1fr 1.3fr;
+      gap: 2.25rem;
+    }
+
+    .parts > :is(:first-child, :last-child) {
+      grid-column: auto;
+    }
   }
 </style>

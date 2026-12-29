@@ -73,7 +73,8 @@ test("design system page follows the accessibility rules", async ({ page }) => {
 test("the chosen language is remembered", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/en\/$/);
-  await page.getByRole("link", { name: "کوردی" }).click();
+  await page.locator("header summary").click();
+  await page.locator("header [data-locale=ckb]").click();
   await expect(page).toHaveURL(/\/ckb\/$/);
   await page.goto("/");
   await expect(page).toHaveURL(/\/ckb\/$/);
@@ -81,7 +82,7 @@ test("the chosen language is remembered", async ({ page }) => {
 
 test("changing the language keeps the page", async ({ page }) => {
   await page.goto("/en/some-page");
-  await page.getByRole("link", { name: "العربية" }).click();
+  await page.locator("footer [data-locale=ar]").click();
   await expect(page).toHaveURL(/\/ar\/some-page$/);
 });
 

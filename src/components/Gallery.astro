@@ -1,0 +1,47 @@
+---
+import type { MediaValue } from "emdash";
+import { Image } from "emdash/ui";
+import type { Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import { pictureAddress } from "../content/pictures";
+import CloseIcon from "./CloseIcon.astro";
+
+interface Props {
+  locale: Locale;
+  pictures: readonly { image: MediaValue }[];
+  /** One of the fixed words, for example "Screen". Used with a number. */
+  name: string;
+}
+const { locale, pictures, name } = Astro.props;
+const words = WORDS[locale];
+const describe = (index: number) => `${name} ${index + 1}`;
+---
+
+<div class="shots">
+  {pictures.map(({ image }, index) => (
+    <a class="shot" href={pictureAddress(image)} data-enlarge={describe(index)}>
+      <Image
+        image={image}
+        alt={describe(index)}
+        placeholder={false}
+        sizes={
+          index === 0
+            ? "(max-width: 48rem) 86vw, 36rem"
+            : "(max-width: 48rem) 42vw, 17rem"
+        }
+      />
+    </a>
+  ))}
+</div>
+<dialog class="enlarged" aria-label={name}>
+  <form method="dialog">
+    <button class="icon-button" aria-label={words.close}>
+      <CloseIcon />
+    </button>
+  </form>
+  <img alt="" />
+</dialog>
+
+<script>
+  import "../scripts/enlarge";
+</script>

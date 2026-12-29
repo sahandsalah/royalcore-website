@@ -1,0 +1,74 @@
+---
+import { LOCALE_INFO, type Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import LanguageLinks from "./LanguageLinks.astro";
+
+/** Language choice in the header. It opens without a script. */
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+---
+
+<details class="choice" data-language-menu>
+  <summary
+    aria-label={`${WORDS[locale].language}: ${LOCALE_INFO[locale].name}`}
+  >
+    {LOCALE_INFO[locale].name}
+    <svg
+      width="12"
+      height="8"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M1 1l5 5 5-5"></path>
+    </svg>
+  </summary>
+  <div class="panel">
+    <LanguageLinks locale={locale} path={path} />
+  </div>
+</details>
+
+<style>
+  .choice {
+    position: relative;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .panel {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 100%;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--corner-field);
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .panel :global(ul) {
+    display: grid;
+    gap: 0;
+  }
+
+  .panel :global(:focus-visible) {
+    outline-color: var(--teal-dark) !important;
+  }
+</style>

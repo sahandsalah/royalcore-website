@@ -1,0 +1,121 @@
+---
+import { getTaxonomyTerms } from "emdash";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import Call from "../../../components/Call.astro";
+import PageTop from "../../../components/PageTop.astro";
+import Section from "../../../components/Section.astro";
+import { loadList, loadPageText } from "../../../content/load";
+import { localePath } from "../../../i18n/config";
+import { pageLocale } from "../../../i18n/page";
+import { WORDS } from "../../../i18n/ui";
+import FixedPage from "../../../layouts/FixedPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const words = WORDS[locale];
+const [text, all, categories, tags] = await Promise.all([
+  loadPageText(locale, "insights"),
+  loadList("articles", locale, { orderBy: { published_at: "desc" } }),
+  getTaxonomyTerms("category", { locale }),
+  getTaxonomyTerms("tag", { locale }),
+]);
+// The page stays hidden until the first article is published.
+if (all.length === 0) return Astro.rewrite("/404");
+
+const title = text?.entry.data.title ?? words.insights;
+const filters = [
+  ...categories.map((term) => ({ kind: "category", ...term })),
+  ...tags.map((term) => ({ kind: "tag", ...term })),
+].filter(({ kind, slug }) =>
+  all.some(({ data }) =>
+    data.terms?.[kind]?.some((term) => term.slug === slug),
+  ),
+);
+const chosen = filters.find(
+  ({ kind, slug }) => Astro.url.searchParams.get(kind) === slug,
+);
+const [newest, ...others] = chosen
+  ? all.filter(({ data }) =>
+      data.terms?.[chosen.kind]?.some((term) => term.slug === chosen.slug),
+    )
+  : all;
+const here = localePath(locale, "insights");
+---
+
+<FixedPage locale={locale} text={text} title={title}>
+  <PageTop
+    locale={locale}
+    title={title}
+    lead={text?.entry.data.lead}
+    item={text?.entry.data}
+  >
+    {filters.length > 0 && (
+      <nav aria-label={words.filter}>
+        <ul class="filters">
+          <li>
+            <a href={here} aria-current={chosen ? undefined : "true"}>
+              {words.all}
+            </a>
+          </li>
+          {filters.map((term) => (
+            <li>
+              <a
+                href={`${here}?${term.kind}=${term.slug}`}
+                aria-current={term === chosen ? "true" : undefined}
+              >
+                {term.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </PageTop>
+  <div class="sheet">
+    <div>
+      <Section>
+        {newest && <ArticleCard locale={locale} item={newest} large />}
+        {others.length > 0 && (
+          <div class="cards">
+            {others.map((item) => (
+              <ArticleCard locale={locale} item={item} />
+            ))}
+          </div>
+        )}
+      </Section>
+      <Call locale={locale} topic={title} />
+    </div>
+  </div>
+</FixedPage>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+  }
+
+  .filters a {
+    display: flex;
+    align-items: center;
+    min-height: 2.875rem;
+    padding-inline: 1.25rem;
+    border: 1.5px solid var(--field);
+    border-radius: 1.4375rem;
+    background: var(--white);
+    color: var(--ink);
+    font: 500 1rem / 1.4 var(--font-text);
+    text-decoration: none;
+  }
+
+  .filters a[aria-current] {
+    border-color: var(--teal-dark);
+    background: var(--teal-dark);
+    color: var(--white);
+  }
+
+  .cards {
+    margin-top: 4rem;
+  }
+</style>

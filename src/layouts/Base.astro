@@ -4,18 +4,14 @@ import "@fontsource-variable/sora";
 import "@fontsource-variable/vazirmatn";
 import "../styles/tokens.css";
 import "../styles/base.css";
+import "../styles/site.css";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import WithoutLanguageLinks from "../components/WithoutLanguageLinks.astro";
-import {
-  LOCALE_INFO,
-  LOCALES,
-  localePath,
-  splitPath,
-  type Locale,
-} from "../i18n/config";
+import { LOCALE_INFO, LOCALES, localePath, type Locale } from "../i18n/config";
+import { visitedPath } from "../i18n/page";
 import { WORDS } from "../i18n/ui";
 
 interface Props {
@@ -25,6 +21,8 @@ interface Props {
   /** Languages this page is published in. */
   available?: readonly Locale[];
   noindex?: boolean;
+  /** A signed-in person or a private link shows a version that is not public. */
+  preview?: boolean;
   content?: { collection: string; id: string; slug?: string | null };
 }
 
@@ -34,11 +32,12 @@ const {
   description,
   available = LOCALES,
   noindex = false,
+  preview = false,
   content,
 } = Astro.props;
 
 const words = WORDS[locale];
-const path = splitPath(Astro.url.pathname).path;
+const path = visitedPath(Astro.originPathname);
 const address = (code: Locale) =>
   new URL(localePath(code, path), Astro.url).href;
 const fullTitle = title.includes("ROYALCORE") ? title : `${title} | ROYALCORE`;
@@ -46,7 +45,7 @@ const fullTitle = title.includes("ROYALCORE") ? title : `${title} | ROYALCORE`;
 const page = createPublicPageContext({
   Astro,
   kind: content ? "content" : "custom",
-  pageType: "website",
+  pageType: content?.collection === "articles" ? "article" : "website",
   title: fullTitle,
   pageTitle: title,
   description,
@@ -63,7 +62,7 @@ const page = createPublicPageContext({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <link rel="icon" href="/royalcore-mark-color.svg" type="image/svg+xml" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || preview) && <meta name="robots" content="noindex" />}
     {!noindex &&
       available.map((code) => (
         <link rel="alternate" hreflang={code} href={address(code)} />
@@ -80,11 +79,22 @@ const page = createPublicPageContext({
     <a class="skip" href="#content">
       {words.skip}
     </a>
+    {preview && <p class="preview">{words.preview}</p>}
     <Header locale={locale} path={path} />
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <Footer locale={locale} />
+    <Footer locale={locale} path={path} title={title} />
     <EmDashBodyEnd page={page} />
   </body>
 </html>
+
+<style>
+  .preview {
+    padding: 0.5rem var(--side);
+    background: #fbf0dc;
+    color: #5e3b00;
+    font: 500 1rem / 1.5 var(--font-text);
+    text-align: center;
+  }
+</style>

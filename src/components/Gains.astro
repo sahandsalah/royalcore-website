@@ -1,0 +1,24 @@
+---
+import type { Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import Section from "./Section.astro";
+
+interface Props {
+  locale: Locale;
+  items: readonly { title: string; text?: string | null }[] | null | undefined;
+}
+const { locale, items } = Astro.props;
+---
+
+{items && items.length > 0 && (
+  <Section title={WORDS[locale].gains}>
+    <ul class="cards">
+      {items.map(({ title, text }) => (
+        <li class="card">
+          <h3>{title}</h3>
+          {text && <p>{text}</p>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}

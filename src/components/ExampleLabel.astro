@@ -1,0 +1,12 @@
+---
+import type { Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  item: { is_placeholder?: boolean | null } | undefined;
+}
+const { locale, item } = Astro.props;
+---
+
+{item?.is_placeholder && <p class="example">{WORDS[locale].example}</p>}

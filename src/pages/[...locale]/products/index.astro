@@ -1,0 +1,54 @@
+---
+import Call from "../../../components/Call.astro";
+import PageTop from "../../../components/PageTop.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import Section from "../../../components/Section.astro";
+import { byOrder, loadList, loadPageText } from "../../../content/load";
+import { localePath } from "../../../i18n/config";
+import { pageLocale } from "../../../i18n/page";
+import { WORDS } from "../../../i18n/ui";
+import FixedPage from "../../../layouts/FixedPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const words = WORDS[locale];
+const [text, products, custom] = await Promise.all([
+  loadPageText(locale, "products"),
+  loadList("products", locale, byOrder),
+  loadList("services", locale, { where: { slug: "custom-software" } }),
+]);
+// Products that can be used today come first.
+const isReady = (item: (typeof products)[number]) =>
+  item.data.product_status === "ready";
+products.sort((a, b) => Number(isReady(b)) - Number(isReady(a)));
+const title = text?.entry.data.title ?? words.products;
+const service = custom[0]?.data;
+---
+
+<FixedPage locale={locale} text={text} title={title}>
+  <PageTop
+    locale={locale}
+    title={title}
+    lead={text?.entry.data.lead}
+    item={text?.entry.data}
+  />
+  <div class="sheet">
+    <div>
+      {products.length > 0 && (
+        <Section>
+          {products.map((item) => (
+            <ProductCard locale={locale} item={item} full />
+          ))}
+        </Section>
+      )}
+      <Call
+        locale={locale}
+        topic={words.madeForYou}
+        title={words.madeForYou}
+        text={service?.summary}
+        button={service?.title}
+        href={service && localePath(locale, `services/${service.slug}`)}
+      />
+    </div>
+  </div>
+</FixedPage>

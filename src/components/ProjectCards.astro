@@ -1,0 +1,47 @@
+---
+import { Image } from "emdash/ui";
+import type { loadList } from "../content/load";
+import { localePath, type Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import ExampleLabel from "./ExampleLabel.astro";
+import ProjectStatus from "./ProjectStatus.astro";
+
+interface Props {
+  locale: Locale;
+  items: Awaited<ReturnType<typeof loadList<"projects">>>;
+  level?: "h2" | "h3";
+}
+const { locale, items, level: Heading = "h3" } = Astro.props;
+---
+
+<ul class="cards two">
+  {items.map(({ data }) => (
+    <li class="card">
+      {data.gallery?.[0] && (
+        <div class="picture">
+          <Image
+            image={data.gallery[0].image}
+            alt=""
+            placeholder={false}
+            sizes="(max-width: 48rem) 86vw, 34rem"
+          />
+        </div>
+      )}
+      <ExampleLabel locale={locale} item={data} />
+      <ProjectStatus locale={locale} status={data.project_status} />
+      <Heading class="name">{data.title}</Heading>
+      <p>{data.summary}</p>
+      <a class="text-link" href={localePath(locale, `projects/${data.slug}`)}>
+        {WORDS[locale].seeProject}
+        <span class="visually-hidden">: {data.title}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .name {
+    margin-block: 0.875rem 0.5rem;
+    font-size: var(--title-card);
+  }
+</style>

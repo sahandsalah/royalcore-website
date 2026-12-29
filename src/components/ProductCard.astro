@@ -1,0 +1,62 @@
+---
+import { Image } from "emdash/ui";
+import type { loadList } from "../content/load";
+import { formatPrice, publicPlans } from "../features/prices";
+import { localePath, type Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import Button from "./Button.astro";
+import ExampleLabel from "./ExampleLabel.astro";
+import ProductStatus from "./ProductStatus.astro";
+
+interface Props {
+  locale: Locale;
+  item: Awaited<ReturnType<typeof loadList<"products">>>[number];
+  /** The products page shows the price and a main button. */
+  full?: boolean;
+}
+const { locale, item, full = false } = Astro.props;
+const { data } = item;
+const words = WORDS[locale];
+const picture = data.gallery?.[0]?.image;
+const prices = publicPlans(data.price_plans)
+  .flatMap((plan) => plan.prices.slice(0, 1))
+  .map(([currency, price]) => formatPrice(currency, price, locale));
+---
+
+<div class="card feature">
+  <div>
+    <ExampleLabel locale={locale} item={data} />
+    <ProductStatus locale={locale} status={data.product_status} />
+    <h2>{data.title}</h2>
+    <p class="intro">{data.summary}</p>
+    {full && (
+      <p class="grey price">
+        {words.price}: {prices.join(", ") || words.contactForPrice}
+      </p>
+    )}
+    <div class="buttons">
+      <Button
+        kind={full ? "main" : "second"}
+        href={localePath(locale, `products/${data.slug}`)}
+      >
+        {words.seeProduct}
+      </Button>
+    </div>
+  </div>
+  {picture && (
+    <div class="picture">
+      <Image
+        image={picture}
+        alt=""
+        placeholder={false}
+        sizes="(max-width: 48rem) 86vw, 34rem"
+      />
+    </div>
+  )}
+</div>
+
+<style>
+  .price {
+    margin-top: 0.75rem;
+  }
+</style>

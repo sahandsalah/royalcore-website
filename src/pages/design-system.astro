@@ -1,12 +1,11 @@
 ---
-import { env } from "cloudflare:workers";
 import Button from "../components/Button.astro";
-import Card from "../components/Card.astro";
 import StatusLabel from "../components/StatusLabel.astro";
+import { siteMode } from "../features/environment";
 import Base from "../layouts/Base.astro";
 
 // For checking the building blocks. The live website does not show it.
-if ((env as { SITE_MODE?: string }).SITE_MODE === "live") {
+if (siteMode() === "live") {
   return Astro.rewrite("/404");
 }
 ---
@@ -30,12 +29,14 @@ if ((env as { SITE_MODE?: string }).SITE_MODE === "live") {
     </div>
     <h2>Cards</h2>
     <div class="cards">
-      <Card title="Card title">
+      <div class="card">
+        <h3>Card title</h3>
         <p>One sentence about this item.</p>
-      </Card>
-      <Card title="Card title">
+      </div>
+      <div class="card">
+        <h3>Card title</h3>
         <p>One sentence about this item.</p>
-      </Card>
+      </div>
     </div>
   </div>
 </Base>

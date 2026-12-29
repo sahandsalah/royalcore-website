@@ -8,5 +8,11 @@
       "database_id": "DB-royalcore-website-test",
       "migrations_dir": "."
     }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "MEDIA",
+      "id": "MEDIA-royalcore-website-test"
+    }
   ]
 }

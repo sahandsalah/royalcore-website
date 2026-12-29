@@ -1,34 +1,55 @@
-// Runs the browser tests against a real build with a new, empty database.
-import { spawnSync } from "node:child_process";
+// Runs the browser tests against a real build, on two new databases at the
+// same time: an empty one and one with the starter content.
+// Usage: pnpm test:e2e [empty|website] [filter]
+import { spawn } from "node:child_process";
 import { rmSync } from "node:fs";
 
-const state = ".cloudflare/e2e-state";
-rmSync(state, { recursive: true, force: true });
+const suites = ["empty", "website"];
+const args = process.argv.slice(2);
+const chosen = suites.includes(args[0]) ? [args.shift()] : suites;
 
-for (const step of [
-  ["migrations", "apply", "DB"],
-  ["execute", "DB", "--file", "tests/e2e/inquiries.sql"],
-]) {
-  const { status, stdout, stderr } = spawnSync(
-    "pnpm",
-    [
-      ...["exec", "wrangler", "d1", ...step, "--local"],
-      ...["--persist-to", state, "-c", "migrations/local.wrangler.json"],
-    ],
-    { encoding: "utf8", env: { ...process.env, CI: "true" } },
-  );
-  if (status !== 0) {
-    console.error(stdout, stderr);
-    process.exit(1);
-  }
+const run = (command, commandArgs, env = {}) =>
+  new Promise((resolve) => {
+    const child = spawn(command, commandArgs, {
+      env: { ...process.env, ...env },
+    });
+    let output = "";
+    child.stdout.on("data", (data) => (output += data));
+    child.stderr.on("data", (data) => (output += data));
+    child.on("close", (status) => resolve({ status, output }));
+  });
+
+async function prepare(suite, state) {
+  const load = ["scripts/load-content.mjs", state];
+  if (suite === "website") return run("node", load);
+  const local = ["--local", "--persist-to", state];
+  const wrangler = (...step) =>
+    run(
+      "pnpm",
+      [
+        ...["exec", "wrangler", "d1", ...step, ...local],
+        ...["-c", "migrations/local.wrangler.json"],
+      ],
+      { CI: "true" },
+    );
+  const migrated = await wrangler("migrations", "apply", "DB");
+  return migrated.status === 0
+    ? wrangler("execute", "DB", "--file", "tests/e2e/empty/inquiries.sql")
+    : migrated;
 }
 
-const result = spawnSync(
-  "pnpm",
-  ["exec", "playwright", "test", "--trace", "off", ...process.argv.slice(2)],
-  {
-    stdio: "inherit",
-    env: { ...process.env, RC_STATE_DIR: state },
-  },
+const results = await Promise.all(
+  chosen.map(async (suite) => {
+    const state = `.cloudflare/e2e-${suite}`;
+    rmSync(state, { recursive: true, force: true });
+    const prepared = await prepare(suite, state);
+    if (prepared.status !== 0) return prepared;
+    return run(
+      "pnpm",
+      ["exec", "playwright", "test", "--trace", "off", ...args],
+      { RC_STATE_DIR: state, RC_SUITE: suite },
+    );
+  }),
 );
-process.exit(result.status ?? 1);
+for (const { output } of results) console.log(output);
+process.exit(results.every(({ status }) => status === 0) ? 0 : 1);

@@ -1,28 +1,291 @@
 ---
-import type { Locale } from "../i18n/config";
+import type { ImageMetadata } from "astro";
+import { byOrder, loadList, loadPageText, loadSections } from "../content/load";
+import { splitIntro } from "../content/blocks";
+import { localePath, type Locale } from "../i18n/config";
 import { WORDS } from "../i18n/ui";
-import Base from "../layouts/Base.astro";
+import FixedPage from "../layouts/FixedPage.astro";
+import { PortableText } from "emdash/ui";
+import Button from "./Button.astro";
+import Call from "./Call.astro";
+import ExampleLabel from "./ExampleLabel.astro";
+import ProductCard from "./ProductCard.astro";
+import ProjectCards from "./ProjectCards.astro";
+import Questions from "./Questions.astro";
+import Section from "./Section.astro";
+import ServiceRows from "./ServiceRows.astro";
+import Steps from "./Steps.astro";
+import WhatsAppButton from "./WhatsAppButton.astro";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const words = WORDS[locale];
+const featured = { ...byOrder, where: { featured: "1" } };
+const [text, services, about, products, projects, industries, faqs, parts] =
+  await Promise.all([
+    loadPageText(locale, "home"),
+    loadList("services", locale, byOrder),
+    loadPageText(locale, "services"),
+    loadList("products", locale, featured),
+    loadList("projects", locale, featured),
+    loadList("industries", locale, byOrder),
+    loadList("faqs", locale, featured),
+    loadSections(locale, ["why-royalcore", "how-we-work"]),
+  ]);
+
+// The scene with the laptop and the phone shows the visitor's language.
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/hero/*.{avif,webp}",
+  { eager: true },
+);
+const scene = (shape: "wide" | "tall", type: "avif" | "webp") =>
+  files[`../assets/hero/${locale}-${shape}.${type}`]!.default.src;
+
+const page = text?.entry.data;
+const { intro, rest } = splitIntro(page?.content);
+const why = parts["why-royalcore"];
+const steps = parts["how-we-work"];
 ---
 
-<Base
-  locale={locale}
-  title={words.buildingTitle}
-  description={words.buildingText}
->
-  <div class="wrap section">
-    <h1>{words.buildingTitle}</h1>
-    <p class="intro">{words.buildingText}</p>
-  </div>
-</Base>
+<FixedPage locale={locale} text={text} title="ROYALCORE">
+  <section class="hero" data-top-area>
+    <picture>
+      <source
+        media="(min-width: 68.75rem)"
+        type="image/avif"
+        srcset={scene("wide", "avif")}
+      />
+      <source type="image/avif" srcset={scene("tall", "avif")} />
+      <source
+        media="(min-width: 68.75rem)"
+        type="image/webp"
+        srcset={scene("wide", "webp")}
+      />
+      <img
+        src={scene("tall", "webp")}
+        alt=""
+        width="860"
+        height="972"
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="wrap inside">
+      <h1>{page?.title ?? words.tagline}</h1>
+      {page?.lead && <p>{page.lead}</p>}
+      <div class="buttons">
+        <Button href={localePath(locale, "services")}>
+          {words.seeServices}
+        </Button>
+        <WhatsAppButton locale={locale} topic="ROYALCORE" otherwise="contact" />
+      </div>
+    </div>
+  </section>
+  {intro && (
+    <Section>
+      <div class="statement">
+        <PortableText value={intro} />
+      </div>
+      {rest.length > 0 && (
+        <div class="rich more">
+          <PortableText value={rest} />
+        </div>
+      )}
+    </Section>
+  )}
+  {services.length > 0 && (
+    <Section>
+      <div class="split">
+        <div>
+          <h2>{about?.entry.data.title ?? words.services}</h2>
+          {about?.entry.data.lead && (
+            <p class="intro">{about.entry.data.lead}</p>
+          )}
+        </div>
+        <ServiceRows locale={locale} items={services} />
+      </div>
+    </Section>
+  )}
+  {products.length > 0 && (
+    <Section>
+      {products.map((item) => (
+        <ProductCard locale={locale} item={item} />
+      ))}
+    </Section>
+  )}
+  {projects.length > 0 && (
+    <Section title={words.projects}>
+      <ProjectCards locale={locale} items={projects} />
+    </Section>
+  )}
+  {why?.items && (
+    <Section title={why.title}>
+      <ExampleLabel slot="before" locale={locale} item={why} />
+      <ul class="cards">
+        {why.items.map(({ title, text }) => (
+          <li>
+            <h3>{title}</h3>
+            {text && <p class="grey reason">{text}</p>}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+  {industries.length > 0 && (
+    <Section>
+      <div class="split">
+        <div>
+          <h2>{words.industriesTitle}</h2>
+          <a class="text-link" href={localePath(locale, "industries")}>
+            {words.allIndustries}
+          </a>
+        </div>
+        <ul class="columns">
+          {industries.map(({ data }) => (
+            <li>{data.title}</li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  )}
+  {steps?.items && (
+    <Section title={steps.title}>
+      <ExampleLabel slot="before" locale={locale} item={steps} />
+      <Steps items={steps.items} />
+    </Section>
+  )}
+  <Questions locale={locale} items={faqs.slice(0, 5)} />
+  <Call locale={locale} topic="ROYALCORE" />
+</FixedPage>
 
 <style>
-  .intro {
-    margin-top: 1.25rem;
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: 52.75rem;
+    padding-bottom: max(18.75rem, 88vw);
+    background: var(--night);
+    color: #f2f7f5;
+  }
+
+  .hero picture img {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .inside {
+    position: relative;
+    width: 100%;
+    padding-top: 7rem;
+  }
+
+  h1 {
+    font-size: clamp(2.375rem, 11.5vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  :global([dir="rtl"]) h1 {
+    font-size: 2.5rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .inside p {
+    max-width: 25rem;
+    margin-top: 1.125rem;
+    color: #b4c6c1;
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+
+  .hero :global(.button) {
+    border-color: var(--mint);
+    background: var(--mint);
+    color: #0a1f1c;
+  }
+
+  .hero :global(.button:hover) {
+    border-color: var(--white);
+    background: var(--white);
+  }
+
+  .hero :global(.button.second) {
+    border-color: #f2f7f5;
+    background: none;
+    color: #f2f7f5;
+  }
+
+  .hero :global(.button.second:hover) {
+    background: #ffffff22;
+  }
+
+  .hero :global(:focus-visible) {
+    outline-color: var(--white);
+  }
+
+  .more {
+    margin-top: 2rem;
+  }
+
+  .reason {
+    margin-top: 0.5rem;
+  }
+
+  .split .text-link {
+    margin-top: 0.75rem;
+  }
+
+  @media (min-width: 68.75rem) {
+    .hero {
+      height: clamp(41.25rem, 52.7vw, 61.25rem);
+      min-height: 0;
+      padding-bottom: 0;
+    }
+
+    .hero picture img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .inside {
+      padding-top: clamp(11.25rem, 16vw, 18.75rem);
+    }
+
+    h1 {
+      font-size: clamp(2.75rem, 4.45vw, 4.5rem);
+      max-width: 12em;
+    }
+
+    :global([dir="rtl"]) h1 {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .inside p {
+      margin-top: 1.5rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (min-width: 68.75rem) and (max-width: 81.25rem) {
+    .inside .buttons {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .inside p {
+      max-width: 22rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (min-width: 90.0625rem) {
+    .inside {
+      max-width: calc(83.4vw + 2 * var(--side));
+    }
   }
 </style>

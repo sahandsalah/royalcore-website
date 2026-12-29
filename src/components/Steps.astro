@@ -1,0 +1,14 @@
+---
+interface Props {
+  items: readonly { title: string; text?: string | null }[];
+}
+---
+
+<ol class="steps">
+  {Astro.props.items.map((item) => (
+    <li>
+      <h3>{item.title}</h3>
+      {item.text && <p>{item.text}</p>}
+    </li>
+  ))}
+</ol>

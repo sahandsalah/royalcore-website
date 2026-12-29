@@ -9,6 +9,7 @@ export const COLLECTIONS = {
   industries: "Industries",
   articles: "Articles",
   faqs: "Questions",
+  page_sections: "Page sections",
 } as const;
 export type Collection = keyof typeof COLLECTIONS;
 

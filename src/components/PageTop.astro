@@ -1,0 +1,22 @@
+---
+import type { Locale } from "../i18n/config";
+import ExampleLabel from "./ExampleLabel.astro";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  lead?: string | null;
+  item?: { is_placeholder?: boolean | null };
+}
+const { locale, title, lead, item } = Astro.props;
+---
+
+<div class="top" data-top-area>
+  <div class="wrap">
+    <ExampleLabel locale={locale} item={item} />
+    <slot name="before" />
+    <h1>{title}</h1>
+    {lead && <p class="intro">{lead}</p>}
+    <slot />
+  </div>
+</div>

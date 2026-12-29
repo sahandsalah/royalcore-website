@@ -54,7 +54,6 @@ export function checkPlans(value: unknown): string | null {
   return null;
 }
 
-/** The only plans that visitors may see. */
 export function approvedPlans(value: unknown): PricePlan[] {
   return Array.isArray(value)
     ? (value as PricePlan[]).filter((plan) => plan?.approved)
@@ -85,4 +84,39 @@ export function describePlans(value: unknown): string {
     return `${plan.plan_key}: ${prices.join(", ") || "contact us"}`;
   });
   return plans.join("; ") || "No approved price";
+}
+
+export type Currency = "USD" | "IQD";
+export interface PublicPlan {
+  plan_key: string;
+  type: PlanType;
+  /** Empty means "ask us for the price". */
+  prices: [Currency, number][];
+}
+
+/** Everything that visitors may see. Other prices never leave the server. */
+export function publicPlans(value: unknown): PublicPlan[] {
+  if (!Array.isArray(value)) return [];
+  return (value as PricePlan[]).map(
+    ({ plan_key, type, approved, price_usd, price_iqd }) => {
+      const prices: PublicPlan["prices"] = [];
+      if (approved && type !== "contact") {
+        if (price_usd) prices.push(["USD", price_usd]);
+        if (price_iqd) prices.push(["IQD", price_iqd]);
+      }
+      return { plan_key, type, prices };
+    },
+  );
+}
+
+export function formatPrice(
+  currency: Currency,
+  price: number,
+  locale: string,
+): string {
+  if (currency === "IQD") {
+    return `${price.toLocaleString("en-US")} ${locale === "en" ? "IQD" : "د.ع"}`;
+  }
+  const digits = price % 100 === 0 ? 0 : 2;
+  return `$${(price / 100).toLocaleString("en-US", { minimumFractionDigits: digits })}`;
 }

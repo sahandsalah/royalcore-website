@@ -1,0 +1,123 @@
+---
+import { Image, PortableText } from "emdash/ui";
+import Button from "../../../components/Button.astro";
+import Call from "../../../components/Call.astro";
+import Gains from "../../../components/Gains.astro";
+import PageTop from "../../../components/PageTop.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import ProjectCards from "../../../components/ProjectCards.astro";
+import Questions from "../../../components/Questions.astro";
+import Section from "../../../components/Section.astro";
+import Steps from "../../../components/Steps.astro";
+import WhatsAppButton from "../../../components/WhatsAppButton.astro";
+import { splitIntro } from "../../../content/blocks";
+import {
+  byOrder,
+  loadItem,
+  loadList,
+  loadRelated,
+} from "../../../content/load";
+import { contactPath } from "../../../features/contact-form";
+import { fallbackPage, pageLocale } from "../../../i18n/page";
+import { WORDS } from "../../../i18n/ui";
+import ItemPage from "../../../layouts/ItemPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const result = await loadItem("services", locale, Astro.params.slug);
+if (result.state !== "found") {
+  return Astro.rewrite(fallbackPage(result.state));
+}
+const words = WORDS[locale];
+const { data } = result.entry;
+const [questions, products, projects] = await Promise.all([
+  loadList("faqs", locale, { ...byOrder, where: { topic: result.slug } }),
+  loadRelated("products", locale, data),
+  loadRelated("projects", locale, data),
+]);
+const { intro, rest } = splitIntro(data.description);
+const quotation = contactPath(locale, "quotation", result.slug);
+---
+
+<ItemPage
+  locale={locale}
+  collection="services"
+  result={result}
+  summary={data.summary}
+>
+  <PageTop locale={locale} title={data.title} lead={data.summary} item={data}>
+    <div class="buttons">
+      <Button href={quotation}>{words.askQuotation}</Button>
+      <WhatsAppButton locale={locale} topic={data.title} />
+    </div>
+  </PageTop>
+  <div class="sheet">
+    <div>
+      {intro && (
+        <Section>
+          <div class="statement">
+            <PortableText value={intro} />
+          </div>
+        </Section>
+      )}
+      {data.image && (
+        <Section>
+          <div class="picture">
+            <Image
+              image={data.image}
+              placeholder={false}
+              sizes="(max-width: 75rem) 90vw, 75rem"
+            />
+          </div>
+        </Section>
+      )}
+      <Gains locale={locale} items={data.benefits} />
+      {data.capabilities && data.capabilities.length > 0 && (
+        <Section>
+          <div class="split">
+            <h2>{words.capabilities}</h2>
+            <ul class="rows">
+              {data.capabilities.map(({ text }) => (
+                <li class="plain">{text}</li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      )}
+      {rest.length > 0 && (
+        <Section>
+          <div class="rich">
+            <PortableText value={rest} />
+          </div>
+        </Section>
+      )}
+      {data.steps && data.steps.length > 0 && (
+        <Section title={words.steps}>
+          <Steps items={data.steps} />
+        </Section>
+      )}
+      {products.length > 0 && (
+        <Section>
+          <h2 class="visually-hidden">{words.relatedProducts}</h2>
+          {products.map((item) => (
+            <ProductCard locale={locale} item={item} />
+          ))}
+        </Section>
+      )}
+      {projects.length > 0 && (
+        <Section title={words.relatedProjects}>
+          <ProjectCards locale={locale} items={projects} />
+        </Section>
+      )}
+      <Questions locale={locale} items={questions} />
+      <Call
+        locale={locale}
+        topic={data.title}
+        title={words.quotationTitle}
+        text={words.quotationText}
+        button={words.askQuotation}
+        href={quotation}
+      />
+    </div>
+  </div>
+</ItemPage>

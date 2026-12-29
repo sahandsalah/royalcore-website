@@ -1,0 +1,33 @@
+---
+import { getSeoMeta } from "emdash";
+import type { loadPageText } from "../content/load";
+import type { Locale } from "../i18n/config";
+import Base from "./Base.astro";
+
+/** Page that always exists, such as /services, with texts from "Pages". */
+interface Props {
+  locale: Locale;
+  text: Awaited<ReturnType<typeof loadPageText>>;
+  /** Used until the text exists in this language. */
+  title: string;
+}
+const { locale, text, title } = Astro.props;
+const seo = text && getSeoMeta(text.entry);
+---
+
+<Base
+  locale={locale}
+  title={seo?.title || title}
+  description={seo?.description ?? text?.entry.data.lead}
+  preview={text?.isPreview}
+  content={
+    (text && {
+      collection: "pages",
+      id: text.entry.data.id,
+      slug: text.slug,
+    }) ||
+    undefined
+  }
+>
+  <slot />
+</Base>

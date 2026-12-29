@@ -1,0 +1,21 @@
+---
+import type { loadList } from "../content/load";
+import { localePath, type Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  items: Awaited<ReturnType<typeof loadList<"services">>>;
+}
+const { locale, items } = Astro.props;
+---
+
+<ul class="rows">
+  {items.map(({ data }) => (
+    <li>
+      <a class="row-link" href={localePath(locale, `services/${data.slug}`)}>
+        <h3>{data.title}</h3>
+        <span class="grey">{data.summary}</span>
+      </a>
+    </li>
+  ))}
+</ul>

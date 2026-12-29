@@ -1,0 +1,88 @@
+---
+import { contactPath } from "../features/contact-form";
+import {
+  formatPrice,
+  type PlanType,
+  type PublicPlan,
+} from "../features/prices";
+import type { Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import Section from "./Section.astro";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  plans: readonly PublicPlan[];
+}
+const { locale, slug, plans } = Astro.props;
+const words = WORDS[locale];
+const kinds: Record<PlanType, { name: string; text: string }> = {
+  monthly: { name: words.monthly, text: words.monthlyText },
+  annual: { name: words.annual, text: words.annualText },
+  one_payment: { name: words.onePayment, text: words.onePaymentText },
+  contact: { name: words.contactPlan, text: words.contactPlanText },
+};
+---
+
+{plans.length > 0 && (
+  <Section title={words.price}>
+    <p class="intro">{words.priceHint}</p>
+    <ul class="plans">
+      {plans.map(({ plan_key, type, prices }) => (
+        <li class="card plan">
+          <h3>{kinds[type].name}</h3>
+          <p>{kinds[type].text}</p>
+          {prices.map(([currency, price]) => (
+            <p class="price">
+              <bdi>{formatPrice(currency, price, locale)}</bdi>
+            </p>
+          ))}
+          {prices.length === 0 && type !== "contact" && (
+            <p class="grey">{words.askPrice}</p>
+          )}
+          <a
+            class="text-link"
+            href={contactPath(locale, "product", slug, plan_key)}
+          >
+            {type === "contact" ? words.contact : words.askPlan}
+            <span class="visually-hidden">: {kinds[type].name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+<style>
+  .intro {
+    margin-top: 0.625rem;
+  }
+
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.125rem;
+    margin-top: 2rem;
+  }
+
+  .plan {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 1.5rem;
+  }
+
+  .price {
+    margin-top: 0.75rem;
+    font: 600 1.5rem / 1.3 var(--font-title);
+  }
+
+  .price + .price {
+    margin-top: 0.25rem;
+  }
+
+  .plan .text-link {
+    margin-top: auto;
+    padding-top: 1.125rem;
+  }
+</style>

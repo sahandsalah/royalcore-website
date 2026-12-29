@@ -12,7 +12,7 @@ export interface ContactDetails {
 export const PLUGIN_ID = "royalcore";
 export const CONTACT_SETTING = "contact";
 
-const toLatinDigits = (text: string) =>
+export const toLatinDigits = (text: string) =>
   text.replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) & 0x0f));
 
 export function cleanContact(input: {

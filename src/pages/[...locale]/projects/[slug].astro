@@ -1,0 +1,158 @@
+---
+import { Image, PortableText } from "emdash/ui";
+import Call from "../../../components/Call.astro";
+import Gallery from "../../../components/Gallery.astro";
+import PageTop from "../../../components/PageTop.astro";
+import ProjectStatus from "../../../components/ProjectStatus.astro";
+import Section from "../../../components/Section.astro";
+import ServiceRows from "../../../components/ServiceRows.astro";
+import Steps from "../../../components/Steps.astro";
+import { loadItem, loadRelated } from "../../../content/load";
+import { contactPath } from "../../../features/contact-form";
+import { fallbackPage, pageLocale } from "../../../i18n/page";
+import { WORDS } from "../../../i18n/ui";
+import ItemPage from "../../../layouts/ItemPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const result = await loadItem("projects", locale, Astro.params.slug);
+if (result.state !== "found") {
+  return Astro.rewrite(fallbackPage(result.state));
+}
+const words = WORDS[locale];
+const { data } = result.entry;
+const [services, industries] = await Promise.all([
+  loadRelated("services", locale, data),
+  loadRelated("industries", locale, data),
+]);
+const gallery = data.gallery ?? [];
+const facts = [
+  {
+    name: words.industry,
+    text: industries.map((item) => item.data.title).join(", "),
+  },
+  {
+    name: words.technologies,
+    text: (data.technologies ?? []).map((item) => item.text).join(", "),
+  },
+  // Only with the client's permission.
+  { name: words.client, text: data.client_permission && data.client_name },
+  { name: words.year, text: data.year },
+].filter((fact) => fact.text);
+const parts = [
+  { title: words.goal, text: data.description },
+  { title: words.challenge, text: data.challenge },
+  { title: words.solution, text: data.solution },
+  { title: words.results, text: data.result },
+].filter(({ text }) => text && text.length > 0);
+---
+
+<ItemPage
+  locale={locale}
+  collection="projects"
+  result={result}
+  summary={data.summary}
+>
+  <PageTop locale={locale} title={data.title} lead={data.summary} item={data}>
+    <p slot="before" class="status">
+      <ProjectStatus locale={locale} status={data.project_status} />
+    </p>
+  </PageTop>
+  <div class="sheet">
+    <div>
+      {gallery[0] && (
+        <Section>
+          <div class="picture">
+            <Image
+              image={gallery[0].image}
+              alt=""
+              priority
+              placeholder={false}
+              sizes="(max-width: 75rem) 90vw, 75rem"
+            />
+          </div>
+        </Section>
+      )}
+      {(facts.length > 0 || parts.length > 0) && (
+        <Section>
+          <div class="split">
+            <dl class="facts">
+              {facts.map(({ name, text }) => (
+                <div>
+                  <dt class="grey">{name}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="parts">
+              {parts.map(({ title, text }) => (
+                <div>
+                  <h2>{title}</h2>
+                  <div class="rich">
+                    <PortableText value={text!} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+      )}
+      {gallery.length > 1 && (
+        <Section title={words.pictures}>
+          <Gallery locale={locale} pictures={gallery} name={words.picture} />
+        </Section>
+      )}
+      {data.case_steps && data.case_steps.length > 0 && (
+        <Section title={words.caseStudy}>
+          <Steps items={data.case_steps} />
+        </Section>
+      )}
+      {services.length > 0 && (
+        <Section title={words.relatedServices}>
+          <ServiceRows locale={locale} items={services} />
+        </Section>
+      )}
+      <Call
+        locale={locale}
+        topic={data.title}
+        title={words.similarTitle}
+        text={words.similarText}
+        button={words.similarButton}
+        href={contactPath(locale, "quotation", result.slug)}
+      />
+    </div>
+  </div>
+</ItemPage>
+
+<style>
+  .status {
+    margin-bottom: 1rem;
+  }
+
+  .facts {
+    align-self: start;
+    margin: 0;
+  }
+
+  .facts > div {
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts > div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .parts {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .parts .rich {
+    margin-top: 0.625rem;
+  }
+</style>

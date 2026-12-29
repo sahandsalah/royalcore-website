@@ -27,7 +27,6 @@
   --corner-label: 0.25rem;
 
   --side: 1.25rem;
-  --section: 4.5rem;
 }
 
 @media (min-width: 48rem) {
@@ -40,7 +39,6 @@
 @media (min-width: 75rem) {
   :root {
     --side: 4rem;
-    --section: 8rem;
   }
 }
 

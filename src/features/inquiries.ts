@@ -120,3 +120,43 @@ export async function countInquiries(
     .first<{ fresh: number; old: number }>();
   return { fresh: row?.fresh ?? 0, old: row?.old ?? 0 };
 }
+
+/** Saves an inquiry. Answers false when the same form was saved before. */
+export async function createInquiry(
+  db: D1Database,
+  inquiry: {
+    about: InquiryKind;
+    name: string;
+    phone: string | null;
+    email: string | null;
+    company: string | null;
+    subject: string;
+    message: string;
+    product: string | null;
+    locale: string;
+    key: string;
+  },
+): Promise<boolean> {
+  const { meta } = await db
+    .prepare(
+      `INSERT INTO rc_inquiries (id, kind, name, phone, email, company,
+         subject, message, product_group, locale, submit_key)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (submit_key) DO NOTHING`,
+    )
+    .bind(
+      crypto.randomUUID(),
+      inquiry.about,
+      inquiry.name,
+      inquiry.phone,
+      inquiry.email,
+      inquiry.company,
+      inquiry.subject,
+      inquiry.message,
+      inquiry.product,
+      inquiry.locale,
+      inquiry.key,
+    )
+    .run();
+  return meta.changes > 0;
+}

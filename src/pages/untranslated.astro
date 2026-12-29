@@ -1,0 +1,32 @@
+---
+import Button from "../components/Button.astro";
+import PageTop from "../components/PageTop.astro";
+import { localePath, splitPath } from "../i18n/config";
+import { visitedPath } from "../i18n/page";
+import { WORDS } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+
+/** Shown in place of a page that exists in English only. */
+const { locale } = splitPath(Astro.originPathname);
+const path = visitedPath(Astro.originPathname);
+if (!locale || locale === "en" || path === "/untranslated") {
+  return Astro.rewrite("/404");
+}
+const words = WORDS[locale];
+Astro.response.status = 404;
+---
+
+<Base locale={locale} title={words.untranslated} noindex>
+  <PageTop locale={locale} title={words.untranslated}>
+    <div class="buttons">
+      <Button href={localePath("en", path)}>{words.readEnglish}</Button>
+    </div>
+  </PageTop>
+  <div class="space"></div>
+</Base>
+
+<style>
+  .space {
+    height: 7.5rem;
+  }
+</style>

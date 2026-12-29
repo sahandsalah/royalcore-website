@@ -1,0 +1,5661 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "ROYALCORE starter content",
+    "description": "Approved texts and marked examples. docs/DEVELOPMENT.md explains how to load it.",
+    "author": "ROYALCORE"
+  },
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Categories",
+      "hierarchical": true,
+      "collections": ["articles"],
+      "terms": [
+        {
+          "slug": "guides",
+          "label": "Guides"
+        },
+        {
+          "slug": "news",
+          "label": "News"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tags",
+      "hierarchical": false,
+      "collections": ["articles"],
+      "terms": [
+        {
+          "slug": "planning",
+          "label": "Planning"
+        },
+        {
+          "slug": "products",
+          "label": "Products"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "id": "menu:primary:en",
+      "name": "primary",
+      "label": "Main menu, English",
+      "locale": "en",
+      "items": [
+        {
+          "id": "item:primary:services:en",
+          "type": "custom",
+          "label": "Services",
+          "url": "/en/services"
+        },
+        {
+          "id": "item:primary:products:en",
+          "type": "custom",
+          "label": "Products",
+          "url": "/en/products"
+        },
+        {
+          "id": "item:primary:projects:en",
+          "type": "custom",
+          "label": "Projects",
+          "url": "/en/projects"
+        },
+        {
+          "id": "item:primary:insights:en",
+          "type": "custom",
+          "label": "Insights",
+          "url": "/en/insights"
+        },
+        {
+          "id": "item:primary:about:en",
+          "type": "custom",
+          "label": "About us",
+          "url": "/en/about"
+        }
+      ]
+    },
+    {
+      "id": "menu:primary:ar",
+      "name": "primary",
+      "label": "Main menu, Arabic",
+      "locale": "ar",
+      "translationOf": "menu:primary:en",
+      "items": [
+        {
+          "id": "item:primary:services:ar",
+          "type": "custom",
+          "label": "الخدمات",
+          "url": "/ar/services",
+          "translationOf": "item:primary:services:en"
+        },
+        {
+          "id": "item:primary:products:ar",
+          "type": "custom",
+          "label": "المنتجات",
+          "url": "/ar/products",
+          "translationOf": "item:primary:products:en"
+        },
+        {
+          "id": "item:primary:projects:ar",
+          "type": "custom",
+          "label": "المشاريع",
+          "url": "/ar/projects",
+          "translationOf": "item:primary:projects:en"
+        },
+        {
+          "id": "item:primary:insights:ar",
+          "type": "custom",
+          "label": "مقالات",
+          "url": "/ar/insights",
+          "translationOf": "item:primary:insights:en"
+        },
+        {
+          "id": "item:primary:about:ar",
+          "type": "custom",
+          "label": "من نحن",
+          "url": "/ar/about",
+          "translationOf": "item:primary:about:en"
+        }
+      ]
+    },
+    {
+      "id": "menu:primary:ckb",
+      "name": "primary",
+      "label": "Main menu, Kurdish",
+      "locale": "ckb",
+      "translationOf": "menu:primary:en",
+      "items": [
+        {
+          "id": "item:primary:services:ckb",
+          "type": "custom",
+          "label": "خزمەتگوزارییەکان",
+          "url": "/ckb/services",
+          "translationOf": "item:primary:services:en"
+        },
+        {
+          "id": "item:primary:products:ckb",
+          "type": "custom",
+          "label": "بەرهەمەکان",
+          "url": "/ckb/products",
+          "translationOf": "item:primary:products:en"
+        },
+        {
+          "id": "item:primary:projects:ckb",
+          "type": "custom",
+          "label": "پرۆژەکان",
+          "url": "/ckb/projects",
+          "translationOf": "item:primary:projects:en"
+        },
+        {
+          "id": "item:primary:insights:ckb",
+          "type": "custom",
+          "label": "بابەتەکان",
+          "url": "/ckb/insights",
+          "translationOf": "item:primary:insights:en"
+        },
+        {
+          "id": "item:primary:about:ckb",
+          "type": "custom",
+          "label": "دەربارەی ئێمە",
+          "url": "/ckb/about",
+          "translationOf": "item:primary:about:en"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer:en",
+      "name": "footer",
+      "label": "Footer menu, English",
+      "locale": "en",
+      "items": [
+        {
+          "id": "item:footer:industries:en",
+          "type": "custom",
+          "label": "Industries",
+          "url": "/en/industries"
+        },
+        {
+          "id": "item:footer:privacy:en",
+          "type": "custom",
+          "label": "Privacy",
+          "url": "/en/privacy"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer:ar",
+      "name": "footer",
+      "label": "Footer menu, Arabic",
+      "locale": "ar",
+      "translationOf": "menu:footer:en",
+      "items": [
+        {
+          "id": "item:footer:industries:ar",
+          "type": "custom",
+          "label": "القطاعات",
+          "url": "/ar/industries",
+          "translationOf": "item:footer:industries:en"
+        },
+        {
+          "id": "item:footer:privacy:ar",
+          "type": "custom",
+          "label": "الخصوصية",
+          "url": "/ar/privacy",
+          "translationOf": "item:footer:privacy:en"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer:ckb",
+      "name": "footer",
+      "label": "Footer menu, Kurdish",
+      "locale": "ckb",
+      "translationOf": "menu:footer:en",
+      "items": [
+        {
+          "id": "item:footer:industries:ckb",
+          "type": "custom",
+          "label": "بوارەکان",
+          "url": "/ckb/industries",
+          "translationOf": "item:footer:industries:en"
+        },
+        {
+          "id": "item:footer:privacy:ckb",
+          "type": "custom",
+          "label": "تایبەتمەندی",
+          "url": "/ckb/privacy",
+          "translationOf": "item:footer:privacy:en"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "pages:home:en",
+        "slug": "home",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Smart systems, built around you",
+          "lead": "Custom software and mobile apps that work the way your business works.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2",
+                  "text": "ROYALCORE is an IT and digital solutions company. We build software for businesses in the Middle East, and offer ready-made products for those who want to start sooner.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:home:ar",
+        "slug": "home",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:home:en",
+        "data": {
+          "title": "أنظمة ذكية، مصمّمة لعملك",
+          "lead": "برمجيات وتطبيقات هاتف تعمل بالطريقة التي يعمل بها نشاطك.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4",
+                  "text": "ROYALCORE شركة لتقنية المعلومات والحلول الرقمية. نبني البرمجيات للشركات في الشرق الأوسط، ونقدّم منتجات جاهزة لمن يريد أن يبدأ أسرع.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:home:ckb",
+        "slug": "home",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:home:en",
+        "data": {
+          "title": "سیستەمی زیرەک، بەپێی کارەکەت",
+          "lead": "نەرمەکاڵا و ئەپی مۆبایل کە بە شێوازی کارکردنی تۆ کار دەکەن.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6",
+                  "text": "ROYALCORE کۆمپانیایەکی تەکنەلۆژیای زانیاری و چارەسەری دیجیتاڵە. نەرمەکاڵا بۆ کۆمپانیاکانی ڕۆژهەڵاتی ناوەڕاست دروست دەکەین، و بەرهەمی ئامادەمان هەیە بۆ ئەوانەی دەیانەوێت زووتر دەست پێ بکەن.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:services:en",
+        "slug": "services",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Services",
+          "lead": "Seven ways we can help your business.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:services:ar",
+        "slug": "services",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:services:en",
+        "data": {
+          "title": "الخدمات",
+          "lead": "سبع طرق نساعد بها عملك.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:services:ckb",
+        "slug": "services",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:services:en",
+        "data": {
+          "title": "خزمەتگوزارییەکان",
+          "lead": "حەوت ڕێگا بۆ یارمەتیدانی کارەکەت.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:products:en",
+        "slug": "products",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Products",
+          "lead": "Ready-made software you can ask for today, or follow while we build it.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:products:ar",
+        "slug": "products",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:products:en",
+        "data": {
+          "title": "المنتجات",
+          "lead": "برمجيات جاهزة يمكنك طلبها اليوم، أو متابعتها أثناء بنائها.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:products:ckb",
+        "slug": "products",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:products:en",
+        "data": {
+          "title": "بەرهەمەکان",
+          "lead": "نەرمەکاڵای ئامادە کە ئەمڕۆ دەتوانیت داوای بکەیت، یان لە کاتی دروستکردنیدا بەدوایدا بچیت.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:projects:en",
+        "slug": "projects",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Projects",
+          "lead": "Work we have finished, and work in progress.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:projects:ar",
+        "slug": "projects",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:projects:en",
+        "data": {
+          "title": "المشاريع",
+          "lead": "أعمال أنجزناها وأعمال قيد التنفيذ.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:projects:ckb",
+        "slug": "projects",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:projects:en",
+        "data": {
+          "title": "پرۆژەکان",
+          "lead": "ئەو کارانەی تەواومان کردوون و ئەوانەی بەردەوامن.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:industries:en",
+        "slug": "industries",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Industries we can serve",
+          "lead": "These are areas we can build for. They are not a list of our customers.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:industries:ar",
+        "slug": "industries",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:industries:en",
+        "data": {
+          "title": "قطاعات يمكننا خدمتها",
+          "lead": "هذه مجالات يمكننا أن نبني لها، وليست قائمة بعملائنا.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:industries:ckb",
+        "slug": "industries",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:industries:en",
+        "data": {
+          "title": "ئەو بوارانەی دەتوانین خزمەتیان بکەین",
+          "lead": "ئەمانە ئەو بوارانەن کە دەتوانین سیستەمیان بۆ دروست بکەین، لیستی کڕیارەکانمان نین.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:insights:en",
+        "slug": "insights",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Insights",
+          "lead": "Short articles about software and running a business.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:insights:ar",
+        "slug": "insights",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:insights:en",
+        "data": {
+          "title": "مقالات",
+          "lead": "مقالات قصيرة عن البرمجيات وإدارة الأعمال.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:insights:ckb",
+        "slug": "insights",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:insights:en",
+        "data": {
+          "title": "بابەتەکان",
+          "lead": "بابەتی کورت دەربارەی نەرمەکاڵا و بەڕێوەبردنی کار.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:about:en",
+        "slug": "about",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "About us",
+          "lead": "An IT and digital solutions company for businesses in the Middle East.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8",
+                  "text": "We build custom software, websites and mobile apps, and we offer ready-made products. We work in English, Arabic and Kurdish.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:about:ar",
+        "slug": "about",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:about:en",
+        "data": {
+          "title": "من نحن",
+          "lead": "شركة لتقنية المعلومات والحلول الرقمية تخدم الشركات في الشرق الأوسط.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ka",
+                  "text": "نبني برمجيات مخصصة ومواقع وتطبيقات هاتف، ونقدّم منتجات جاهزة. نعمل بالإنجليزية والعربية والكردية.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:about:ckb",
+        "slug": "about",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:about:en",
+        "data": {
+          "title": "دەربارەی ئێمە",
+          "lead": "کۆمپانیایەکی تەکنەلۆژیای زانیاری و چارەسەری دیجیتاڵ بۆ کۆمپانیاکانی ڕۆژهەڵاتی ناوەڕاست.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "kb",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc",
+                  "text": "نەرمەکاڵای تایبەت و ماڵپەڕ و بەرنامەی مۆبایل دروست دەکەین و بەرهەمی ئامادەشمان هەیە. بە ئینگلیزی و عەرەبی و کوردی کار دەکەین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:contact:en",
+        "slug": "contact",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Contact us",
+          "lead": "WhatsApp is the quickest way. You can also write to us here.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:contact:ar",
+        "slug": "contact",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:contact:en",
+        "data": {
+          "title": "تواصل معنا",
+          "lead": "واتساب هو أسرع طريقة. ويمكنك أيضاً أن تكتب لنا هنا.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:contact:ckb",
+        "slug": "contact",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:contact:en",
+        "data": {
+          "title": "پەیوەندی",
+          "lead": "واتسئاپ خێراترین ڕێگایە. دەتوانیت لێرەش بۆمان بنووسیت.",
+          "content": [],
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "pages:privacy:en",
+        "slug": "privacy",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Privacy",
+          "lead": "What we collect, why, and how to have it deleted.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "kd",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ke",
+                  "text": "What we collect",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kf",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kg",
+                  "text": "Your name, phone or email, company if you give it, and your message.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kh",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ki",
+                  "text": "Why",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kj",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kk",
+                  "text": "Only to answer you.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kl",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "km",
+                  "text": "How long we keep it",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kn",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ko",
+                  "text": "The time is decided before launch.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kp",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kq",
+                  "text": "How to have it deleted",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kr",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ks",
+                  "text": "Write to us, and we delete your message and details.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "pages:privacy:ar",
+        "slug": "privacy",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "pages:privacy:en",
+        "data": {
+          "title": "الخصوصية",
+          "lead": "ما الذي نجمعه، ولماذا، وكيف تطلب حذفه.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "kt",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ku",
+                  "text": "ما الذي نجمعه",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kv",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kw",
+                  "text": "اسمك، ورقم هاتفك أو بريدك الإلكتروني، واسم الشركة إذا كتبته، ورسالتك.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kx",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ky",
+                  "text": "لماذا",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kz",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k10",
+                  "text": "للرد عليك فقط.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k11",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k12",
+                  "text": "كم من الوقت نحتفظ بها",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k13",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k14",
+                  "text": "تحدّد المدة قبل الإطلاق.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k15",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k16",
+                  "text": "كيف تطلب حذفها",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k17",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k18",
+                  "text": "اكتب لنا، وسنحذف رسالتك وبياناتك.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "pages:privacy:ckb",
+        "slug": "privacy",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "pages:privacy:en",
+        "data": {
+          "title": "تایبەتمەندی",
+          "lead": "چی کۆ دەکەینەوە، بۆچی، و چۆن داوای سڕینەوەی بکەیت.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k19",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1a",
+                  "text": "چی کۆ دەکەینەوە",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1c",
+                  "text": "ناوت، ژمارەی مۆبایل یان ئیمەیڵت، ناوی کۆمپانیا ئەگەر بینووسیت، و نامەکەت.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1d",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1e",
+                  "text": "بۆچی",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1g",
+                  "text": "تەنها بۆ وەڵامدانەوەت.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1i",
+                  "text": "چەند دەیهێڵینەوە",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1k",
+                  "text": "ماوەکە پێش بڵاوکردنەوە دیاری دەکرێت.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1l",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1m",
+                  "text": "چۆن داوای سڕینەوەی بکەیت",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1o",
+                  "text": "بۆمان بنووسە، نامەکەت و زانیارییەکانت دەسڕینەوە.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "is_placeholder": true
+        }
+      }
+    ],
+    "services": [
+      {
+        "id": "services:custom-software:en",
+        "slug": "custom-software",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Custom software",
+          "summary": "Made for the way you already work.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k1p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1q",
+                  "text": "Custom software is a system made for one business. It follows the steps your team already knows, and leaves out what you do not need.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1r",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1s",
+                  "text": "Our approach",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1u",
+                  "text": "We start with the part that costs you the most time, show it to your team early, and continue from what they tell us.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "It fits",
+              "text": "The screens use your words and follow your steps."
+            },
+            {
+              "title": "Less repeated work",
+              "text": "Information is typed once and used everywhere."
+            },
+            {
+              "title": "Room to grow",
+              "text": "New parts can be added when your business changes."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "Internal systems for daily work"
+            },
+            {
+              "text": "Orders and requests"
+            },
+            {
+              "text": "Staff permissions"
+            },
+            {
+              "text": "Reports"
+            },
+            {
+              "text": "Connections to systems you already use"
+            }
+          ],
+          "order": 1,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:custom-software:ar",
+        "slug": "custom-software",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "services:custom-software:en",
+        "data": {
+          "title": "برمجيات مخصصة",
+          "summary": "مصنوعة لطريقة عملك الحالية.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k1v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1w",
+                  "text": "البرمجيات المخصصة نظام يُصنع لعمل واحد. يتبع الخطوات التي يعرفها فريقك، ويترك ما لا تحتاجه.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1x",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1y",
+                  "text": "طريقة عملنا",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1z",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k20",
+                  "text": "نبدأ بالجزء الذي يأخذ أكثر وقتك، ونعرضه على فريقك مبكراً، ثم نكمل بناءً على ما يقوله.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "يناسب عملك",
+              "text": "الشاشات تستخدم كلماتك وتتبع خطواتك."
+            },
+            {
+              "title": "تكرار أقل",
+              "text": "تُكتب المعلومة مرة واحدة وتُستخدم في كل مكان."
+            },
+            {
+              "title": "مجال للنمو",
+              "text": "يمكن إضافة أجزاء جديدة عندما يتغير عملك."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "أنظمة داخلية للعمل اليومي"
+            },
+            {
+              "text": "الطلبات والمعاملات"
+            },
+            {
+              "text": "صلاحيات الموظفين"
+            },
+            {
+              "text": "التقارير"
+            },
+            {
+              "text": "الربط مع الأنظمة التي تستخدمها"
+            }
+          ],
+          "order": 1,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:custom-software:ckb",
+        "slug": "custom-software",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "services:custom-software:en",
+        "data": {
+          "title": "نەرمەکاڵای تایبەت",
+          "summary": "بۆ شێوازی کارکردنی ئێستات دروست دەکرێت.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k21",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k22",
+                  "text": "نەرمەکاڵای تایبەت سیستەمێکە بۆ یەک کار دروست دەکرێت. شوێن ئەو هەنگاوانە دەکەوێت کە تیمەکەت دەیانزانێت، و ئەوەی پێویستت نییە تێیدا نییە.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k23",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k24",
+                  "text": "شێوازی کارمان",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k25",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k26",
+                  "text": "بەو بەشە دەست پێ دەکەین کە زۆرترین کاتت لێ دەگرێت، زوو پیشانی تیمەکەتی دەدەین، و بەپێی قسەی ئەوان بەردەوام دەبین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "لەگەڵ کارەکەت دەگونجێت",
+              "text": "شاشەکان وشەکانی خۆت بەکار دەهێنن و شوێن هەنگاوەکانت دەکەون."
+            },
+            {
+              "title": "کاری دووبارەی کەمتر",
+              "text": "زانیاری یەک جار دەنووسرێت و لە هەموو شوێنێک بەکار دێت."
+            },
+            {
+              "title": "جێگا بۆ گەشە",
+              "text": "کاتێک کارەکەت دەگۆڕێت، بەشی نوێ زیاد دەکرێت."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "سیستەمی ناوخۆیی بۆ کاری ڕۆژانە"
+            },
+            {
+              "text": "داواکارییەکان"
+            },
+            {
+              "text": "دەسەڵاتی کارمەندان"
+            },
+            {
+              "text": "ڕاپۆرتەکان"
+            },
+            {
+              "text": "بەستنەوە بەو سیستەمانەی ئێستا بەکاریان دەهێنیت"
+            }
+          ],
+          "order": 1,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:websites-and-web-applications:en",
+        "slug": "websites-and-web-applications",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Websites and web applications",
+          "summary": "Your business tools, open in any browser.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k27",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k28",
+                  "text": "A website tells people who you are. A web application lets them do something: order, book, or follow a request. Both open in any browser, with nothing to install.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k29",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2a",
+                  "text": "Our approach",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2c",
+                  "text": "We agree on the pages and their content first, show you the design, and build only after you approve it.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "Easy to reach",
+              "text": "It works on phones, tablets and computers."
+            },
+            {
+              "title": "In your customers' language",
+              "text": "English, Arabic and Kurdish, each with the right reading direction."
+            },
+            {
+              "title": "You stay in control",
+              "text": "You can change texts and pictures yourself."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "Company websites"
+            },
+            {
+              "text": "Online stores and catalogues"
+            },
+            {
+              "text": "Booking and request pages"
+            },
+            {
+              "text": "Customer areas"
+            },
+            {
+              "text": "Admin areas"
+            }
+          ],
+          "order": 2,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:websites-and-web-applications:ar",
+        "slug": "websites-and-web-applications",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "services:websites-and-web-applications:en",
+        "data": {
+          "title": "مواقع وتطبيقات ويب",
+          "summary": "أدوات عملك في أي متصفح.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k2d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2e",
+                  "text": "الموقع يخبر الناس من أنت. وتطبيق الويب يتيح لهم أن يفعلوا شيئاً: يطلبوا أو يحجزوا أو يتابعوا طلباً. كلاهما يفتح في أي متصفح دون تثبيت شيء.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2f",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2g",
+                  "text": "طريقة عملنا",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2h",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2i",
+                  "text": "نتفق أولاً على الصفحات ومحتواها، ونعرض عليك التصميم، ولا نبني إلا بعد موافقتك.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "سهل الوصول",
+              "text": "يعمل على الهواتف والأجهزة اللوحية والحواسيب."
+            },
+            {
+              "title": "بلغة عملائك",
+              "text": "الإنجليزية والعربية والكردية، ولكل منها اتجاه القراءة الصحيح."
+            },
+            {
+              "title": "أنت المتحكم",
+              "text": "يمكنك تغيير النصوص والصور بنفسك."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "مواقع الشركات"
+            },
+            {
+              "text": "المتاجر والكتالوجات الإلكترونية"
+            },
+            {
+              "text": "صفحات الحجز والطلبات"
+            },
+            {
+              "text": "مساحات العملاء"
+            },
+            {
+              "text": "لوحات الإدارة"
+            }
+          ],
+          "order": 2,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:websites-and-web-applications:ckb",
+        "slug": "websites-and-web-applications",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "services:websites-and-web-applications:en",
+        "data": {
+          "title": "ماڵپەڕ و بەرنامەی وێب",
+          "summary": "ئامرازەکانی کارەکەت لە هەر وێبگەڕێکدا.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k2j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2k",
+                  "text": "ماڵپەڕ بە خەڵک دەڵێت تۆ کێیت. بەرنامەی وێب ڕێگەیان پێ دەدات کارێک بکەن: داوا بکەن، شوێن بگرن، یان بەدوای داواکارییەکدا بچن. هەردووکیان لە هەر وێبگەڕێکدا دەکرێنەوە، بەبێ دامەزراندن.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2l",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2m",
+                  "text": "شێوازی کارمان",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2o",
+                  "text": "سەرەتا لەسەر پەڕەکان و ناوەڕۆکیان ڕێک دەکەوین، دیزاینەکەت پیشان دەدەین، و تەنها دوای پەسەندکردنت دروستی دەکەین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "بە ئاسانی دەگەنە لای",
+              "text": "لەسەر مۆبایل و تابلێت و کۆمپیوتەر کار دەکات."
+            },
+            {
+              "title": "بە زمانی کڕیارەکانت",
+              "text": "ئینگلیزی و عەرەبی و کوردی، هەر یەکە بە ئاراستەی دروستی خوێندنەوە."
+            },
+            {
+              "title": "کۆنترۆڵ لای خۆتە",
+              "text": "خۆت دەتوانیت دەق و وێنەکان بگۆڕیت."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "ماڵپەڕی کۆمپانیا"
+            },
+            {
+              "text": "فرۆشگا و کەتەلۆگی ئۆنلاین"
+            },
+            {
+              "text": "پەڕەی شوێنگرتن و داواکاری"
+            },
+            {
+              "text": "بەشی کڕیاران"
+            },
+            {
+              "text": "بەشی بەڕێوەبردن"
+            }
+          ],
+          "order": 2,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:mobile-applications:en",
+        "slug": "mobile-applications",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Mobile applications",
+          "summary": "Your own app on phones and tablets.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k2p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2q",
+                  "text": "A mobile app puts your service in your customer's hand, or your system in your team's pocket.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2r",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2s",
+                  "text": "Our approach",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2u",
+                  "text": "We first decide which few tasks the app must do well, then design and build around them.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "Close to your customers",
+              "text": "They open you with one tap."
+            },
+            {
+              "title": "Work away from the desk",
+              "text": "Your team can see and add information where they are."
+            },
+            {
+              "title": "Connected",
+              "text": "The app uses the same information as your other systems."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "Apps for customers"
+            },
+            {
+              "text": "Apps for your own team"
+            },
+            {
+              "text": "Orders and deliveries"
+            },
+            {
+              "text": "Notifications"
+            },
+            {
+              "text": "Connection to your website or system"
+            }
+          ],
+          "order": 3,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:mobile-applications:ar",
+        "slug": "mobile-applications",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "services:mobile-applications:en",
+        "data": {
+          "title": "تطبيقات الهاتف",
+          "summary": "تطبيقك الخاص على الهواتف والأجهزة اللوحية.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k2v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2w",
+                  "text": "تطبيق الهاتف يضع خدمتك في يد عميلك، أو نظامك في جيب فريقك.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2x",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2y",
+                  "text": "طريقة عملنا",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2z",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k30",
+                  "text": "نحدّد أولاً المهام القليلة التي يجب أن يؤديها التطبيق جيداً، ثم نصمّم ونبني حولها.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "قريب من عملائك",
+              "text": "يفتحون خدمتك بلمسة واحدة."
+            },
+            {
+              "title": "العمل بعيداً عن المكتب",
+              "text": "يرى فريقك المعلومات ويضيفها أينما كان."
+            },
+            {
+              "title": "متصل",
+              "text": "يستخدم التطبيق معلومات أنظمتك الأخرى نفسها."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "تطبيقات للعملاء"
+            },
+            {
+              "text": "تطبيقات لفريقك"
+            },
+            {
+              "text": "الطلبات والتوصيل"
+            },
+            {
+              "text": "الإشعارات"
+            },
+            {
+              "text": "الربط مع موقعك أو نظامك"
+            }
+          ],
+          "order": 3,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:mobile-applications:ckb",
+        "slug": "mobile-applications",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "services:mobile-applications:en",
+        "data": {
+          "title": "بەرنامەی مۆبایل",
+          "summary": "ئەپی تایبەتی خۆت لەسەر مۆبایل و تابلێت.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k31",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k32",
+                  "text": "بەرنامەی مۆبایل خزمەتگوزارییەکەت دەخاتە دەستی کڕیار، یان سیستەمەکەت دەخاتە گیرفانی تیمەکەت.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k33",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k34",
+                  "text": "شێوازی کارمان",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k35",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k36",
+                  "text": "سەرەتا دیاری دەکەین بەرنامەکە کام چەند کارە دەبێت بە باشی بکات، پاشان لە دەوری ئەوان دیزاین و دروستی دەکەین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "نزیک لە کڕیارەکانت",
+              "text": "بە یەک دەستلێدان دەتکەنەوە."
+            },
+            {
+              "title": "کارکردن لە دەرەوەی نووسینگە",
+              "text": "تیمەکەت لە هەر شوێنێک بێت زانیاری دەبینێت و زیادی دەکات."
+            },
+            {
+              "title": "بەستراوە",
+              "text": "بەرنامەکە هەمان زانیاری سیستەمەکانی ترت بەکار دەهێنێت."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "بەرنامە بۆ کڕیاران"
+            },
+            {
+              "text": "بەرنامە بۆ تیمی خۆت"
+            },
+            {
+              "text": "داواکاری و گەیاندن"
+            },
+            {
+              "text": "ئاگادارکردنەوە"
+            },
+            {
+              "text": "بەستنەوە بە ماڵپەڕ یان سیستەمەکەت"
+            }
+          ],
+          "order": 3,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:erp-and-business-management:en",
+        "slug": "erp-and-business-management",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "ERP and business management",
+          "summary": "Sales, stock, purchases and accounts in one system.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k37",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k38",
+                  "text": "An ERP system joins the parts of your business. A sale lowers the stock, updates the accounts and appears in your report, without anyone typing it twice.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k39",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3a",
+                  "text": "Our approach",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3c",
+                  "text": "We start with the part you need most, connect it to what you already use, and add the rest step by step.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "Less repeated work",
+              "text": "Information is typed once and used everywhere."
+            },
+            {
+              "title": "Fewer mistakes",
+              "text": "Everyone works from the same numbers."
+            },
+            {
+              "title": "A clear view",
+              "text": "You see how the business is doing without asking around."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "Sales and invoices"
+            },
+            {
+              "text": "Stock and warehouses"
+            },
+            {
+              "text": "Suppliers and purchases"
+            },
+            {
+              "text": "Accounts and payments"
+            },
+            {
+              "text": "Staff permissions"
+            },
+            {
+              "text": "Reports"
+            }
+          ],
+          "order": 4,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:erp-and-business-management:ar",
+        "slug": "erp-and-business-management",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "services:erp-and-business-management:en",
+        "data": {
+          "title": "أنظمة ERP وإدارة الأعمال",
+          "summary": "المبيعات والمخزون والمشتريات والحسابات في نظام واحد.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k3d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3e",
+                  "text": "نظام ERP يربط أجزاء عملك. كل عملية بيع تُنقص المخزون وتحدّث الحسابات وتظهر في تقريرك، دون أن يكتبها أحد مرتين.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3f",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3g",
+                  "text": "طريقة عملنا",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3h",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3i",
+                  "text": "نبدأ بالجزء الذي تحتاجه أكثر، ونربطه بما تستخدمه الآن، ثم نضيف الباقي خطوة بخطوة.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "تكرار أقل",
+              "text": "تُكتب المعلومة مرة واحدة وتُستخدم في كل مكان."
+            },
+            {
+              "title": "أخطاء أقل",
+              "text": "يعمل الجميع على الأرقام نفسها."
+            },
+            {
+              "title": "رؤية واضحة",
+              "text": "ترى كيف يسير العمل دون أن تسأل أحداً."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "المبيعات والفواتير"
+            },
+            {
+              "text": "المخزون والمستودعات"
+            },
+            {
+              "text": "الموردون والمشتريات"
+            },
+            {
+              "text": "الحسابات والمدفوعات"
+            },
+            {
+              "text": "صلاحيات الموظفين"
+            },
+            {
+              "text": "التقارير"
+            }
+          ],
+          "order": 4,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:erp-and-business-management:ckb",
+        "slug": "erp-and-business-management",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "services:erp-and-business-management:en",
+        "data": {
+          "title": "ERP و بەڕێوەبردنی کار",
+          "summary": "فرۆشتن، کۆگا، کڕین و ژمێریاری لە یەک سیستەمدا.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k3j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3k",
+                  "text": "سیستەمی ERP بەشەکانی کارەکەت پێکەوە دەبەستێتەوە. فرۆشتنێک کۆگا کەم دەکاتەوە، ژمێریاری نوێ دەکاتەوە و لە ڕاپۆرتەکەتدا دەردەکەوێت، بەبێ ئەوەی کەس دوو جار بینووسێت.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3l",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3m",
+                  "text": "شێوازی کارمان",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3o",
+                  "text": "بەو بەشە دەست پێ دەکەین کە زۆرترین پێویستیت پێیەتی، دەیبەستینەوە بەوەی ئێستا بەکاری دەهێنیت، و ئەوانی تر هەنگاو بە هەنگاو زیاد دەکەین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "کاری دووبارەی کەمتر",
+              "text": "زانیاری یەک جار دەنووسرێت و لە هەموو شوێنێک بەکار دێت."
+            },
+            {
+              "title": "هەڵەی کەمتر",
+              "text": "هەمووان لەسەر هەمان ژمارە کار دەکەن."
+            },
+            {
+              "title": "بینینێکی ڕوون",
+              "text": "دەبینیت کارەکە چۆن بەڕێوە دەچێت بەبێ پرسیارکردن."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "فرۆشتن و وەسڵ"
+            },
+            {
+              "text": "کۆگاکان"
+            },
+            {
+              "text": "دابینکەران و کڕین"
+            },
+            {
+              "text": "ژمێریاری و پارەدان"
+            },
+            {
+              "text": "دەسەڵاتی کارمەندان"
+            },
+            {
+              "text": "ڕاپۆرتەکان"
+            }
+          ],
+          "order": 4,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:it-consulting:en",
+        "slug": "it-consulting",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "IT consulting",
+          "summary": "Clear advice before you spend.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k3p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3q",
+                  "text": "Before you buy or build a system, it helps to know what you really need. We look at how you work and tell you what we would do, and what we would not.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3r",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3s",
+                  "text": "Our approach",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3u",
+                  "text": "We listen first, look at how the work is done today, and write down our advice.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "Spend once",
+              "text": "You choose with clear reasons, before paying for the wrong thing."
+            },
+            {
+              "title": "Plain words",
+              "text": "You get advice you can read without a technical background."
+            },
+            {
+              "title": "A plan you can use",
+              "text": "You can follow it with us or with someone else."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "A review of the systems you use"
+            },
+            {
+              "text": "Choosing between ready-made and custom software"
+            },
+            {
+              "text": "A plan with steps and priorities"
+            },
+            {
+              "text": "Questions to ask a supplier"
+            }
+          ],
+          "order": 5,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:it-consulting:ar",
+        "slug": "it-consulting",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "services:it-consulting:en",
+        "data": {
+          "title": "استشارات تقنية",
+          "summary": "نصيحة واضحة قبل أن تنفق.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k3v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3w",
+                  "text": "قبل أن تشتري نظاماً أو تبنيه، من المفيد أن تعرف ما تحتاجه حقاً. ننظر إلى طريقة عملك ونخبرك بما كنا سنفعله وما لم نكن لنفعله.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3x",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3y",
+                  "text": "طريقة عملنا",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3z",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k40",
+                  "text": "نستمع أولاً، وننظر كيف يُنجز العمل اليوم، ثم نكتب لك نصيحتنا.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "أنفق مرة واحدة",
+              "text": "تختار بأسباب واضحة قبل أن تدفع لشيء غير مناسب."
+            },
+            {
+              "title": "كلمات بسيطة",
+              "text": "تحصل على نصيحة تفهمها دون خلفية تقنية."
+            },
+            {
+              "title": "خطة قابلة للاستخدام",
+              "text": "يمكنك تنفيذها معنا أو مع غيرنا."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "مراجعة الأنظمة التي تستخدمها"
+            },
+            {
+              "text": "الاختيار بين الجاهز والمخصص"
+            },
+            {
+              "text": "خطة بخطوات وأولويات"
+            },
+            {
+              "text": "أسئلة تطرحها على المورّد"
+            }
+          ],
+          "order": 5,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:it-consulting:ckb",
+        "slug": "it-consulting",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "services:it-consulting:en",
+        "data": {
+          "title": "ڕاوێژی تەکنەلۆژیا",
+          "summary": "ئامۆژگاری ڕوون پێش ئەوەی پارە خەرج بکەیت.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k41",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k42",
+                  "text": "پێش ئەوەی سیستەمێک بکڕیت یان دروستی بکەیت، باشە بزانیت بەڕاستی چیت پێویستە. سەیری شێوازی کارت دەکەین و پێت دەڵێین ئێمە چیمان دەکرد و چیمان نەدەکرد.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k43",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k44",
+                  "text": "شێوازی کارمان",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k45",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k46",
+                  "text": "سەرەتا گوێ دەگرین، سەیر دەکەین ئەمڕۆ کارەکە چۆن دەکرێت، و ئامۆژگارییەکەمان دەنووسین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "یەک جار خەرج بکە",
+              "text": "بە هۆکاری ڕوون هەڵدەبژێریت، پێش ئەوەی پارە بۆ شتێکی هەڵە بدەیت."
+            },
+            {
+              "title": "وشەی سادە",
+              "text": "ئامۆژگارییەک وەردەگریت کە بەبێ زانیاری تەکنیکی تێی دەگەیت."
+            },
+            {
+              "title": "پلانێک کە بەکار بێت",
+              "text": "دەتوانیت لەگەڵ ئێمە یان کەسێکی تر جێبەجێی بکەیت."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "پێداچوونەوەی ئەو سیستەمانەی بەکاریان دەهێنیت"
+            },
+            {
+              "text": "هەڵبژاردن لە نێوان ئامادە و تایبەتدا"
+            },
+            {
+              "text": "پلانێک بە هەنگاو و گرنگییەوە"
+            },
+            {
+              "text": "ئەو پرسیارانەی لە دابینکەر دەیانکەیت"
+            }
+          ],
+          "order": 5,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:database-development:en",
+        "slug": "database-development",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Database development",
+          "summary": "Your information, organised and easy to find.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k47",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k48",
+                  "text": "A database keeps your information in one place, in an order that makes it easy to find. It replaces files that are copied, renamed and lost.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k49",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4a",
+                  "text": "Our approach",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4c",
+                  "text": "We first study the information you have and how you use it. Your original files stay as they are until the new database is checked.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "Find it quickly",
+              "text": "One search instead of many files."
+            },
+            {
+              "title": "One correct version",
+              "text": "Everyone sees the same, latest information."
+            },
+            {
+              "title": "Protected",
+              "text": "You decide who can see and change what."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "Design of new databases"
+            },
+            {
+              "text": "Moving information out of spreadsheets"
+            },
+            {
+              "text": "Cleaning up double and missing records"
+            },
+            {
+              "text": "Backups"
+            },
+            {
+              "text": "Making slow systems faster"
+            }
+          ],
+          "order": 6,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:database-development:ar",
+        "slug": "database-development",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "services:database-development:en",
+        "data": {
+          "title": "تطوير قواعد البيانات",
+          "summary": "معلوماتك مرتبة وسهلة الوصول.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k4d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4e",
+                  "text": "قاعدة البيانات تحفظ معلوماتك في مكان واحد وبترتيب يسهّل العثور عليها. وهي بديل عن الملفات التي تُنسخ وتتغير أسماؤها وتضيع.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4f",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4g",
+                  "text": "طريقة عملنا",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4h",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4i",
+                  "text": "ندرس أولاً المعلومات التي لديك وكيف تستخدمها. وتبقى ملفاتك الأصلية كما هي حتى نتحقق من القاعدة الجديدة.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "اعثر عليها بسرعة",
+              "text": "بحث واحد بدلاً من ملفات كثيرة."
+            },
+            {
+              "title": "نسخة صحيحة واحدة",
+              "text": "يرى الجميع المعلومات الأحدث نفسها."
+            },
+            {
+              "title": "محمية",
+              "text": "أنت تقرر من يرى ومن يغيّر."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "تصميم قواعد بيانات جديدة"
+            },
+            {
+              "text": "نقل المعلومات من جداول البيانات"
+            },
+            {
+              "text": "تنظيف السجلات المكررة والناقصة"
+            },
+            {
+              "text": "النسخ الاحتياطي"
+            },
+            {
+              "text": "تسريع الأنظمة البطيئة"
+            }
+          ],
+          "order": 6,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:database-development:ckb",
+        "slug": "database-development",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "services:database-development:en",
+        "data": {
+          "title": "دروستکردنی بنکەدراوە",
+          "summary": "زانیارییەکانت ڕێکخراو و ئاسان بۆ دۆزینەوە.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k4j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4k",
+                  "text": "بنکەدراوە زانیارییەکانت لە یەک شوێندا دەپارێزێت، بە ڕێکخستنێک کە دۆزینەوەیان ئاسان دەکات. جێگەی ئەو فایلانە دەگرێتەوە کە کۆپی دەکرێن و ناویان دەگۆڕێت و ون دەبن.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4l",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4m",
+                  "text": "شێوازی کارمان",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4o",
+                  "text": "سەرەتا ئەو زانیارییانەی هەتن و شێوازی بەکارهێنانیان دەخوێنینەوە. فایلە ڕەسەنەکانت وەک خۆیان دەمێننەوە تا بنکەدراوە نوێیەکە دەپشکنرێت.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "بە خێرایی بیدۆزەرەوە",
+              "text": "یەک گەڕان لە جیاتی چەندین فایل."
+            },
+            {
+              "title": "یەک وەشانی دروست",
+              "text": "هەمووان هەمان زانیاری نوێ دەبینن."
+            },
+            {
+              "title": "پارێزراو",
+              "text": "خۆت بڕیار دەدەیت کێ ببینێت و کێ بگۆڕێت."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "دیزاینی بنکەدراوەی نوێ"
+            },
+            {
+              "text": "گواستنەوەی زانیاری لە خشتەکانەوە"
+            },
+            {
+              "text": "پاککردنەوەی تۆماری دووبارە و ناتەواو"
+            },
+            {
+              "text": "پاڵپشتی زانیاری"
+            },
+            {
+              "text": "خێراکردنی سیستەمی خاو"
+            }
+          ],
+          "order": 6,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:data-analytics:en",
+        "slug": "data-analytics",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Data analytics",
+          "summary": "See what your numbers are telling you.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k4p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4q",
+                  "text": "Your business already produces numbers every day. We turn them into pictures and reports that answer real questions: what sells, what waits, and what changed.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4r",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4s",
+                  "text": "Our approach",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4u",
+                  "text": "We begin with the questions you ask most often, and check the numbers with you before anyone relies on them.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "Decide with facts",
+              "text": "You see what happened instead of guessing."
+            },
+            {
+              "title": "See changes early",
+              "text": "A clear report shows a problem while it is small."
+            },
+            {
+              "title": "Less manual reporting",
+              "text": "The report is ready when you open it."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "Reports and dashboards"
+            },
+            {
+              "text": "Sales and stock numbers"
+            },
+            {
+              "text": "Joining information from several systems"
+            },
+            {
+              "text": "Regular reports for managers"
+            }
+          ],
+          "order": 7,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:data-analytics:ar",
+        "slug": "data-analytics",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "services:data-analytics:en",
+        "data": {
+          "title": "تحليل البيانات",
+          "summary": "اعرف ما تقوله أرقامك.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k4v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4w",
+                  "text": "عملك ينتج أرقاماً كل يوم. نحوّلها إلى رسوم وتقارير تجيب عن أسئلة حقيقية: ماذا يُباع، وماذا ينتظر، وماذا تغيّر.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4x",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4y",
+                  "text": "طريقة عملنا",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4z",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k50",
+                  "text": "نبدأ بالأسئلة التي تتكرر أكثر، ونتحقق من الأرقام معك قبل أن يعتمد عليها أحد.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "قرّر بالحقائق",
+              "text": "ترى ما حدث بدلاً من التخمين."
+            },
+            {
+              "title": "لاحظ التغيير مبكراً",
+              "text": "التقرير الواضح يُظهر المشكلة وهي صغيرة."
+            },
+            {
+              "title": "تقارير يدوية أقل",
+              "text": "التقرير جاهز عندما تفتحه."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "تقارير ولوحات متابعة"
+            },
+            {
+              "text": "أرقام المبيعات والمخزون"
+            },
+            {
+              "text": "جمع المعلومات من عدة أنظمة"
+            },
+            {
+              "text": "تقارير دورية للمدراء"
+            }
+          ],
+          "order": 7,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "services:data-analytics:ckb",
+        "slug": "data-analytics",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "services:data-analytics:en",
+        "data": {
+          "title": "شیکاری داتا",
+          "summary": "بزانە ژمارەکانت چی دەڵێن.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k51",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k52",
+                  "text": "کارەکەت هەموو ڕۆژێک ژمارە دروست دەکات. دەیانکەینە وێنە و ڕاپۆرت کە وەڵامی پرسیاری ڕاستەقینە دەدەنەوە: چی دەفرۆشرێت، چی چاوەڕێیە، و چی گۆڕاوە.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k53",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k54",
+                  "text": "شێوازی کارمان",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k55",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k56",
+                  "text": "بەو پرسیارانە دەست پێ دەکەین کە زۆر دەیانکەیت، و ژمارەکان لەگەڵت دەپشکنین پێش ئەوەی کەس پشتیان پێ ببەستێت.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "benefits": [
+            {
+              "title": "بە ڕاستی بڕیار بدە",
+              "text": "لە جیاتی مەزەندە، دەبینیت چی ڕوویداوە."
+            },
+            {
+              "title": "گۆڕان زوو ببینە",
+              "text": "ڕاپۆرتی ڕوون کێشەکە پیشان دەدات کاتێک هێشتا بچووکە."
+            },
+            {
+              "title": "ڕاپۆرتی دەستی کەمتر",
+              "text": "ڕاپۆرتەکە ئامادەیە کاتێک دەیکەیتەوە."
+            }
+          ],
+          "capabilities": [
+            {
+              "text": "ڕاپۆرت و داشبۆرد"
+            },
+            {
+              "text": "ژمارەکانی فرۆشتن و کۆگا"
+            },
+            {
+              "text": "کۆکردنەوەی زانیاری لە چەند سیستەمێکەوە"
+            },
+            {
+              "text": "ڕاپۆرتی بەردەوام بۆ بەڕێوەبەران"
+            }
+          ],
+          "order": 7,
+          "featured": true,
+          "is_placeholder": true
+        }
+      }
+    ],
+    "industries": [
+      {
+        "id": "industries:healthcare:en",
+        "slug": "healthcare",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Healthcare",
+          "needs": [
+            {
+              "text": "Stock with expiry dates"
+            },
+            {
+              "text": "Patient lists"
+            },
+            {
+              "text": "Appointments"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k57",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/en/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k58",
+                  "text": "Custom software",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 1,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:healthcare:ar",
+        "slug": "healthcare",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "industries:healthcare:en",
+        "data": {
+          "title": "الرعاية الصحية",
+          "needs": [
+            {
+              "text": "مخزون بتواريخ انتهاء"
+            },
+            {
+              "text": "قوائم المرضى"
+            },
+            {
+              "text": "المواعيد"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k59",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ar/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5a",
+                  "text": "برمجيات مخصصة",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 1,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:healthcare:ckb",
+        "slug": "healthcare",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "industries:healthcare:en",
+        "data": {
+          "title": "تەندروستی",
+          "needs": [
+            {
+              "text": "کۆگا بە بەرواری بەسەرچوون"
+            },
+            {
+              "text": "لیستی نەخۆشەکان"
+            },
+            {
+              "text": "چاوپێکەوتنەکان"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5b",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ckb/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5c",
+                  "text": "نەرمەکاڵای تایبەت",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 1,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:retail-and-e-commerce:en",
+        "slug": "retail-and-e-commerce",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Retail and e-commerce",
+          "needs": [
+            {
+              "text": "Sales, prices and stock across shops"
+            },
+            {
+              "text": "Online sales"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5d",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/en/services/erp-and-business-management"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5e",
+                  "text": "ERP and business management",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 2,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:retail-and-e-commerce:ar",
+        "slug": "retail-and-e-commerce",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "industries:retail-and-e-commerce:en",
+        "data": {
+          "title": "التجزئة والتجارة الإلكترونية",
+          "needs": [
+            {
+              "text": "المبيعات والأسعار والمخزون في عدة متاجر"
+            },
+            {
+              "text": "البيع عبر الإنترنت"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5f",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ar/services/erp-and-business-management"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5g",
+                  "text": "أنظمة ERP وإدارة الأعمال",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 2,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:retail-and-e-commerce:ckb",
+        "slug": "retail-and-e-commerce",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "industries:retail-and-e-commerce:en",
+        "data": {
+          "title": "فرۆشگا و بازرگانیی ئەلیکترۆنی",
+          "needs": [
+            {
+              "text": "فرۆشتن و نرخ و کۆگای چەند فرۆشگایەک"
+            },
+            {
+              "text": "فرۆشتنی ئۆنلاین"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5h",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ckb/services/erp-and-business-management"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5i",
+                  "text": "ERP و بەڕێوەبردنی کار",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 2,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:education:en",
+        "slug": "education",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Education",
+          "needs": [
+            {
+              "text": "Students and classes"
+            },
+            {
+              "text": "Fees"
+            },
+            {
+              "text": "Results"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5j",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/en/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5k",
+                  "text": "Custom software",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 3,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:education:ar",
+        "slug": "education",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "industries:education:en",
+        "data": {
+          "title": "التعليم",
+          "needs": [
+            {
+              "text": "الطلاب والصفوف"
+            },
+            {
+              "text": "الرسوم"
+            },
+            {
+              "text": "النتائج"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5l",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ar/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5m",
+                  "text": "برمجيات مخصصة",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 3,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:education:ckb",
+        "slug": "education",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "industries:education:en",
+        "data": {
+          "title": "پەروەردە",
+          "needs": [
+            {
+              "text": "قوتابی و پۆلەکان"
+            },
+            {
+              "text": "کرێی خوێندن"
+            },
+            {
+              "text": "ئەنجامەکان"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5n",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ckb/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5o",
+                  "text": "نەرمەکاڵای تایبەت",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 3,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:finance-and-professional-services:en",
+        "slug": "finance-and-professional-services",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Finance and professional services",
+          "needs": [
+            {
+              "text": "Clients"
+            },
+            {
+              "text": "Documents"
+            },
+            {
+              "text": "Clear reports"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5p",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/en/services/database-development"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5q",
+                  "text": "Database development",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 4,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:finance-and-professional-services:ar",
+        "slug": "finance-and-professional-services",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "industries:finance-and-professional-services:en",
+        "data": {
+          "title": "المالية والخدمات المهنية",
+          "needs": [
+            {
+              "text": "العملاء"
+            },
+            {
+              "text": "المستندات"
+            },
+            {
+              "text": "تقارير واضحة"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5r",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ar/services/database-development"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5s",
+                  "text": "تطوير قواعد البيانات",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 4,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:finance-and-professional-services:ckb",
+        "slug": "finance-and-professional-services",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "industries:finance-and-professional-services:en",
+        "data": {
+          "title": "دارایی و خزمەتگوزاریی پیشەیی",
+          "needs": [
+            {
+              "text": "کڕیاران"
+            },
+            {
+              "text": "بەڵگەنامەکان"
+            },
+            {
+              "text": "ڕاپۆرتی ڕوون"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5t",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ckb/services/database-development"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5u",
+                  "text": "دروستکردنی بنکەدراوە",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 4,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:logistics:en",
+        "slug": "logistics",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Logistics",
+          "needs": [
+            {
+              "text": "Orders"
+            },
+            {
+              "text": "Vehicles"
+            },
+            {
+              "text": "Deliveries"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5v",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/en/services/mobile-applications"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5w",
+                  "text": "Mobile applications",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 5,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:logistics:ar",
+        "slug": "logistics",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "industries:logistics:en",
+        "data": {
+          "title": "الخدمات اللوجستية",
+          "needs": [
+            {
+              "text": "الطلبات"
+            },
+            {
+              "text": "المركبات"
+            },
+            {
+              "text": "التوصيل"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5x",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ar/services/mobile-applications"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5y",
+                  "text": "تطبيقات الهاتف",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 5,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:logistics:ckb",
+        "slug": "logistics",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "industries:logistics:en",
+        "data": {
+          "title": "گواستنەوە و لۆجستی",
+          "needs": [
+            {
+              "text": "داواکارییەکان"
+            },
+            {
+              "text": "ئۆتۆمبێلەکان"
+            },
+            {
+              "text": "گەیاندن"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k5z",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ckb/services/mobile-applications"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k60",
+                  "text": "بەرنامەی مۆبایل",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 5,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:manufacturing:en",
+        "slug": "manufacturing",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Manufacturing",
+          "needs": [
+            {
+              "text": "Materials"
+            },
+            {
+              "text": "Production"
+            },
+            {
+              "text": "Warehouses"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k61",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/en/services/erp-and-business-management"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k62",
+                  "text": "ERP and business management",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 6,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:manufacturing:ar",
+        "slug": "manufacturing",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "industries:manufacturing:en",
+        "data": {
+          "title": "التصنيع",
+          "needs": [
+            {
+              "text": "المواد"
+            },
+            {
+              "text": "الإنتاج"
+            },
+            {
+              "text": "المستودعات"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k63",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ar/services/erp-and-business-management"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k64",
+                  "text": "أنظمة ERP وإدارة الأعمال",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 6,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:manufacturing:ckb",
+        "slug": "manufacturing",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "industries:manufacturing:en",
+        "data": {
+          "title": "پیشەسازی",
+          "needs": [
+            {
+              "text": "کەرەستەکان"
+            },
+            {
+              "text": "بەرهەمهێنان"
+            },
+            {
+              "text": "کۆگاکان"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k65",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ckb/services/erp-and-business-management"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k66",
+                  "text": "ERP و بەڕێوەبردنی کار",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 6,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:construction:en",
+        "slug": "construction",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Construction",
+          "needs": [
+            {
+              "text": "Projects"
+            },
+            {
+              "text": "Costs"
+            },
+            {
+              "text": "Suppliers"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k67",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/en/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k68",
+                  "text": "Custom software",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 7,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:construction:ar",
+        "slug": "construction",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "industries:construction:en",
+        "data": {
+          "title": "البناء",
+          "needs": [
+            {
+              "text": "المشاريع"
+            },
+            {
+              "text": "التكاليف"
+            },
+            {
+              "text": "الموردون"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k69",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ar/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6a",
+                  "text": "برمجيات مخصصة",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 7,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:construction:ckb",
+        "slug": "construction",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "industries:construction:en",
+        "data": {
+          "title": "بیناسازی",
+          "needs": [
+            {
+              "text": "پرۆژەکان"
+            },
+            {
+              "text": "تێچووەکان"
+            },
+            {
+              "text": "دابینکەران"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k6b",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ckb/services/custom-software"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6c",
+                  "text": "نەرمەکاڵای تایبەت",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 7,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:government-and-public-services:en",
+        "slug": "government-and-public-services",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Government and public services",
+          "needs": [
+            {
+              "text": "Requests"
+            },
+            {
+              "text": "Records"
+            },
+            {
+              "text": "Permissions"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k6d",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/en/services/websites-and-web-applications"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6e",
+                  "text": "Websites and web applications",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 8,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:government-and-public-services:ar",
+        "slug": "government-and-public-services",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "industries:government-and-public-services:en",
+        "data": {
+          "title": "الحكومة والخدمات العامة",
+          "needs": [
+            {
+              "text": "الطلبات"
+            },
+            {
+              "text": "السجلات"
+            },
+            {
+              "text": "الصلاحيات"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k6f",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ar/services/websites-and-web-applications"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6g",
+                  "text": "مواقع وتطبيقات ويب",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 8,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "industries:government-and-public-services:ckb",
+        "slug": "government-and-public-services",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "industries:government-and-public-services:en",
+        "data": {
+          "title": "حکومەت و خزمەتگوزاریی گشتی",
+          "needs": [
+            {
+              "text": "داواکارییەکان"
+            },
+            {
+              "text": "تۆمارەکان"
+            },
+            {
+              "text": "دەسەڵاتەکان"
+            }
+          ],
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k6h",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "m",
+                  "href": "/ckb/services/websites-and-web-applications"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6i",
+                  "text": "ماڵپەڕ و بەرنامەی وێب",
+                  "marks": ["m"]
+                }
+              ]
+            }
+          ],
+          "order": 8,
+          "is_placeholder": false
+        }
+      }
+    ],
+    "products": [
+      {
+        "id": "products:test-product:en",
+        "slug": "test-product",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Test Product",
+          "summary": "Sales, stock and customers in one place.",
+          "features": [
+            {
+              "title": "See today's sales and orders",
+              "text": ""
+            },
+            {
+              "title": "Know what is running low",
+              "text": ""
+            },
+            {
+              "title": "Keep suppliers and purchases in one list",
+              "text": ""
+            },
+            {
+              "title": "Find any customer quickly",
+              "text": ""
+            },
+            {
+              "title": "Read clear daily reports",
+              "text": ""
+            },
+            {
+              "title": "Decide what each person can see and do",
+              "text": ""
+            }
+          ],
+          "benefits": [
+            {
+              "title": "Fewer surprises",
+              "text": "You see low stock before it runs out."
+            },
+            {
+              "title": "Less paperwork",
+              "text": "Sales, stock and purchases are in one place."
+            },
+            {
+              "title": "More control",
+              "text": "Each person sees only what they need."
+            }
+          ],
+          "devices": "The list of supported devices is added before launch.",
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-en-1.webp",
+                  "alt": "Example screen"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-en-2.webp",
+                  "alt": "Example screen"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-en-3.webp",
+                  "alt": "Example screen"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-en-4.webp",
+                  "alt": "Example screen"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-en-5.webp",
+                  "alt": "Example screen"
+                }
+              }
+            }
+          ],
+          "product_status": "under_development",
+          "price_plans": [
+            {
+              "plan_key": "monthly",
+              "type": "monthly",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "yearly",
+              "type": "annual",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "one-payment",
+              "type": "one_payment",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "on-request",
+              "type": "contact",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": true
+            }
+          ],
+          "services": ["$ref:services:erp-and-business-management:en"],
+          "industries": ["$ref:industries:retail-and-e-commerce:en"],
+          "order": 1,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "products:test-product:ar",
+        "slug": "test-product",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "products:test-product:en",
+        "data": {
+          "title": "منتج تجريبي",
+          "summary": "المبيعات والمخزون والعملاء في مكان واحد.",
+          "features": [
+            {
+              "title": "اعرف مبيعات اليوم وطلباته",
+              "text": ""
+            },
+            {
+              "title": "اعرف ما أوشك على النفاد",
+              "text": ""
+            },
+            {
+              "title": "الموردون والمشتريات في قائمة واحدة",
+              "text": ""
+            },
+            {
+              "title": "اعثر على أي عميل بسرعة",
+              "text": ""
+            },
+            {
+              "title": "تقارير يومية واضحة",
+              "text": ""
+            },
+            {
+              "title": "حدّد ما يراه كل شخص وما يفعله",
+              "text": ""
+            }
+          ],
+          "benefits": [
+            {
+              "title": "مفاجآت أقل",
+              "text": "ترى المخزون المنخفض قبل أن ينفد."
+            },
+            {
+              "title": "أوراق أقل",
+              "text": "المبيعات والمخزون والمشتريات في مكان واحد."
+            },
+            {
+              "title": "تحكّم أكبر",
+              "text": "كل شخص يرى ما يحتاجه فقط."
+            }
+          ],
+          "devices": "تضاف قائمة الأجهزة المدعومة قبل الإطلاق.",
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ar-1.webp",
+                  "alt": "شاشة للمثال"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ar-2.webp",
+                  "alt": "شاشة للمثال"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ar-3.webp",
+                  "alt": "شاشة للمثال"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ar-4.webp",
+                  "alt": "شاشة للمثال"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ar-5.webp",
+                  "alt": "شاشة للمثال"
+                }
+              }
+            }
+          ],
+          "product_status": "under_development",
+          "price_plans": [
+            {
+              "plan_key": "monthly",
+              "type": "monthly",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "yearly",
+              "type": "annual",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "one-payment",
+              "type": "one_payment",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "on-request",
+              "type": "contact",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": true
+            }
+          ],
+          "services": ["$ref:services:erp-and-business-management:en"],
+          "industries": ["$ref:industries:retail-and-e-commerce:en"],
+          "order": 1,
+          "featured": true,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "products:test-product:ckb",
+        "slug": "test-product",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "products:test-product:en",
+        "data": {
+          "title": "بەرهەمی تاقیکاری",
+          "summary": "فرۆشتن و کۆگا و کڕیاران لە یەک شوێن.",
+          "features": [
+            {
+              "title": "فرۆشتن و داواکارییەکانی ئەمڕۆ ببینە",
+              "text": ""
+            },
+            {
+              "title": "بزانە چی خەریکە تەواو دەبێت",
+              "text": ""
+            },
+            {
+              "title": "دابینکەران و کڕینەکان لە یەک لیستدا",
+              "text": ""
+            },
+            {
+              "title": "هەر کڕیارێک بە خێرایی بدۆزەرەوە",
+              "text": ""
+            },
+            {
+              "title": "ڕاپۆرتی ڕۆژانەی ڕوون",
+              "text": ""
+            },
+            {
+              "title": "دیاری بکە هەر کەسێک چی ببینێت و چی بکات",
+              "text": ""
+            }
+          ],
+          "benefits": [
+            {
+              "title": "کتوپڕی کەمتر",
+              "text": "کەمی کۆگا دەبینیت پێش ئەوەی تەواو بێت."
+            },
+            {
+              "title": "کاغەزکاری کەمتر",
+              "text": "فرۆشتن و کۆگا و کڕین لە یەک شوێندان."
+            },
+            {
+              "title": "کۆنترۆڵی زیاتر",
+              "text": "هەر کەسێک تەنها ئەوە دەبینێت کە پێویستییەتی."
+            }
+          ],
+          "devices": "لیستی ئامێرە پشتگیریکراوەکان پێش بڵاوکردنەوە زیاد دەکرێت.",
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ckb-1.webp",
+                  "alt": "شاشەی نموونەیی"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ckb-2.webp",
+                  "alt": "شاشەی نموونەیی"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ckb-3.webp",
+                  "alt": "شاشەی نموونەیی"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ckb-4.webp",
+                  "alt": "شاشەی نموونەیی"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-ckb-5.webp",
+                  "alt": "شاشەی نموونەیی"
+                }
+              }
+            }
+          ],
+          "product_status": "under_development",
+          "price_plans": [
+            {
+              "plan_key": "monthly",
+              "type": "monthly",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "yearly",
+              "type": "annual",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "one-payment",
+              "type": "one_payment",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": false
+            },
+            {
+              "plan_key": "on-request",
+              "type": "contact",
+              "price_usd": null,
+              "price_iqd": null,
+              "approved": true
+            }
+          ],
+          "services": ["$ref:services:erp-and-business-management:en"],
+          "industries": ["$ref:industries:retail-and-e-commerce:en"],
+          "order": 1,
+          "featured": true,
+          "is_placeholder": true
+        }
+      }
+    ],
+    "projects": [
+      {
+        "id": "projects:example-project:en",
+        "slug": "example-project",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Example project",
+          "summary": "One sentence that says what was built and for whom, with the client's permission.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "k6j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6k",
+                  "text": "What the client wanted to reach.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "challenge": [
+            {
+              "_type": "block",
+              "_key": "k6l",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6m",
+                  "text": "What made it difficult.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "solution": [
+            {
+              "_type": "block",
+              "_key": "k6n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6o",
+                  "text": "What we built and why.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "result": [
+            {
+              "_type": "block",
+              "_key": "k6p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6q",
+                  "text": "Shown only when the numbers are checked.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "technologies": [
+            {
+              "text": "Names of the tools used"
+            }
+          ],
+          "case_steps": [
+            {
+              "title": "First meeting",
+              "text": "What happened in this step."
+            },
+            {
+              "title": "Design",
+              "text": "What happened in this step."
+            },
+            {
+              "title": "Building",
+              "text": "What happened in this step."
+            },
+            {
+              "title": "Launch",
+              "text": "What happened in this step."
+            }
+          ],
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-en-1.webp",
+                  "alt": "Example screen"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-en-2.webp",
+                  "alt": "Example screen"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "pictures/screen-en-3.webp",
+                  "alt": "Example screen"
+                }
+              }
+            }
+          ],
+          "project_status": "completed",
+          "client_permission": false,
+          "services": ["$ref:services:custom-software:en"],
+          "industries": ["$ref:industries:logistics:en"],
+          "order": 1,
+          "featured": true,
+          "is_placeholder": true
+        }
+      }
+    ],
+    "articles": [
+      {
+        "id": "articles:before-you-ask-for-a-system:en",
+        "slug": "before-you-ask-for-a-system",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Five things to write down before you ask for a new system",
+          "summary": "A short list that makes the first meeting faster and the quotation clearer.",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k6r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6s",
+                  "text": "You do not need technical words to describe the system you want. A page of plain notes is enough, and it saves time for everyone.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6t",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6u",
+                  "text": "What to write down",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6w",
+                  "text": "What you do today, step by step.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k6x",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6y",
+                  "text": "Which step takes the most time.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k6z",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k70",
+                  "text": "Who uses the system, and what each person should see.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k71",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k72",
+                  "text": "Which files or programs you use now.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k73",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k74",
+                  "text": "What would make you say the new system works.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k75",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k76",
+                  "text": "Bring one real example",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k77",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k78",
+                  "text": "One real order, invoice or report explains more than a long description. Hide the names if they are private.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "cover": {
+            "$media": {
+              "file": "pictures/screen-en-1.webp",
+              "alt": "Example screen"
+            }
+          },
+          "is_placeholder": true,
+          "services": ["$ref:services:custom-software:en"]
+        },
+        "taxonomies": {
+          "category": ["guides"],
+          "tag": ["planning"]
+        }
+      },
+      {
+        "id": "articles:ready-made-or-custom:en",
+        "slug": "ready-made-or-custom",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Ready-made or custom software: how to choose",
+          "summary": "Both can be right. These questions help you decide.",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k79",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7a",
+                  "text": "Ready-made software is quicker to start. Custom software fits work that is different from everyone else's.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7b",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7c",
+                  "text": "Choose ready-made when",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7e",
+                  "text": "Your work is similar to other businesses.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k7f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7g",
+                  "text": "You want to start soon.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k7h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7i",
+                  "text": "Choose custom when",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7k",
+                  "text": "Your steps are special, and they are the reason customers choose you.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k7l",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7m",
+                  "text": "You must connect several systems.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            }
+          ],
+          "cover": {
+            "$media": {
+              "file": "pictures/screen-en-1.webp",
+              "alt": "Example screen"
+            }
+          },
+          "is_placeholder": true,
+          "products": ["$ref:products:test-product:en"]
+        },
+        "taxonomies": {
+          "category": ["guides"],
+          "tag": ["planning", "products"]
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "id": "faqs:pay-on-the-website:en",
+        "slug": "pay-on-the-website",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Can I pay on the website?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k7n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7o",
+                  "text": "No. You send a request, and we agree on everything with you directly.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 1,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:pay-on-the-website:ar",
+        "slug": "pay-on-the-website",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "faqs:pay-on-the-website:en",
+        "data": {
+          "title": "هل يمكنني الدفع عبر الموقع؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k7p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7q",
+                  "text": "لا. ترسل طلباً، ونتفق معك مباشرة على كل شيء.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 1,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:pay-on-the-website:ckb",
+        "slug": "pay-on-the-website",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "faqs:pay-on-the-website:en",
+        "data": {
+          "title": "دەتوانم لە ماڵپەڕەکەوە پارە بدەم؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k7r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7s",
+                  "text": "نەخێر. داواکارییەک دەنێریت و ڕاستەوخۆ لەگەڵت ڕێک دەکەوین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 1,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:cost-of-custom-software:en",
+        "slug": "cost-of-custom-software",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "How much does custom software cost?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k7t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7u",
+                  "text": "It depends on what you need. Tell us how you work, and we send a quotation.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 2,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:cost-of-custom-software:ar",
+        "slug": "cost-of-custom-software",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "faqs:cost-of-custom-software:en",
+        "data": {
+          "title": "كم تكلّف البرمجيات المخصصة؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k7v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7w",
+                  "text": "يعتمد ذلك على ما تحتاجه. أخبرنا كيف تعمل وسنرسل لك عرض سعر.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 2,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:cost-of-custom-software:ckb",
+        "slug": "cost-of-custom-software",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "faqs:cost-of-custom-software:en",
+        "data": {
+          "title": "نەرمەکاڵای تایبەت چەندی تێدەچێت؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k7x",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7y",
+                  "text": "بەپێی پێویستییەکانتە. پێمان بڵێ چۆن کار دەکەیت و نرخێکت بۆ دەنێرین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 2,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:see-a-product-first:en",
+        "slug": "see-a-product-first",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Can I see a product before I decide?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k7z",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k80",
+                  "text": "Yes. Request a demo and we show you how it works.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 3,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:see-a-product-first:ar",
+        "slug": "see-a-product-first",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "faqs:see-a-product-first:en",
+        "data": {
+          "title": "هل يمكنني رؤية المنتج قبل أن أقرر؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k81",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k82",
+                  "text": "نعم. اطلب عرضاً تجريبياً وسنريك كيف يعمل.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 3,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:see-a-product-first:ckb",
+        "slug": "see-a-product-first",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "faqs:see-a-product-first:en",
+        "data": {
+          "title": "دەتوانم پێش بڕیاردان بەرهەمەکە ببینم؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k83",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k84",
+                  "text": "بەڵێ. داوای نمایش بکە و پیشانت دەدەین چۆن کار دەکات.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 3,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:kurdish-or-arabic:en",
+        "slug": "kurdish-or-arabic",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Can my system be in Kurdish or Arabic?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k85",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k86",
+                  "text": "Yes. We can build systems in English, Arabic and Sorani Kurdish.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 4,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:kurdish-or-arabic:ar",
+        "slug": "kurdish-or-arabic",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "faqs:kurdish-or-arabic:en",
+        "data": {
+          "title": "هل يمكن أن يكون نظامي بالعربية أو الكردية؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k87",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k88",
+                  "text": "نعم. يمكننا بناء الأنظمة بالإنجليزية والعربية والكردية السورانية.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 4,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:kurdish-or-arabic:ckb",
+        "slug": "kurdish-or-arabic",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "faqs:kurdish-or-arabic:en",
+        "data": {
+          "title": "سیستەمەکەم دەکرێت بە کوردی یان عەرەبی بێت؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k89",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8a",
+                  "text": "بەڵێ. دەتوانین سیستەم بە ئینگلیزی و عەرەبی و کوردیی سۆرانی دروست بکەین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "general",
+          "order": 4,
+          "featured": true,
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "faqs:test-product-ready-date:en",
+        "slug": "test-product-ready-date",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "When will it be ready?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k8b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8c",
+                  "text": "There is no date yet. We tell you as soon as there is one.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "test-product",
+          "order": 1,
+          "featured": false,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "faqs:test-product-ready-date:ar",
+        "slug": "test-product-ready-date",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "faqs:test-product-ready-date:en",
+        "data": {
+          "title": "متى سيكون جاهزاً؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k8d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8e",
+                  "text": "لا يوجد موعد بعد. سنخبرك فور تحديده.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "test-product",
+          "order": 1,
+          "featured": false,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "faqs:test-product-ready-date:ckb",
+        "slug": "test-product-ready-date",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "faqs:test-product-ready-date:en",
+        "data": {
+          "title": "کەی ئامادە دەبێت؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k8f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8g",
+                  "text": "هێشتا بەروار نییە. هەر کە دیاری کرا ئاگادارت دەکەینەوە.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "test-product",
+          "order": 1,
+          "featured": false,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "faqs:test-product-see-early:en",
+        "slug": "test-product-see-early",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Can I see it before it is finished?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k8h",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8i",
+                  "text": "Yes. Request a demo and we show you what works today.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "test-product",
+          "order": 2,
+          "featured": false,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "faqs:test-product-see-early:ar",
+        "slug": "test-product-see-early",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "faqs:test-product-see-early:en",
+        "data": {
+          "title": "هل يمكنني رؤيته قبل اكتماله؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k8j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8k",
+                  "text": "نعم. اطلب عرضاً تجريبياً وسنريك ما يعمل اليوم.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "test-product",
+          "order": 2,
+          "featured": false,
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "faqs:test-product-see-early:ckb",
+        "slug": "test-product-see-early",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "faqs:test-product-see-early:en",
+        "data": {
+          "title": "دەتوانم پێش تەواوبوونی بیبینم؟",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "k8l",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8m",
+                  "text": "بەڵێ. داوای نمایش بکە و ئەوەی ئەمڕۆ کار دەکات پیشانت دەدەین.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "topic": "test-product",
+          "order": 2,
+          "featured": false,
+          "is_placeholder": true
+        }
+      }
+    ],
+    "page_sections": [
+      {
+        "id": "page_sections:why-royalcore:en",
+        "slug": "why-royalcore",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Why ROYALCORE",
+          "items": [
+            {
+              "title": "Built around your work",
+              "text": "The system follows your business, not the other way round."
+            },
+            {
+              "title": "Three languages",
+              "text": "English, Arabic and Kurdish, with the right reading direction."
+            },
+            {
+              "title": "One team to talk to",
+              "text": "The people who build your system also answer your questions."
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:why-royalcore:ar",
+        "slug": "why-royalcore",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "page_sections:why-royalcore:en",
+        "data": {
+          "title": "لماذا ROYALCORE",
+          "items": [
+            {
+              "title": "مبني حول عملك",
+              "text": "النظام يتبع عملك، لا العكس."
+            },
+            {
+              "title": "ثلاث لغات",
+              "text": "الإنجليزية والعربية والكردية، مع اتجاه القراءة الصحيح."
+            },
+            {
+              "title": "فريق واحد تتحدث معه",
+              "text": "من يبني نظامك هو من يجيب عن أسئلتك."
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:why-royalcore:ckb",
+        "slug": "why-royalcore",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "page_sections:why-royalcore:en",
+        "data": {
+          "title": "بۆچی ROYALCORE",
+          "items": [
+            {
+              "title": "بەپێی کارەکەت",
+              "text": "سیستەمەکە شوێن کارەکەت دەکەوێت، نەک بە پێچەوانەوە."
+            },
+            {
+              "title": "سێ زمان",
+              "text": "ئینگلیزی و عەرەبی و کوردی، بە ئاراستەی خوێندنەوەی دروست."
+            },
+            {
+              "title": "یەک تیم بۆ قسەکردن",
+              "text": "ئەوانەی سیستەمەکەت دروست دەکەن وەڵامی پرسیارەکانیشت دەدەنەوە."
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:how-we-work:en",
+        "slug": "how-we-work",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "How we work",
+          "items": [
+            {
+              "title": "We listen",
+              "text": "You show us how you work today."
+            },
+            {
+              "title": "We propose",
+              "text": "You receive a clear plan and a quotation."
+            },
+            {
+              "title": "We build",
+              "text": "You see the work as it grows, and give your opinion."
+            },
+            {
+              "title": "We support",
+              "text": "We help your team start, and stay in touch."
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:how-we-work:ar",
+        "slug": "how-we-work",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "page_sections:how-we-work:en",
+        "data": {
+          "title": "كيف نعمل",
+          "items": [
+            {
+              "title": "نستمع",
+              "text": "ترينا كيف تعمل اليوم."
+            },
+            {
+              "title": "نقترح",
+              "text": "تستلم خطة واضحة وعرض سعر."
+            },
+            {
+              "title": "نبني",
+              "text": "ترى العمل وهو ينمو وتبدي رأيك."
+            },
+            {
+              "title": "ندعم",
+              "text": "نساعد فريقك على البدء ونبقى على تواصل."
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:how-we-work:ckb",
+        "slug": "how-we-work",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "page_sections:how-we-work:en",
+        "data": {
+          "title": "چۆن کار دەکەین",
+          "items": [
+            {
+              "title": "گوێ دەگرین",
+              "text": "پیشانمان دەدەیت ئەمڕۆ چۆن کار دەکەیت."
+            },
+            {
+              "title": "پێشنیار دەکەین",
+              "text": "پلانێکی ڕوون و نرخێکت پێ دەگات."
+            },
+            {
+              "title": "دروستی دەکەین",
+              "text": "کارەکە دەبینیت چۆن گەشە دەکات و ڕای خۆت دەدەیت."
+            },
+            {
+              "title": "پشتگیری دەکەین",
+              "text": "یارمەتی تیمەکەت دەدەین و لە پەیوەندیدا دەبین."
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:final-call:en",
+        "slug": "final-call",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Tell us how you work today",
+          "text": "We will suggest a system that fits.",
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "page_sections:final-call:ar",
+        "slug": "final-call",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "page_sections:final-call:en",
+        "data": {
+          "title": "أخبرنا كيف تعمل اليوم",
+          "text": "وسنقترح نظاماً يناسبك.",
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "page_sections:final-call:ckb",
+        "slug": "final-call",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "page_sections:final-call:en",
+        "data": {
+          "title": "پێمان بڵێ ئەمڕۆ چۆن کار دەکەیت",
+          "text": "ئێمەش سیستەمێکی گونجاو پێشنیار دەکەین.",
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "page_sections:demo:en",
+        "slug": "demo",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "How a demo works",
+          "text": "Send a request. We agree on a time, show you the system on a call or in person, and answer your questions.",
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "page_sections:demo:ar",
+        "slug": "demo",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "page_sections:demo:en",
+        "data": {
+          "title": "كيف يتم العرض التجريبي",
+          "text": "أرسل طلباً. نتفق على موعد، ونريك النظام في مكالمة أو حضورياً، ونجيب عن أسئلتك.",
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "page_sections:demo:ckb",
+        "slug": "demo",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "page_sections:demo:en",
+        "data": {
+          "title": "نمایش چۆن دەبێت",
+          "text": "داواکارییەک بنێرە. لەسەر کاتێک ڕێک دەکەوین، سیستەمەکەت بە پەیوەندی یان ڕووبەڕوو پیشان دەدەین و وەڵامی پرسیارەکانت دەدەینەوە.",
+          "is_placeholder": false
+        }
+      },
+      {
+        "id": "page_sections:mission:en",
+        "slug": "mission",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Mission",
+          "text": "Your mission in one or two sentences.",
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:mission:ar",
+        "slug": "mission",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "page_sections:mission:en",
+        "data": {
+          "title": "رسالتنا",
+          "text": "رسالتكم في جملة أو جملتين.",
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:mission:ckb",
+        "slug": "mission",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "page_sections:mission:en",
+        "data": {
+          "title": "ئامانجمان",
+          "text": "ئامانجتان لە یەک یان دوو ڕستەدا.",
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:vision:en",
+        "slug": "vision",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Vision",
+          "text": "Where you want ROYALCORE to be in the future.",
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:vision:ar",
+        "slug": "vision",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "page_sections:vision:en",
+        "data": {
+          "title": "رؤيتنا",
+          "text": "أين تريدون أن تكون ROYALCORE في المستقبل.",
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:vision:ckb",
+        "slug": "vision",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "page_sections:vision:en",
+        "data": {
+          "title": "دیدگامان",
+          "text": "لە داهاتوودا دەتانەوێت ROYALCORE لە کوێ بێت.",
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:values:en",
+        "slug": "values",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Our values",
+          "items": [
+            {
+              "title": "First value",
+              "text": "What it means in daily work."
+            },
+            {
+              "title": "Second value",
+              "text": "What it means in daily work."
+            },
+            {
+              "title": "Third value",
+              "text": "What it means in daily work."
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:values:ar",
+        "slug": "values",
+        "status": "published",
+        "locale": "ar",
+        "translationOf": "page_sections:values:en",
+        "data": {
+          "title": "قيمنا",
+          "items": [
+            {
+              "title": "القيمة الأولى",
+              "text": "ماذا تعني في العمل اليومي."
+            },
+            {
+              "title": "القيمة الثانية",
+              "text": "ماذا تعني في العمل اليومي."
+            },
+            {
+              "title": "القيمة الثالثة",
+              "text": "ماذا تعني في العمل اليومي."
+            }
+          ],
+          "is_placeholder": true
+        }
+      },
+      {
+        "id": "page_sections:values:ckb",
+        "slug": "values",
+        "status": "published",
+        "locale": "ckb",
+        "translationOf": "page_sections:values:en",
+        "data": {
+          "title": "بەهاکانمان",
+          "items": [
+            {
+              "title": "بەهای یەکەم",
+              "text": "لە کاری ڕۆژانەدا چی دەگەیەنێت."
+            },
+            {
+              "title": "بەهای دووەم",
+              "text": "لە کاری ڕۆژانەدا چی دەگەیەنێت."
+            },
+            {
+              "title": "بەهای سێیەم",
+              "text": "لە کاری ڕۆژانەدا چی دەگەیەنێت."
+            }
+          ],
+          "is_placeholder": true
+        }
+      }
+    ]
+  }
+}

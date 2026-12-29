@@ -5,6 +5,115 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
 
+export interface Page {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  lead?: string;
+  content?: PortableTextBlock[];
+  is_placeholder?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Service {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  summary: string;
+  description?: PortableTextBlock[];
+  benefits?: { "title": string; "text"?: string | null }[];
+  capabilities?: { "text": string }[];
+  steps?: { "title": string; "text"?: string | null }[];
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  order?: number;
+  featured?: boolean;
+  is_placeholder?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Product {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  summary: string;
+  description?: PortableTextBlock[];
+  features?: { "title": string; "text"?: string | null }[];
+  benefits?: { "title": string; "text"?: string | null }[];
+  audience?: string;
+  devices?: string;
+  product_status: "under_development" | "ready";
+  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } }[];
+  demo_url?: string;
+  price_plans?: { "plan_key": string; "type": "monthly" | "annual" | "one_payment" | "contact"; "price_usd"?: number | null; "price_iqd"?: number | null; "approved"?: boolean | null }[];
+  order?: number;
+  featured?: boolean;
+  is_placeholder?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Project {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  summary: string;
+  description?: PortableTextBlock[];
+  challenge?: PortableTextBlock[];
+  solution?: PortableTextBlock[];
+  result?: PortableTextBlock[];
+  technologies?: { "text": string }[];
+  case_steps?: { "title": string; "text"?: string | null }[];
+  project_status: "under_development" | "completed";
+  client_name?: string;
+  client_permission?: boolean;
+  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } }[];
+  year?: number;
+  order?: number;
+  featured?: boolean;
+  is_placeholder?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Industry {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: PortableTextBlock[];
+  needs?: { "text": string }[];
+  order?: number;
+  is_placeholder?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Article {
   id: string;
   slug: string | null;
@@ -40,100 +149,13 @@ export interface Faq {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface Industry {
+export interface PageSection {
   id: string;
   slug: string | null;
   status: string;
   title: string;
-  description?: PortableTextBlock[];
-  needs?: { "text": string }[];
-  order?: number;
-  is_placeholder?: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Page {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  content?: PortableTextBlock[];
-  is_placeholder?: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Product {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  summary: string;
-  description?: PortableTextBlock[];
-  features?: { "title": string; "text"?: string | null }[];
-  audience?: string;
-  product_status: "under_development" | "ready";
-  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } }[];
-  demo_url?: string;
-  price_plans?: { "plan_key": string; "type": "monthly" | "annual" | "one_payment" | "contact"; "price_usd"?: number | null; "price_iqd"?: number | null; "approved"?: boolean | null }[];
-  order?: number;
-  featured?: boolean;
-  is_placeholder?: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Project {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  summary: string;
-  description?: PortableTextBlock[];
-  challenge?: PortableTextBlock[];
-  solution?: PortableTextBlock[];
-  result?: PortableTextBlock[];
-  project_status: "under_development" | "completed";
-  client_name?: string;
-  client_permission?: boolean;
-  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } }[];
-  year?: number;
-  order?: number;
-  featured?: boolean;
-  is_placeholder?: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Service {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  summary: string;
-  description?: PortableTextBlock[];
-  benefits?: { "text": string }[];
-  steps?: { "title": string; "text"?: string | null }[];
-  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  order?: number;
-  featured?: boolean;
+  text?: string;
+  items?: { "title": string; "text"?: string | null }[];
   is_placeholder?: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -144,6 +166,7 @@ export interface Service {
 }
 
 export interface ProductReferences {
+  services: ReferencePage<Service>;
   industries: ReferencePage<Industry>;
 }
 
@@ -152,18 +175,25 @@ export interface ProjectReferences {
   industries: ReferencePage<Industry>;
 }
 
+export interface ArticleReferences {
+  services: ReferencePage<Service>;
+  products: ReferencePage<Product>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
-    articles: Article;
-    faqs: Faq;
-    industries: Industry;
     pages: Page;
+    services: Service;
     products: Product;
     projects: Project;
-    services: Service;
+    industries: Industry;
+    articles: Article;
+    faqs: Faq;
+    page_sections: PageSection;
   }
   interface EmDashCollectionReferences {
     products: ProductReferences;
     projects: ProjectReferences;
+    articles: ArticleReferences;
   }
 }

@@ -1,0 +1,38 @@
+---
+import Call from "../../../components/Call.astro";
+import PageTop from "../../../components/PageTop.astro";
+import ProjectCards from "../../../components/ProjectCards.astro";
+import Section from "../../../components/Section.astro";
+import { byOrder, loadList, loadPageText } from "../../../content/load";
+import { pageLocale } from "../../../i18n/page";
+import { WORDS } from "../../../i18n/ui";
+import FixedPage from "../../../layouts/FixedPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const words = WORDS[locale];
+const [text, projects] = await Promise.all([
+  loadPageText(locale, "projects"),
+  loadList("projects", locale, byOrder),
+]);
+// The page stays hidden until the first project is published.
+if (projects.length === 0) return Astro.rewrite("/404");
+const title = text?.entry.data.title ?? words.projects;
+---
+
+<FixedPage locale={locale} text={text} title={title}>
+  <PageTop
+    locale={locale}
+    title={title}
+    lead={text?.entry.data.lead}
+    item={text?.entry.data}
+  />
+  <div class="sheet">
+    <div>
+      <Section>
+        <ProjectCards locale={locale} items={projects} level="h2" />
+      </Section>
+      <Call locale={locale} topic={title} />
+    </div>
+  </div>
+</FixedPage>

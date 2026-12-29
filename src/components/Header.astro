@@ -1,55 +1,164 @@
 ---
-import { getMenu } from "emdash";
+import { loadFrame } from "../content/load";
 import { localePath, type Locale } from "../i18n/config";
 import { WORDS } from "../i18n/ui";
+import Button from "./Button.astro";
+import CloseIcon from "./CloseIcon.astro";
 import LanguageLinks from "./LanguageLinks.astro";
+import LanguageMenu from "./LanguageMenu.astro";
+import WhatsAppButton from "./WhatsAppButton.astro";
 
 interface Props {
   locale: Locale;
   path: string;
 }
 const { locale, path } = Astro.props;
-const menu = await getMenu("primary", { locale });
-const items = menu?.locale === locale ? menu.items : [];
+const words = WORDS[locale];
+const { menu } = await loadFrame(Astro.locals, locale);
+const here = localePath(locale, path);
+const current = (url: string) =>
+  here === url || here.startsWith(`${url}/`) ? "page" : undefined;
+const home = path === "/";
 ---
 
-<header class="header">
+<header class:list={["header", { night: home }]}>
   <div class="wrap row">
     <a class="logo" href={localePath(locale)}>
       <img
+        class="on-light"
         src="/royalcore-wordmark-color.svg"
         alt="ROYALCORE"
         width="160"
-        height="26"
+        height="41"
       />
+      {home && (
+        <img
+          class="on-night"
+          src="/royalcore-wordmark-dark.svg"
+          alt="ROYALCORE"
+          width="160"
+          height="41"
+        />
+      )}
     </a>
-    {items.length > 0 && (
-      <nav aria-label={WORDS[locale].menu}>
-        <ul class="menu">
-          {items.map((item) => (
-            <li>
-              <a href={item.url}>{item.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )}
-    <LanguageLinks locale={locale} path={path} />
+    <nav class="menu" aria-label={words.menu}>
+      <ul class="links">
+        {menu.map((item) => (
+          <li>
+            <a href={item.url} aria-current={current(item.url)}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <LanguageMenu locale={locale} path={path} />
+    <div class="contact">
+      <Button href={localePath(locale, "contact")}>{words.contact}</Button>
+    </div>
+    <button class="icon-button open" aria-label={words.menu} data-open-menu>
+      <svg
+        width="28"
+        height="22"
+        stroke="currentColor"
+        stroke-width="2.5"
+        aria-hidden="true"
+      >
+        <path d="M0 3h28M0 11h28M0 19h28"></path>
+      </svg>
+    </button>
   </div>
 </header>
 
+<dialog class="phone-menu" aria-label={words.menu}>
+  <form class="phone-top" method="dialog">
+    <img
+      src="/royalcore-wordmark-color.svg"
+      alt="ROYALCORE"
+      width="150"
+      height="38"
+    />
+    <button class="icon-button" aria-label={words.close}>
+      <CloseIcon />
+    </button>
+  </form>
+  <nav aria-label={words.menu}>
+    <ul class="phone-links">
+      {menu.map((item) => (
+        <li>
+          <a href={item.url} aria-current={current(item.url)}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          href={localePath(locale, "contact")}
+          aria-current={current(localePath(locale, "contact"))}
+        >
+          {words.contact}
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <LanguageLinks locale={locale} path={path} />
+  <div class="buttons">
+    <WhatsAppButton kind="main" locale={locale} topic="ROYALCORE" />
+  </div>
+</dialog>
+
+<script>
+  import "../scripts/header";
+</script>
+
 <style>
   .header {
+    --height: 4.5rem;
+
+    position: relative;
+    z-index: 20;
     background: var(--tint);
+  }
+
+  /* Set by the script, which also changes the colors while scrolling. */
+  .header[data-follows] {
+    position: sticky;
+    top: 0;
+    transition: background-color 0.2s;
+  }
+
+  .header[data-follows="white"] {
+    background: var(--white);
+  }
+
+  .night {
+    margin-bottom: calc(-1 * var(--height));
+  }
+
+  .night:not([data-follows="white"]) {
+    background: none;
+    color: #f2f7f5;
+  }
+
+  .night:not([data-follows="white"]) .on-light,
+  .night[data-follows="white"] .on-night {
+    display: none;
+  }
+
+  .night:not([data-follows="white"]) :global(:focus-visible) {
+    outline-color: var(--white);
+  }
+
+  .night:not([data-follows="white"]) .contact :global(.button) {
+    border-color: #f2f7f5;
+    background: none;
   }
 
   .row {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 2rem;
-    min-height: 5.5rem;
-    padding-block: 0.5rem;
+    gap: 0.875rem;
+    min-height: var(--height);
   }
 
   .logo {
@@ -58,19 +167,113 @@ const items = menu?.locale === locale ? menu.items : [];
   }
 
   .logo img {
-    width: 10rem;
+    width: clamp(8rem, 40vw, 9.375rem);
     height: auto;
   }
 
-  .menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
+  .menu,
+  .contact {
+    display: none;
   }
 
-  .menu a {
+  .open {
+    margin-inline: 0 -0.625rem;
+  }
+
+  .links {
+    display: flex;
+    gap: 2.125rem;
+  }
+
+  .links a {
+    display: block;
+    padding-block: 0.625rem;
+    border-bottom: 2px solid transparent;
     color: inherit;
+    font-size: 1.0625rem;
     font-weight: 500;
     text-decoration: none;
+  }
+
+  .links a:hover {
+    border-color: currentColor;
+  }
+
+  .links a[aria-current] {
+    border-color: var(--teal);
+    color: var(--teal-dark);
+  }
+
+  .contact :global(.button) {
+    min-height: 3rem;
+    padding-block: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .phone-menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0.75rem var(--side) 1.25rem;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .phone-menu[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .phone-top {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+  }
+
+  .phone-links {
+    margin-block: 2rem;
+  }
+
+  .phone-links a {
+    display: block;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+    color: inherit;
+    font: 600 1.75rem / 1.3 var(--font-title);
+    text-decoration: none;
+  }
+
+  .phone-links a[aria-current] {
+    color: var(--teal-dark);
+  }
+
+  .phone-menu .buttons {
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+
+  @media (min-width: 68.75rem) {
+    .header {
+      --height: 5.5rem;
+    }
+
+    .row {
+      gap: 2.25rem;
+    }
+
+    .logo img {
+      width: 10rem;
+    }
+
+    .menu,
+    .contact {
+      display: block;
+    }
+
+    .open {
+      display: none;
+    }
   }
 </style>

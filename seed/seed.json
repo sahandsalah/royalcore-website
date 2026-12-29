@@ -26,6 +26,12 @@
           "searchable": true
         },
         {
+          "slug": "lead",
+          "label": "Sentence under the title",
+          "type": "text",
+          "searchable": true
+        },
+        {
           "slug": "content",
           "label": "Content",
           "type": "portableText",
@@ -76,13 +82,34 @@
           "validation": {
             "subFields": [
               {
-                "slug": "text",
+                "slug": "title",
                 "label": "Benefit",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "Explanation",
+                "type": "text"
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "capabilities",
+          "label": "What we can build",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "text",
+                "label": "Part",
                 "type": "string",
                 "required": true
               }
             ],
-            "maxItems": 12
+            "maxItems": 20
           }
         },
         {
@@ -242,10 +269,36 @@
           }
         },
         {
+          "slug": "benefits",
+          "label": "What the business gains",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Benefit",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "Explanation",
+                "type": "text"
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
           "slug": "audience",
           "label": "Who it is for",
           "type": "text",
           "searchable": true
+        },
+        {
+          "slug": "devices",
+          "label": "Where it works: supported devices",
+          "type": "text"
         },
         {
           "slug": "product_status",
@@ -263,7 +316,6 @@
           "slug": "gallery",
           "label": "Pictures",
           "type": "repeater",
-          "translatable": false,
           "validation": {
             "subFields": [
               {
@@ -321,6 +373,16 @@
             "maxItems": 12
           },
           "widget": "royalcore:prices"
+        },
+        {
+          "slug": "services",
+          "label": "Related services",
+          "type": "reference",
+          "translatable": false,
+          "validation": {
+            "targetCollection": "services",
+            "multiple": true
+          }
         },
         {
           "slug": "industries",
@@ -382,7 +444,7 @@
         },
         {
           "slug": "description",
-          "label": "Description",
+          "label": "Goal: what the client wanted to reach",
           "type": "portableText",
           "searchable": true
         },
@@ -403,6 +465,43 @@
           "label": "Case study: result",
           "type": "portableText",
           "searchable": true
+        },
+        {
+          "slug": "technologies",
+          "label": "Technologies",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "text",
+                "label": "Name",
+                "type": "string",
+                "required": true
+              }
+            ],
+            "maxItems": 20
+          }
+        },
+        {
+          "slug": "case_steps",
+          "label": "Case study: how the work was done",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Step",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "What happened",
+                "type": "text"
+              }
+            ],
+            "maxItems": 10
+          }
         },
         {
           "slug": "project_status",
@@ -537,6 +636,26 @@
           "translatable": false
         },
         {
+          "slug": "services",
+          "label": "Related services",
+          "type": "reference",
+          "translatable": false,
+          "validation": {
+            "targetCollection": "services",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "products",
+          "label": "Related products",
+          "type": "reference",
+          "translatable": false,
+          "validation": {
+            "targetCollection": "products",
+            "multiple": true
+          }
+        },
+        {
           "slug": "is_placeholder",
           "label": "Placeholder, not real content",
           "type": "boolean",
@@ -569,7 +688,7 @@
         },
         {
           "slug": "topic",
-          "label": "Topic",
+          "label": "Topic: address name of the service or product it belongs to",
           "type": "string",
           "translatable": false,
           "indexed": true
@@ -600,6 +719,58 @@
         }
       ],
       "sortOrder": 7
+    },
+    {
+      "slug": "page_sections",
+      "label": "Page sections",
+      "labelSingular": "Page section",
+      "description": "Parts that are used on several pages, for example the reasons to choose ROYALCORE. The website finds them by their address name, so do not change it.",
+      "supports": ["drafts", "revisions", "search"],
+      "sortOrder": 8,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "text",
+          "label": "Text",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "items",
+          "label": "List",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "Explanation",
+                "type": "text"
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder, not real content",
+          "type": "boolean",
+          "translatable": false,
+          "indexed": true,
+          "defaultValue": false
+        }
+      ]
     }
   ],
   "taxonomies": [

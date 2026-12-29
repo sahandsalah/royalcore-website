@@ -1,0 +1,298 @@
+---
+import Button from "../../components/Button.astro";
+import PageTop from "../../components/PageTop.astro";
+import Section from "../../components/Section.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import { loadFrame, loadPageText } from "../../content/load";
+import {
+  findAskedItem,
+  sendForm,
+  type SendResult,
+} from "../../features/contact-request";
+import { personCheckKey } from "../../features/environment";
+import { INQUIRY_KINDS, type InquiryKind } from "../../features/inquiries";
+import { localePath } from "../../i18n/config";
+import { pageLocale } from "../../i18n/page";
+import { WORDS } from "../../i18n/ui";
+import FixedPage from "../../layouts/FixedPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const words = WORDS[locale];
+const query = Astro.url.searchParams;
+const here = localePath(locale, "contact");
+const sent = query.has("sent");
+
+const [text, item, { contact }] = await Promise.all([
+  loadPageText(locale, "contact"),
+  findAskedItem(locale, query.get("item")),
+  loadFrame(Astro.locals, locale),
+]);
+
+let failed: Extract<SendResult, { sent: false }> | undefined;
+if (Astro.request.method === "POST") {
+  // EmDash turns off this check of Astro, so it is done here.
+  if (Astro.request.headers.get("Origin") !== Astro.url.origin) {
+    return new Response("Forbidden", { status: 403 });
+  }
+  const result = await sendForm(Astro.request, locale, item, query.get("plan"));
+  if (result.sent) return Astro.redirect(`${here}?sent`, 303);
+  failed = result;
+  Astro.response.status = 422;
+}
+
+const about =
+  failed?.values.about ??
+  INQUIRY_KINDS.find((kind) => kind === query.get("about")) ??
+  "general";
+const subjects: Record<InquiryKind, string> = {
+  general: words.aboutGeneral,
+  quotation: words.aboutQuotation,
+  demo: words.aboutDemo,
+  product: words.aboutProduct,
+  notify: words.aboutNotify,
+};
+const values = failed?.values;
+const fields = [
+  {
+    name: "name",
+    label: words.formName,
+    value: values?.name,
+    error: failed?.errors.name && words.errorName,
+    options: { autocomplete: "name", maxlength: 120, required: true },
+  },
+  {
+    name: "contact",
+    label: words.formContact,
+    value: failed?.contact,
+    error: failed?.errors.contact && words.errorContact,
+    options: { dir: "auto", maxlength: 254, required: true },
+  },
+  {
+    name: "company",
+    label: words.formCompany,
+    value: values?.company,
+    error: undefined,
+    options: { autocomplete: "organization", maxlength: 160 },
+  },
+] as const;
+const firstError = failed && Object.keys(failed.errors)[0];
+const title = text?.entry.data.title ?? words.contact;
+const siteKey = personCheckKey();
+---
+
+<FixedPage locale={locale} text={text} title={title}>
+  <PageTop locale={locale} title={title} lead={text?.entry.data.lead}>
+    {(contact?.whatsapp || contact?.email) && (
+      <div class="buttons">
+        <WhatsAppButton
+          kind="main"
+          locale={locale}
+          topic={item?.title ?? "ROYALCORE"}
+        />
+        {contact.email && (
+          <Button kind="second" href={`mailto:${contact.email}`}>
+            {contact.email}
+          </Button>
+        )}
+      </div>
+    )}
+  </PageTop>
+  <div class="sheet">
+    <div>
+      <Section>
+        {sent ? (
+          <div class="message sent" role="status">
+            <h2>{words.sentTitle}</h2>
+            <p>{words.sentText}</p>
+          </div>
+        ) : (
+          <form
+            class="form"
+            method="post"
+            action={here + Astro.url.search}
+            data-contact-form
+            novalidate
+          >
+            {failed?.problem && (
+              <p class="message problem" role="alert" tabindex="-1" autofocus>
+                {words[failed.problem]}
+              </p>
+            )}
+            {item && (
+              <p>
+                {words.formItem}: <strong>{item.title}</strong>
+              </p>
+            )}
+            <div>
+              <label for="about">{words.formAbout}</label>
+              <select id="about" name="about">
+                {Object.entries(subjects).map(([kind, name]) => (
+                  <option value={kind} selected={kind === about}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {fields.map(({ name, label, value, error, options }) => (
+              <div>
+                <label for={name}>{label}</label>
+                <input
+                  id={name}
+                  name={name}
+                  value={value ?? ""}
+                  aria-invalid={error ? "true" : undefined}
+                  aria-describedby={error ? `${name}-error` : undefined}
+                  autofocus={firstError === name}
+                  {...options}
+                />
+                {error && (
+                  <p class="error" id={`${name}-error`}>
+                    {error}
+                  </p>
+                )}
+              </div>
+            ))}
+            <div>
+              <label for="message">{words.formMessage}</label>
+              <textarea
+                id="message"
+                name="message"
+                dir="auto"
+                maxlength="5000"
+                required
+                aria-invalid={failed?.errors.message ? "true" : undefined}
+                aria-describedby={
+                  failed?.errors.message ? "message-error" : undefined
+                }
+                autofocus={firstError === "message"}
+                set:text={values?.message ?? ""}
+              />
+              {failed?.errors.message && (
+                <p class="error" id="message-error">
+                  {words.errorMessage}
+                </p>
+              )}
+            </div>
+            <div class="trap" aria-hidden="true">
+              <label for="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+            <input
+              type="hidden"
+              name="key"
+              value={values?.key ?? crypto.randomUUID()}
+            />
+            {siteKey && (
+              <div
+                class="cf-turnstile"
+                data-sitekey={siteKey}
+                data-language={locale === "ckb" ? "auto" : locale}
+              />
+            )}
+            <p class="grey">
+              {words.privacyNote}{" "}
+              <a href={localePath(locale, "privacy")}>{words.privacyLink}</a>
+            </p>
+            <div>
+              <Button type="submit">{words.formSend}</Button>
+            </div>
+          </form>
+        )}
+      </Section>
+    </div>
+  </div>
+  {siteKey && !sent && (
+    <script
+      is:inline
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    />
+  )}
+</FixedPage>
+
+<script>
+  import "../../scripts/contact";
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: 1.375rem;
+    max-width: 42.5rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3.375rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--field);
+    border-radius: var(--corner-field);
+    background: var(--white);
+    color: var(--ink);
+    font: 400 1.125rem / 1.5 var(--font-text);
+  }
+
+  textarea {
+    display: block;
+    min-height: 8.75rem;
+    resize: vertical;
+  }
+
+  [aria-invalid] {
+    border: 2px solid #b3261e;
+  }
+
+  .form :focus-visible {
+    border-radius: var(--corner-field);
+  }
+
+  .error {
+    margin-top: 0.375rem;
+    color: #b3261e;
+    font-size: 1rem;
+  }
+
+  .message {
+    max-width: 42.5rem;
+    padding: 1.625rem;
+    border-radius: 1.125rem;
+  }
+
+  .sent {
+    background: #e6f2e7;
+    color: #1e5626;
+  }
+
+  .sent p {
+    margin-top: 0.5rem;
+  }
+
+  .problem {
+    background: #fbeae9;
+    color: #8c1d18;
+  }
+
+  /* Hidden from people, but not with "display", which programs look for. */
+  .trap {
+    position: absolute;
+    inset-inline-start: -100vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,128 @@
+---
+import { Image, PortableText } from "emdash/ui";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import ExampleLabel from "../../../components/ExampleLabel.astro";
+import Section from "../../../components/Section.astro";
+import ServiceRows from "../../../components/ServiceRows.astro";
+import { loadItem, loadList, loadRelated } from "../../../content/load";
+import { localePath } from "../../../i18n/config";
+import { fallbackPage, formatDate, pageLocale } from "../../../i18n/page";
+import { WORDS } from "../../../i18n/ui";
+import ItemPage from "../../../layouts/ItemPage.astro";
+
+const locale = pageLocale(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const result = await loadItem("articles", locale, Astro.params.slug);
+if (result.state !== "found") {
+  return Astro.rewrite(fallbackPage(result.state));
+}
+const words = WORDS[locale];
+const { data } = result.entry;
+const [articles, services, products] = await Promise.all([
+  loadList("articles", locale, { orderBy: { published_at: "desc" } }),
+  loadRelated("services", locale, data),
+  loadRelated("products", locale, data),
+]);
+
+const termsOf = (item: Pick<typeof data, "terms">) =>
+  Object.values(item.terms ?? {})
+    .flat()
+    .map((term) => term.id);
+const own = termsOf(data);
+const related = articles
+  .filter(
+    (item) =>
+      item.data.id !== data.id &&
+      termsOf(item.data).some((term) => own.includes(term)),
+  )
+  .slice(0, 3);
+const authors = (data.bylines ?? []).map((credit) => credit.byline.displayName);
+const details = [
+  ...authors,
+  data.publishedAt && formatDate(data.publishedAt, locale),
+].filter(Boolean);
+---
+
+<ItemPage
+  locale={locale}
+  collection="articles"
+  result={result}
+  summary={data.summary}
+>
+  <article>
+    <div class="top" data-top-area>
+      <div class="wrap">
+        <div class="narrow">
+          <ExampleLabel locale={locale} item={data} />
+          <h1>{data.title}</h1>
+          <p class="grey details">{details.join(", ")}</p>
+        </div>
+      </div>
+    </div>
+    <div class="sheet">
+      <div>
+        <Section>
+          <div class="narrow">
+            {data.cover && (
+              <div class="picture">
+                <Image
+                  image={data.cover}
+                  priority
+                  placeholder={false}
+                  sizes="(max-width: 50rem) 90vw, 45rem"
+                />
+              </div>
+            )}
+            <div class="rich">
+              <PortableText value={data.body} />
+            </div>
+            <a class="text-link" href={localePath(locale, "insights")}>
+              {words.allArticles}
+            </a>
+          </div>
+        </Section>
+      </div>
+    </div>
+  </article>
+  {services.length > 0 && (
+    <Section title={words.relatedServices}>
+      <ServiceRows locale={locale} items={services} />
+    </Section>
+  )}
+  {products.length > 0 && (
+    <Section title={words.relatedProducts}>
+      {products.map((item) => (
+        <ProductCard locale={locale} item={item} />
+      ))}
+    </Section>
+  )}
+  {related.length > 0 && (
+    <Section title={words.relatedArticles}>
+      <div class="cards">
+        {related.map((item) => (
+          <ArticleCard locale={locale} item={item} />
+        ))}
+      </div>
+    </Section>
+  )}
+</ItemPage>
+
+<style>
+  .narrow {
+    max-width: 45rem;
+    margin-inline: auto;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.6vw, 2.875rem);
+  }
+
+  .details {
+    margin-top: 1.125rem;
+  }
+
+  .rich {
+    margin-block: 2.25rem;
+  }
+</style>

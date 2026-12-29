@@ -87,6 +87,7 @@ test("all content types exist", async () => {
     "articles",
     "faqs",
     "industries",
+    "page_sections",
     "pages",
     "products",
     "projects",
@@ -397,6 +398,31 @@ test("the owner enters a price in dollars, not in cents", async () => {
     .toContain("standard-monthly: $60.25");
 });
 
+test("visitors see an approved price, and can ask for that plan", async ({
+  page,
+}) => {
+  await page.goto("/en/products/test-product");
+  await expect(page.getByText("$60.25")).toBeVisible();
+  // A price is the same in all languages.
+  await page.goto("/ar/products/test-product");
+  await expect(page.getByText("$60.25")).toBeVisible();
+
+  await page.goto("/en/products/test-product");
+  await page.getByRole("link", { name: /Ask for this plan/ }).click();
+  await expect(page.locator("#about")).toHaveValue("product");
+  await page.locator("#name").fill("Example buyer");
+  await page.locator("#contact").fill("buyer@example.com");
+  await page.locator("#message").fill("Private words three");
+  await page.locator("main button[type=submit]").click();
+  await expect(page.getByRole("status")).toBeVisible();
+
+  await owner.goto("/_emdash/admin/plugins/royalcore/inquiries");
+  await expect(owner.getByText("Example buyer")).toBeVisible();
+  await expect(
+    owner.getByText("Product question: Test Product, standard-monthly"),
+  ).toBeVisible();
+});
+
 test("a draft can be previewed with a private link", async ({ browser }) => {
   await api(owner, "PUT", `/content/pages/${pageId}`, {
     data: { title: "Changed title", content: text("Changed text") },
@@ -468,10 +494,16 @@ test("contact details and menus appear on the website", async ({ page }) => {
   await page.goto("/ar/");
   const footer = page.locator("footer");
   await expect(footer.getByText("جملة تجريبية")).toBeVisible();
-  await expect(footer.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
-    "href",
-    "https://wa.me/9647500000000",
-  );
+  // The message names the page, so the owner knows what it is about.
+  for (const part of ["footer .links", "a.round", ".hero"]) {
+    const link = page.locator(part).locator("xpath=descendant-or-self::a");
+    await expect(
+      link.and(page.locator("[href^='https://wa.me/9647500000000?text=']")),
+    ).toHaveCount(1);
+  }
+  await expect(
+    footer.getByRole("link", { name: "info@example.com" }),
+  ).toHaveAttribute("href", "mailto:info@example.com");
   await expect(
     page.locator("header").getByRole("link", { name: "صفحة تجريبية" }),
   ).toHaveAttribute("href", "/ar/test-page");

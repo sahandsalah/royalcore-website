@@ -1,0 +1,38 @@
+---
+import { loadSections } from "../content/load";
+import { localePath, type Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+import Button from "./Button.astro";
+import Section from "./Section.astro";
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+interface Props {
+  locale: Locale;
+  topic: string;
+  /** Without these, the general invitation from the admin area is shown. */
+  title?: string;
+  text?: string;
+  button?: string;
+  href?: string;
+}
+const { locale, topic, title, text, button, href } = Astro.props;
+const words = WORDS[locale];
+const call = title
+  ? { title, text }
+  : (await loadSections(locale, ["final-call"]))["final-call"];
+---
+
+<Section>
+  <div class="call">
+    <div>
+      <h2>{call?.title ?? words.contact}</h2>
+      {call?.text && <p>{call.text}</p>}
+    </div>
+    <div class="buttons">
+      <Button href={href ?? localePath(locale, "contact")}>
+        {button ?? words.contact}
+      </Button>
+      <WhatsAppButton locale={locale} topic={topic} />
+    </div>
+  </div>
+</Section>

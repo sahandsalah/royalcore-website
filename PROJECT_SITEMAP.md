@@ -1,6 +1,6 @@
 # ROYALCORE Website: Sitemap and Strategy
 
-Phase 2 document. Version 1, 29 December 2026. **Waiting for approval.**
+Phase 2 document. Version 1, 29 December 2026. **Approved 29 December 2026.**
 
 This document says which pages exist, how visitors find them, and what each page contains. It does not decide colors, fonts or layout (Phases 3 and 4). The final words are written later. Texts in quotation marks are suggestions for buttons.
 

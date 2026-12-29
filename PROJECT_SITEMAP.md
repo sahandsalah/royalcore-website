@@ -122,7 +122,7 @@ Product page → price options. If no price is approved, the page says "Contact 
 
 ### Home
 
-1. Main message: what ROYALCORE does, one sentence, two buttons ("See our services" and WhatsApp)
+1. Main message: smart systems, shown on a laptop and a phone, one sentence, two buttons ("See our services" and WhatsApp). No single product is shown here (owner, 29 December 2026)
 2. Short company introduction
 3. The 7 services, one line each
 4. Featured product: the pharmacy system, marked under development

@@ -1,6 +1,6 @@
 # ROYALCORE Website: Brand Guidelines
 
-Phase 3 document. Version 2, 29 December 2026. **Waiting for approval.**
+Phase 3 document. Version 3, 29 December 2026. **Waiting for approval.**
 
 These rules are for the website. The separate brand guide PDF (26 December 2026) still applies to the logo and to printed material. Where the two differ on website colors, this document wins, because the approved brief asks for teal.
 
@@ -83,8 +83,9 @@ A status is always written in words. Color alone never carries the meaning. On l
 
 ## 5. Pictures
 
-- Use real screenshots of real products, without private data.
-- Show them straight, inside a white card with soft corners. No tilted screens and no invented screens.
+- On product pages, use real screenshots of the real product, without private data.
+- The homepage opens with a drawn example of a smart system on a laptop and a phone. It shows a general idea, not a product for sale. It has no company names, money amounts or results, and it is described as an example to people who use screen readers.
+- Show them straight, inside a white card with soft corners. No tilted screens. Never present a drawn screen as a real product.
 - No cartoon illustrations and no stock photos of people presented as ROYALCORE staff or clients.
 
 ## 6. Voice

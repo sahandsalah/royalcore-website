@@ -1,6 +1,6 @@
 # ROYALCORE Website: Design System
 
-Phase 3 document. Version 2, 29 December 2026. **Waiting for approval.**
+Phase 3 document. Version 3, 29 December 2026. **Waiting for approval.**
 
 Colors, fonts and logo rules are in `BRAND_GUIDELINES.md`. This document says how the parts are built. Full page layouts are designed in Phase 4.
 
@@ -14,6 +14,17 @@ The style is **soft and friendly**. The "c" and "o" in the logo form a switch, a
 - White cards sit on light teal, and light teal cards sit on white.
 
 There are no shadows and no gradients. The colors separate the areas.
+
+### The big switch
+
+The homepage opens with one large switch, turned on. It is what people should remember.
+
+- The track is bright teal and the round knob is white, as in the logo.
+- A laptop stands on the track and a phone stands on the knob. Both show a simple smart system: sales, stock and alerts.
+- On phones the switch stands upright: laptop above, phone below.
+- In Arabic and Kurdish it is mirrored with the rest of the page.
+- It is used once, on the homepage only. Other pages stay quiet.
+- The logo itself is never changed, moved or shown as "off".
 
 ## 2. Text sizes
 
@@ -115,10 +126,11 @@ It uses the same colors, fonts and form parts, with tighter spacing and tables. 
 
 ## 7. Movement
 
-- Movement only answers an action: a button changes color, the menu opens, an answer unfolds.
-- Between 150 and 250 milliseconds.
+- **One exception, on the homepage:** when the page opens, the big switch turns on once and the screens light up. It takes about 1.5 seconds, never repeats by itself, and does not delay the text or buttons.
+- Everywhere else, movement only answers an action: a button changes color, the menu opens, an answer unfolds.
+- Those movements take between 150 and 250 milliseconds.
 - Text and pictures do not fly in while scrolling.
-- With the visitor's "reduce motion" setting, changes happen at once.
+- With the visitor's "reduce motion" setting, changes happen at once and the big switch is already on.
 
 ## 8. Accessibility rules
 

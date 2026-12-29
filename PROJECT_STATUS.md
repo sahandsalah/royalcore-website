@@ -39,10 +39,11 @@ Updated: 29 December 2026
 | Everything marked as a proposal in `PROJECT_REQUIREMENTS.md` is now a requirement | 29 December 2026 |
 | Case studies are inside project pages, Industries is one page, and the homepage questions come before the final call to action (S1, S2, S3) | 29 December 2026 |
 | Website teal is B, bright teal `#00827A`, and the style is 3, soft and friendly | 29 December 2026 |
+| Round buttons and soft cards stay. The homepage opens with smart systems on a laptop and a phone, not with the pharmacy product | 29 December 2026 |
 
 ## Pending approvals
 
-- Phase 3: `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md`, version 2, with bright teal and the soft and friendly style
+- Phase 3: `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md`, version 3, with the big switch on the homepage
 
 ## Known issues
 

@@ -1,6 +1,6 @@
 # ROYALCORE Website: Page Designs
 
-Phase 4 document. Version 2, 29 December 2026. **Waiting for approval.**
+Phase 4 document. Version 2, 29 December 2026. **Approved 29 December 2026.**
 
 The designs are in one file that works like a website: `design/page-designs/royalcore-page-designs.html`. Download it and open it in a browser. It needs no internet. It is a design preview, not the website: it sends nothing, stores nothing and is not online.
 

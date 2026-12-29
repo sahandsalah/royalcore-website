@@ -2,9 +2,9 @@
 
 Updated: 29 December 2026
 
-**Current phase:** Phase 4, UI/UX Design and Prototypes
-**Status:** Designed, waiting for approval
-**Next phase:** Phase 5, Technical Architecture (starts only after Phase 4 is approved)
+**Current phase:** Phase 5, Technical Architecture
+**Status:** Documents written, waiting for approval
+**Next phase:** Phase 6, Development Foundation (starts only after Phase 5 is approved)
 
 ## Phases
 
@@ -14,8 +14,9 @@ Updated: 29 December 2026
 | 1. Business discovery and requirements | Approved 29 December 2026 |
 | 2. Sitemap and website strategy | Approved 29 December 2026 |
 | 3. Brand identity and design system | Approved 29 December 2026 |
-| 4. UI/UX design and prototypes | Waiting for approval |
-| 5 to 10 | Not started |
+| 4. UI/UX design and prototypes | Approved 29 December 2026 |
+| 5. Technical architecture | Waiting for approval |
+| 6 to 10 | Not started |
 
 ## Completed work
 
@@ -25,7 +26,8 @@ Updated: 29 December 2026
 - Wrote `PROJECT_SITEMAP.md` (Phase 2).
 - Wrote `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md` (Phase 3).
 - Saved the homepage scene in `design/homepage-scene/`, in English, Arabic and Kurdish.
-- Designed the pages and wrote `PAGE_DESIGNS.md` (Phase 4, not approved yet). The preview is in `design/page-designs/`.
+- Designed the pages and wrote `PAGE_DESIGNS.md` (Phase 4). The preview is in `design/page-designs/`.
+- Compared five technology options, tried the recommended one outside the repository, and wrote `TECHNICAL_ARCHITECTURE.md` and `DATABASE.md` (Phase 5, not approved yet).
 
 ## Approved decisions
 
@@ -46,13 +48,16 @@ Updated: 29 December 2026
 | The homepage opens with a dark luxury scene (version A). This is the one exception to light mode only. All other parts stay light | 29 December 2026 |
 | The pharmacy product is not used. A test product takes its place until the owner names a real one. This replaces the pharmacy entries in `PROJECT_REQUIREMENTS.md` and `PROJECT_SITEMAP.md` | 29 December 2026 |
 | The homepage scene and the file that creates it are kept in the repository | 29 December 2026 |
+| The page designs, version 2, are approved | 29 December 2026 |
 
 ## Pending approvals
 
-- Phase 4: the page designs and `PAGE_DESIGNS.md`, version 2, with the test product
+- Phase 5: `TECHNICAL_ARCHITECTURE.md` and `DATABASE.md`, including sign-in with a passkey instead of a password
 
 ## Known issues
 
+- The free Cloudflare plan has not been tested with this website. That test is the first step of Phase 6.
+- The proposed admin area has no Sorani Kurdish screens. It can be used in English or Arabic. Website content in Kurdish works.
 - **The Figma design has not been inspected.** Figma refuses automatic access. Phases 3 and 4 follow the brief and the logo instead.
 - The brand guide names purple as the main color. The brief asks for teal on the website. The brief is followed and the logo is not recolored.
 - The brand fonts (Sora and Inter files) have no Arabic or Kurdish letters. Vazirmatn is used for both languages.

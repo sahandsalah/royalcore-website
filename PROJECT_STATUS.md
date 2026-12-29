@@ -2,9 +2,9 @@
 
 Updated: 29 December 2026
 
-**Current phase:** Phase 3, Brand Identity and Design System
-**Status:** Written, waiting for approval
-**Next phase:** Phase 4, UI/UX Design and Prototypes (starts only after Phase 3 is approved)
+**Current phase:** Phase 4, UI/UX Design and Prototypes
+**Status:** Designed, waiting for approval
+**Next phase:** Phase 5, Technical Architecture (starts only after Phase 4 is approved)
 
 ## Phases
 
@@ -13,8 +13,9 @@ Updated: 29 December 2026
 | 0. Project initialization | Approved 29 December 2026 |
 | 1. Business discovery and requirements | Approved 29 December 2026 |
 | 2. Sitemap and website strategy | Approved 29 December 2026 |
-| 3. Brand identity and design system | Waiting for approval |
-| 4 to 10 | Not started |
+| 3. Brand identity and design system | Approved 29 December 2026 |
+| 4. UI/UX design and prototypes | Waiting for approval |
+| 5 to 10 | Not started |
 
 ## Completed work
 
@@ -22,7 +23,9 @@ Updated: 29 December 2026
 - Added the 16 official logo files, unchanged, in `brand/logo/`.
 - Wrote `PROJECT_REQUIREMENTS.md` (Phase 1).
 - Wrote `PROJECT_SITEMAP.md` (Phase 2).
-- Wrote `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md` (Phase 3, not approved yet).
+- Wrote `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md` (Phase 3).
+- Saved the homepage scene in `design/homepage-scene/`, in English, Arabic and Kurdish.
+- Designed the pages and wrote `PAGE_DESIGNS.md` (Phase 4, not approved yet). The preview is in `design/page-designs/`.
 
 ## Approved decisions
 
@@ -41,16 +44,18 @@ Updated: 29 December 2026
 | Website teal is B, bright teal `#00827A`, and the style is 3, soft and friendly | 29 December 2026 |
 | Round buttons and soft cards stay. The homepage opens with smart systems on a laptop and a phone, not with the pharmacy product | 29 December 2026 |
 | The homepage opens with a dark luxury scene (version A). This is the one exception to light mode only. All other parts stay light | 29 December 2026 |
+| The homepage scene and the file that creates it are kept in the repository | 29 December 2026 |
 
 ## Pending approvals
 
-- Phase 3: `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md`, version 4, with the dark luxury scene on the homepage
+- Phase 4: the page designs and `PAGE_DESIGNS.md`, version 1
+- Permission to use the pharmacy screenshots on the product page
 
 ## Known issues
 
-- **The Figma design has not been inspected.** Figma refuses automatic access. Screenshots or a PDF were not available for Phase 3, which follows the brief and the logo. They are most useful before Phase 4.
+- **The Figma design has not been inspected.** Figma refuses automatic access. Phases 3 and 4 follow the brief and the logo instead.
 - The brand guide names purple as the main color. The brief asks for teal on the website. The brief is followed and the logo is not recolored.
-- The brand fonts (Sora and Inter files) have no Arabic or Kurdish letters. Vazirmatn is proposed for both languages in Phase 3.
+- The brand fonts (Sora and Inter files) have no Arabic or Kurdish letters. Vazirmatn is used for both languages.
 - Business information is missing. The list is in `PROJECT_REQUIREMENTS.md`, section 6, and `PROJECT_SITEMAP.md`, section 9.
 
 ---

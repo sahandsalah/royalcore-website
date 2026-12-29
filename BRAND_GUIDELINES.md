@@ -1,6 +1,6 @@
 # ROYALCORE Website: Brand Guidelines
 
-Phase 3 document. Version 4, 29 December 2026. **Waiting for approval.**
+Phase 3 document. Version 4, 29 December 2026. **Approved 29 December 2026.**
 
 These rules are for the website. The separate brand guide PDF (26 December 2026) still applies to the logo and to printed material. Where the two differ on website colors, this document wins, because the approved brief asks for teal.
 

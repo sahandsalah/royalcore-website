@@ -1,6 +1,6 @@
 # ROYALCORE Website: Design System
 
-Phase 3 document. Version 4, 29 December 2026. **Waiting for approval.**
+Phase 3 document. Version 4, 29 December 2026. **Approved 29 December 2026.**
 
 Colors, fonts and logo rules are in `BRAND_GUIDELINES.md`. This document says how the parts are built. Full page layouts are designed in Phase 4.
 

@@ -1,0 +1,53 @@
+name: Put online
+
+# Started by hand only: GitHub > Actions > Put online > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      website:
+        description: Which website
+        type: choice
+        options: [test, live]
+        default: test
+      confirm:
+        description: For the live website, write "live" here
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.website }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ inputs.website }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BACKUP_KEY: ${{ secrets.BACKUP_KEY }}
+      SITE: ${{ inputs.website == 'live' && 'royalcore-website' || 'royalcore-website-test' }}
+      MODE: ${{ inputs.website == 'live' && 'production' || 'test' }}
+    steps:
+      - name: Check the confirmation
+        if: inputs.website == 'live' && (inputs.confirm != 'live' || github.ref != 'refs/heads/main')
+        run: |
+          echo "::error::Choose the branch main and write live to change the live website."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm audit --prod
+      - run: pnpm exec astro build --mode "$MODE"
+      - name: Save the database and prepare the new version
+        run: node scripts/prepare-deploy.mjs "$SITE"
+      - run: pnpm exec cf deploy --prebuilt --mode "$MODE"

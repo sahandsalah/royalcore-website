@@ -37,7 +37,15 @@ describe("test website lock", () => {
     expect(await checkTestLock(header, env)).toBeNull();
   });
 
-  it("does not lock the live website", async () => {
-    expect(await checkTestLock(get("/"), { SITE_MODE: "live" })).toBeNull();
+  it("keeps the live website closed until its launch", async () => {
+    const live = { ...env, SITE_MODE: "live" };
+    expect((await checkTestLock(get("/"), live))?.status).toBe(403);
+    const open = { SITE_MODE: "live", WEBSITE_OPEN: "yes" };
+    expect(await checkTestLock(get("/"), open)).toBeNull();
+  });
+
+  it("does not open the test website by mistake", async () => {
+    const open = { ...env, WEBSITE_OPEN: "yes" };
+    expect((await checkTestLock(get("/"), open))?.status).toBe(403);
   });
 });

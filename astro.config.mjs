@@ -60,6 +60,10 @@ export default defineConfig({
     }),
   ],
   // Scripts stay in files, so the security policy can refuse inline scripts.
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: {
+    build: { assetsInlineLimit: 0 },
+    // Copies of pages from an older build name style files that are gone.
+    define: { __BUILD__: JSON.stringify(Date.now().toString(36)) },
+  },
   devToolbar: { enabled: false },
 });

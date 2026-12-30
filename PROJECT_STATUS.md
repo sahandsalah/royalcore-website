@@ -2,9 +2,9 @@
 
 Updated: 30 December 2026
 
-**Current phase:** Phase 9, Testing and Quality Assurance
-**Status:** Finished and tested, waiting for approval
-**Next phase:** Phase 10, deployment preparation and launch (starts only after Phase 9 is approved)
+**Current phase:** Phase 10, Deployment Preparation and Launch
+**Status:** Prepared as far as possible. Waiting for the domain, the GitHub secrets and permission to use the branch `main`
+**Next phase:** None. The website goes public only after separate, written launch permission
 
 ## Phases
 
@@ -19,8 +19,8 @@ Updated: 30 December 2026
 | 6. Development foundation | Approved 29 December 2026 |
 | 7. CMS development | Approved 29 December 2026 |
 | 8. Public website development | Approved 30 December 2026 |
-| 9. Testing and quality assurance | Waiting for approval |
-| 10. Deployment preparation and launch | Not started |
+| 9. Testing and quality assurance | Approved 30 December 2026 |
+| 10. Deployment preparation and launch | In progress |
 
 ## Completed work
 
@@ -40,6 +40,7 @@ Updated: 30 December 2026
 - Put the finished pages on the locked test website. The owner's account was kept.
 - Added the owner's texts of 30 December 2026: mission, five values, six reasons to choose ROYALCORE, and eight work steps with what the customer receives. The WhatsApp number is entered under Contact details, where the owner can change it.
 - Tested the whole website and the admin area (Phase 9). 9 of 10 problems found are fixed. The results are in `TESTING_REPORT.md`.
+- Prepared the launch (Phase 10): ready copies of pages, a lock on the live website until the launch, workflows for putting versions online and for nightly backups. A backup was brought back completely. See `DEPLOYMENT_GUIDE.md`.
 
 ## Approved decisions
 
@@ -69,14 +70,16 @@ Updated: 30 December 2026
 | The website address will be `royalcore.ltd` | 30 December 2026 |
 | There are no real products yet. The test product stays on the test website only. The live website has no Products page or menu item until the first real product is published | 30 December 2026 |
 | The public website (Phase 8) is approved | 30 December 2026 |
+| The test results (Phase 9) are approved | 30 December 2026 |
 
 ## Pending approvals
 
-- Phase 9: the test results
+- Using the branch `main` on GitHub, for the deployment button and the nightly backup
+- Launch of the live website
 
 ## Known issues
 
-- **The finished pages need more computing time than the free Cloudflare plan promises:** 12 to 44 ms for each visit (median), and the plan promises 10 ms. All 517 requests of the last test worked, but Cloudflare may stop some visits. The plan is to keep ready copies of the pages on the live website, which is only possible with a real domain. If that is not enough, the $5 monthly plan solves it.
+- Visitors get ready copies of pages, which need about 1 ms of computing time. Three cases still need more than the 10 ms of the free Cloudflare plan: the first visit after a change (20 to 135 ms), the contact page (about 20 ms) and a page with a filter. All worked in the tests. If Cloudflare stops such visits, the $5 monthly plan solves it.
 - The check that a person sends the contact form (Cloudflare Turnstile) is prepared but switched off. It needs the final domain, and it could not be tested. The hidden trap field and the limit of 5 messages a minute for each visitor work now.
 - New messages are visible in the admin area only. An email to the owner needs the domain.
 - These texts are examples and carry a label: vision, service details, privacy, the test product, one project and two articles. The live website hides them until they are approved, so it would have few pages today.
@@ -85,7 +88,8 @@ Updated: 30 December 2026
 - The project and the articles are in English only.
 - Saving and publishing in the admin area use more computing time than the free plan promises (10 ms). All worked in the test, but Cloudflare may stop such a request. If that happens, the $5 monthly plan solves it.
 - The first visit after a quiet time takes 1 to 5 seconds on the test website.
-- Updating the website on Cloudflare still needs a permanent method. The test used a temporary one. This is needed before launch.
+- **The project on GitHub is public.** Everyone can read the code and the documents. It holds no passwords, keys or customer data. The owner asked for a private one and can change it in the GitHub settings.
+- The workflows for deployment and backup are written, but have not run on GitHub yet. They need the secrets and the branch `main`. Their backup and database steps were tested against Cloudflare from here.
 - Real phones, the real Safari and a real screen reader are not tested yet. Firefox and the engine of Safari were tested.
 - In Safari's engine on Linux, Arabic words with tanween stand slightly too high. The owner checks this on a real iPhone.
 - All Arabic and Kurdish texts need a check by a native reader before launch. This includes the translations of the owner's texts of 30 December 2026.

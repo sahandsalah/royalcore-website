@@ -98,6 +98,10 @@ Indexes: `created_at`, and `target_type` with `target_id`. Records cannot be edi
 
 **How long data is kept (proposal):** activity for 12 months. Inquiries until the administrator deletes them, with a reminder for closed ones older than 12 months. Deleted inquiries leave the backups after 30 days.
 
+### `rc_page_version`
+
+One row with a random value. It changes after every admin change that visitors may see, so old copies of pages are no longer used.
+
 ## 6. Later: customer area
 
 Planning only. These tables are not created now, and will be in a separate database.

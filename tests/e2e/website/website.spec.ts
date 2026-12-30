@@ -312,3 +312,21 @@ test("the first words of the homepage stay beside the laptop", async ({
     }
   }
 });
+
+test("visitors get a ready copy, which carries the security headers", async ({
+  request,
+}) => {
+  await request.get("/en/industries");
+  await expect
+    .poll(
+      async () =>
+        (await request.get("/en/industries")).headers()["x-page-copy"],
+    )
+    .toBe("yes");
+  const copy = await request.get("/en/industries");
+  expect(copy.status()).toBe(200);
+  expect(copy.headers()["content-security-policy"]).toContain("script-src");
+  expect(await copy.text()).toContain("</html>");
+  const contact = await request.get("/en/contact");
+  expect(contact.headers()["x-page-copy"]).toBeUndefined();
+});

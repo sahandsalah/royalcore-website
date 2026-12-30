@@ -103,7 +103,7 @@ migrations/       changes to ROYALCORE's own tables
 tests/            automatic checks
 ```
 
-Pages are prepared on the server and kept in a cache. Publishing clears the affected pages. Fonts are stored with the website, not loaded from Google.
+Pages are prepared on the server and kept as ready copies in Workers KV (`src/page-copies.ts`). Every change in the admin area starts new copies. Fonts are stored with the website, not loaded from Google.
 
 ## 6. Admin area (CMS)
 
@@ -178,8 +178,8 @@ Editing text or prices in the admin area needs none of these steps.
 **Backups**
 
 - D1 can return to any minute of the last 7 days on the free plan, or 30 days on the paid plan.
-- A daily copy of the database is encrypted and kept for 30 days in private storage. It never goes to GitHub, because it contains inquiries.
-- Pictures are copied weekly.
+- A daily copy of the database is encrypted and kept for 30 days in a private Workers KV store. GitHub runs the copy, but nothing is stored there, because it contains inquiries.
+- New pictures are copied every night.
 - One full restore is tested before launch (N8), then once a year.
 
 **Email alerts.** An inquiry is always saved first, so a failed email loses nothing. Cloudflare can email the owner's confirmed address for free once a domain is connected. Before that, inquiries are read in the admin area.
@@ -245,9 +245,10 @@ The foundation ran as a locked test website on the owner's Cloudflare account. T
 | Publishing in the admin area (Phase 7) | 65 to 150 ms. Every request worked |
 | Finished pages (Phase 8), about 200 visits | 11 to 42 ms (median of each page), homepage and product page 31 to 33 ms. None was stopped |
 | Finished pages (Phase 9), 517 requests, 20 visitors at the same time | 12 to 44 ms (median of each page), homepage 20 to 25 ms. None was stopped |
+| Ready copies of pages (Phase 10), 200 visits, 20 at the same time | 1 ms (median), at most 5 ms. The first visit after a change: up to 135 ms |
 | Contact form (Phase 8) | 7 to 15 ms. The limit stops the 7th message in a row |
 | First visit after a quiet time | Up to 163 ms of processing, and 1 to 5 seconds of waiting |
 | Admin actions | Often 10 to 40 ms, publishing up to 169 ms. All worked |
 | Sign-in, roles, languages, publishing, pictures | The same browser tests passed on Cloudflare |
 
-**Conclusion:** the free plan is enough to build and test. It is not certain that it is enough for the finished website: Cloudflare may stop visits that are often over 10 ms, and the real pages will do more work. The live website can also keep ready copies of pages, which the test website does not. The finished pages were measured in Phase 8 and are over the limit, so ready copies are needed on the live domain (they do not work on a `workers.dev` address). The $5 plan removes this limit.
+**Conclusion:** the free plan is enough to build and test. It is not certain that it is enough for the finished website: Cloudflare may stop visits that are often over 10 ms, and the real pages will do more work. Since Phase 10, visitors get ready copies of pages, which stay far below the limit. The first visit after a change, the contact page and the admin area are still over it. The $5 plan removes this limit.

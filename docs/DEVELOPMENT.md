@@ -62,18 +62,17 @@ Each has its own database and pictures. Other projects in the same Cloudflare ac
 
 The test lock (`src/test-lock.ts`) stays closed when no key is set. This also protects the setup page, where the first visitor becomes the administrator.
 
-**The live website must not be deployed before its administrator exists.** The setup page of an empty live website is open to everyone. The safe order is part of Phase 10.
+The live website is locked in the same way until the secret `WEBSITE_OPEN` is `yes`.
+
+## Copies of pages
+
+`src/page-copies.ts` keeps finished pages in Workers KV (`PAGES`). `src/worker.ts` answers from them after the lock. A page that differs between visitors must be excluded in `mayUseCopy`, as the contact form is. A new admin address that changes public pages must not match `NOT_VISIBLE`. The header `X-Page-Copy: yes` shows that a copy answered.
+
+After a change made directly in the database, change the value in `rc_page_version`.
 
 ## Deploying
 
-Nothing deploys automatically. Deployment needs the owner's permission each time.
-
-1. All checks pass.
-2. Set the secrets on Cloudflare: `TEST_ACCESS_KEY` (test only) and `EMDASH_ENCRYPTION_KEY`.
-3. Build, then `pnpm exec cf deploy --prebuilt --mode test`.
-4. Apply the migrations: `pnpm exec cf d1 migrations apply <database ID>`.
-
-Step 3 does not work from the Claude cloud session: its proxy replaces the short-lived key that Cloudflare gives for uploading design files. The test of 29 December 2026 therefore kept those files in a temporary KV store (`royalcore-website-test-static-temporary`). Choose a permanent method, for example GitHub Actions, before launch.
+See `DEPLOYMENT_GUIDE.md`. Deployment needs the owner's permission each time. It does not work from the Claude cloud session, whose proxy replaces the short-lived key for uploading design files. The test website therefore still keeps those files in a temporary KV store.
 
 ## Pictures
 

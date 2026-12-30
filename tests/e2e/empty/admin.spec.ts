@@ -723,3 +723,23 @@ test("search in the admin area works, and is closed to strangers", async ({
   expect((await owner.request.get(path)).status()).toBe(200);
   expect((await request.get(path)).status()).toBe(404);
 });
+
+test("a published change replaces the ready copy at once", async ({
+  request,
+}) => {
+  const made = await api(owner, "POST", "/content/pages", {
+    slug: "about",
+    data: { title: "First title" },
+  });
+  const item = `/content/pages/${made.data.item.id}`;
+  await api(owner, "POST", `${item}/publish`, {});
+  const visit = () => request.get("/en/about");
+  await expect
+    .poll(async () => (await visit()).headers()["x-page-copy"])
+    .toBe("yes");
+  expect(await (await visit()).text()).toContain("First title");
+  await api(owner, "PUT", item, { data: { title: "Second title" } });
+  await api(owner, "POST", `${item}/publish`, {});
+  expect(await (await visit()).text()).toContain("Second title");
+  await api(owner, "DELETE", item);
+});

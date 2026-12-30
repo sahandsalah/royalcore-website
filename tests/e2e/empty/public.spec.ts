@@ -103,6 +103,6 @@ test("the lock closes every address outside this computer", async ({
     });
     // No key exists here, so the test website must stay closed.
     expect(response.status(), path).toBe(503);
-    expect(await response.text()).toBe("Test website is not set up.");
+    expect(await response.text()).toBe("This website is not set up.");
   }
 });

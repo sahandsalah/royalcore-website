@@ -16,6 +16,7 @@ export default defineConfig(({ mode }) => {
         SITE_MODE: bindings.text(live ? "live" : "test"),
         DB: bindings.d1({ name }),
         MEDIA: bindings.kv(),
+        PAGES: bindings.kv(),
         // At most 5 messages a minute from one visitor.
         CONTACT_LIMIT: bindings.rateLimit({
           namespace: live ? "4101" : "4102",

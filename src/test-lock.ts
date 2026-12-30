@@ -1,8 +1,14 @@
 export interface LockEnv {
   SITE_MODE?: string;
-  /** Secret. Opens the test website. */
+  /** Secret. Opens a locked website for one person. */
   TEST_ACCESS_KEY?: string;
+  /** "yes" opens the live website to everyone. Set only at the launch. */
+  WEBSITE_OPEN?: string;
 }
+
+/** The live website stays locked until its administrator exists. */
+export const isOpen = (env: LockEnv) =>
+  env.SITE_MODE === "live" && env.WEBSITE_OPEN === "yes";
 
 const COOKIE = "rc_test";
 const HEADER = "x-test-access-key";
@@ -29,7 +35,7 @@ function readCookie(request: Request): string {
 }
 
 /**
- * Keeps the test website private. Returns a response when the visitor must be
+ * Keeps the test website private, and the live website until its launch. Returns a response when the visitor must be
  * stopped, or null when the request may continue. Without a configured key the
  * test website stays closed.
  */
@@ -37,7 +43,7 @@ export async function checkTestLock(
   request: Request,
   env: LockEnv,
 ): Promise<Response | null> {
-  if (env.SITE_MODE === "live") return null;
+  if (isOpen(env)) return null;
 
   const url = new URL(request.url);
   if (LOCAL.has(url.hostname)) return null;
@@ -45,7 +51,7 @@ export async function checkTestLock(
   const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
   const key = env.TEST_ACCESS_KEY;
   if (!key) {
-    return new Response("Test website is not set up.", {
+    return new Response("This website is not set up.", {
       status: 503,
       headers,
     });
@@ -67,7 +73,7 @@ export async function checkTestLock(
 
   const presented = request.headers.get(HEADER) ?? readCookie(request);
   if (presented && (await same(presented, key))) return null;
-  return new Response("This is a private test website.", {
+  return new Response("This is a private website.", {
     status: 403,
     headers,
   });

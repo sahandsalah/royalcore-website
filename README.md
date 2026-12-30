@@ -4,6 +4,8 @@ The corporate website of ROYALCORE in English, Arabic and Sorani Kurdish, with a
 
 - Progress, decisions and the project brief: [PROJECT_STATUS.md](PROJECT_STATUS.md)
 - Test results: [TESTING_REPORT.md](TESTING_REPORT.md)
+- Putting it online, backups and launch: [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
+- Changes: [CHANGELOG.md](CHANGELOG.md)
 - How it is built: [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) and [DATABASE.md](DATABASE.md)
 - Rules for developers: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
 

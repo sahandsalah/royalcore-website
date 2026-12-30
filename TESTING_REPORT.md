@@ -59,13 +59,13 @@ Problems 1 to 7 have an automatic test, which fails without the fix. Problems 8 
 
 ## 5. Performance
 
-Lighthouse, measured on the test computer before the last fixes:
+Lighthouse, measured on the test computer with the last fixes:
 
 | Page | Performance | Accessibility | Best practices | Main content visible after |
 |---|---|---|---|---|
 | Homepage, phone | 99 | 100 | 100 | 1.8 s |
-| Homepage, computer | 100 | 100 | 100 | 0.5 s |
-| Arabic homepage, phone | 98 | 100 | 100 | 2.2 s |
+| Homepage, computer | 100 | 100 | 100 | 0.6 s |
+| Arabic homepage, phone | 99 | 100 | 100 | 2.0 s |
 
 The search score is 69 because the test website asks search engines to stay away. The live website does not.
 

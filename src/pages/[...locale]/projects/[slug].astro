@@ -104,7 +104,7 @@ const parts = [
       )}
       {data.case_steps && data.case_steps.length > 0 && (
         <Section title={words.caseStudy}>
-          <Steps items={data.case_steps} />
+          <Steps locale={locale} items={data.case_steps} />
         </Section>
       )}
       {services.length > 0 && (

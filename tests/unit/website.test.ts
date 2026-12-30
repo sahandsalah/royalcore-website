@@ -39,6 +39,7 @@ test("projects and articles enter the menu only when one is published", () => {
       insights,
       privacy: insights,
       about: true,
+      products: true,
     }).map((item) => item.label);
   expect(labels(false, false)).toEqual(["services"]);
   expect(labels(true, true)).toEqual([
@@ -48,7 +49,13 @@ test("projects and articles enter the menu only when one is published", () => {
     "privacy",
   ]);
   // An empty menu falls back to the usual pages.
-  const has = { projects: false, insights: true, privacy: false, about: true };
+  const has = {
+    projects: false,
+    insights: true,
+    privacy: false,
+    about: true,
+    products: true,
+  };
   expect(chooseMenu([], menu, has)).toEqual([menu[0], menu[2]]);
 });
 
@@ -73,11 +80,7 @@ test("texts that the owner has not approved are marked as examples", () => {
       (item) => item.data.is_placeholder === true,
     );
   for (const [type, slug] of [
-    ["page_sections", "why-royalcore"],
-    ["page_sections", "how-we-work"],
-    ["page_sections", "mission"],
     ["page_sections", "vision"],
-    ["page_sections", "values"],
     ["pages", "privacy"],
     ["products", "test-product"],
     ["projects", "example-project"],
@@ -129,10 +132,40 @@ test("the visited address has no language and no slash at the end", () => {
 });
 
 test("the menu has no link to an About page that is not ready", () => {
-  const has = { projects: true, insights: true, privacy: true, about: false };
+  const has = {
+    projects: true,
+    insights: true,
+    privacy: true,
+    about: false,
+    products: true,
+  };
   const menu = [
     { label: "About us", url: "/en/about" },
     { label: "Services", url: "/en/services" },
   ];
   expect(chooseMenu(menu, [], has)).toEqual([menu[1]]);
+});
+
+test("products leave the menu until the first one is published", () => {
+  const ready = { projects: true, insights: true, privacy: true, about: true };
+  const menu = [
+    { label: "Services", url: "/ar/services" },
+    { label: "Products", url: "/ar/products" },
+  ];
+  expect(chooseMenu(menu, [], { ...ready, products: false })).toEqual([
+    menu[0],
+  ]);
+  expect(chooseMenu(menu, [], { ...ready, products: true })).toEqual(menu);
+});
+
+test("each work step says what the customer receives", () => {
+  const steps = readContentFile().content["page_sections"]!.filter(
+    ({ slug }) => slug === "how-we-work",
+  );
+  expect(steps).toHaveLength(3);
+  for (const { data } of steps) {
+    const items = data["items"] as Record<string, string>[];
+    expect(items).toHaveLength(8);
+    for (const item of items) expect(item["receive"]).toBeTruthy();
+  }
 });

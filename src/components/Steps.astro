@@ -1,14 +1,29 @@
 ---
+import type { Locale } from "../i18n/config";
+import { WORDS } from "../i18n/ui";
+
 interface Props {
-  items: readonly { title: string; text?: string | null }[];
+  locale: Locale;
+  items: readonly {
+    title: string;
+    text?: string | null;
+    /** What the customer gets at the end of the step. */
+    receive?: string | null;
+  }[];
 }
+const { locale, items } = Astro.props;
 ---
 
 <ol class="steps">
-  {Astro.props.items.map((item) => (
+  {items.map((item) => (
     <li>
       <h3>{item.title}</h3>
       {item.text && <p>{item.text}</p>}
+      {item.receive && (
+        <p class="receive">
+          <strong>{WORDS[locale].youReceive}</strong> {item.receive}
+        </p>
+      )}
     </li>
   ))}
 </ol>

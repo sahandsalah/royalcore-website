@@ -234,8 +234,8 @@ A clear sentence, a link to Home and a link to Contact.
 
 | # | Question | Needed by |
 |---|---|---|
-| Q11 | 3 or 4 true reasons to choose ROYALCORE | Phase 8 |
-| Q12 | The real steps of your work with a client | Phase 8 |
+| Q11 | 3 or 4 true reasons to choose ROYALCORE. **Answered 30 December 2026** | Phase 8 |
+| Q12 | The real steps of your work with a client. **Answered 30 December 2026** | Phase 8 |
 | Q13 | How quickly you can answer an inquiry | Phase 8 |
 
 The questions Q1 to Q10 are in `PROJECT_REQUIREMENTS.md`, section 6.

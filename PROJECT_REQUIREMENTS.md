@@ -182,9 +182,9 @@ None of these stops Phase 2.
 | Q2 | Which projects may be shown, with a few facts and pictures of each | Phase 4 |
 | Q3 | Permission to use the pharmacy screenshots | Phase 4 |
 | Q4 | Other products planned for the catalog, if any | Phase 4 |
-| Q5 | About us: mission, vision, values and company facts | Phase 8 |
-| Q6 | WhatsApp number and business email | Phase 8 |
+| Q5 | About us: mission, vision, values and company facts. **Answered 30 December 2026 except the vision and company facts** | Phase 8 |
+| Q6 | WhatsApp number and business email. **Answered 30 December 2026 except the email** | Phase 8 |
 | Q7 | Approved prices, or a decision to show "Contact us" | Phase 8 |
 | Q8 | Who checks the Arabic and Kurdish texts | Phase 8 |
 | Q9 | Who writes articles, and whether any are ready for launch | Phase 8 |
-| Q10 | Web address (domain): owned already, or to be chosen | Phase 10 |
+| Q10 | Web address (domain): owned already, or to be chosen. **Answered 30 December 2026: `royalcore.ltd`** | Phase 10 |

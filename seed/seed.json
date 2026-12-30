@@ -757,6 +757,11 @@
                 "slug": "text",
                 "label": "Explanation",
                 "type": "text"
+              },
+              {
+                "slug": "receive",
+                "label": "What the customer receives (work steps only)",
+                "type": "text"
               }
             ],
             "maxItems": 12

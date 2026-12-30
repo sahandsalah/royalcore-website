@@ -13,7 +13,7 @@ const FOLDERS = {
 } as const;
 
 /** These pages always exist, even before their texts do. */
-const FIXED = ["", "services", "products", "industries", "contact"];
+const FIXED = ["", "services", "industries", "contact"];
 
 interface Row {
   slug: string;
@@ -52,8 +52,12 @@ export const GET: APIRoute = async ({ url }) => {
       if (!row.locales.includes(locale)) row.locales.push(locale);
       if (!row.changed || changed > row.changed) row.changed = changed;
     }
-    // The two list pages exist only in languages that have an item.
-    const list = { projects: "projects", articles: "insights" }[type as string];
+    // These list pages exist only in languages that have an item.
+    const list = {
+      products: "products",
+      projects: "projects",
+      articles: "insights",
+    }[type as string];
     if (list) {
       const locales = [...new Set(found.map((item) => item.locale))];
       if (locales.length === 0) rows.delete(list);

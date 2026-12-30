@@ -43,7 +43,7 @@ const steps = parts["how-we-work"];
       {steps?.items && (
         <Section title={steps.title}>
           <ExampleLabel slot="before" locale={locale} item={steps} />
-          <Steps items={steps.items} />
+          <Steps locale={locale} items={steps.items} />
         </Section>
       )}
       <Section title={words.industries}>

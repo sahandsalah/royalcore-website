@@ -5288,22 +5288,34 @@
         "status": "published",
         "locale": "en",
         "data": {
-          "title": "Why ROYALCORE",
+          "title": "Why choose ROYALCORE",
           "items": [
             {
-              "title": "Built around your work",
-              "text": "The system follows your business, not the other way round."
+              "title": "We start with your problem",
+              "text": "First we learn how you work. Then we suggest a system."
             },
             {
-              "title": "Three languages",
-              "text": "English, Arabic and Kurdish, with the right reading direction."
+              "title": "One company for the whole job",
+              "text": "Advice, design, software, databases and data analytics, all in one place."
             },
             {
-              "title": "One team to talk to",
-              "text": "The people who build your system also answer your questions."
+              "title": "Custom or ready to use",
+              "text": "We build a system for you, or you subscribe to one of our ready products."
+            },
+            {
+              "title": "Everything in writing first",
+              "text": "You approve the work, the time and the price before we start."
+            },
+            {
+              "title": "You see progress",
+              "text": "We show you working parts during the project, not only at the end."
+            },
+            {
+              "title": "We stay after launch",
+              "text": "We train your team and support the system."
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       },
       {
@@ -5313,22 +5325,34 @@
         "locale": "ar",
         "translationOf": "page_sections:why-royalcore:en",
         "data": {
-          "title": "لماذا ROYALCORE",
+          "title": "لماذا تختار ROYALCORE",
           "items": [
             {
-              "title": "مبني حول عملك",
-              "text": "النظام يتبع عملك، لا العكس."
+              "title": "نبدأ من مشكلتك",
+              "text": "نتعرّف أولاً على طريقة عملك، ثم نقترح النظام."
             },
             {
-              "title": "ثلاث لغات",
-              "text": "الإنجليزية والعربية والكردية، مع اتجاه القراءة الصحيح."
+              "title": "شركة واحدة للعمل كله",
+              "text": "الاستشارة والتصميم والبرمجيات وقواعد البيانات وتحليل البيانات، كلها في مكان واحد."
             },
             {
-              "title": "فريق واحد تتحدث معه",
-              "text": "من يبني نظامك هو من يجيب عن أسئلتك."
+              "title": "مخصّص أو جاهز للاستخدام",
+              "text": "نبني نظاماً لك، أو تشترك في أحد منتجاتنا الجاهزة."
+            },
+            {
+              "title": "كل شيء مكتوب أولاً",
+              "text": "توافق على العمل والمدة والسعر قبل أن نبدأ."
+            },
+            {
+              "title": "ترى التقدّم",
+              "text": "نعرض عليك أجزاءً تعمل أثناء المشروع، وليس في نهايته فقط."
+            },
+            {
+              "title": "نبقى معك بعد الإطلاق",
+              "text": "ندرّب فريقك وندعم النظام."
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       },
       {
@@ -5338,22 +5362,34 @@
         "locale": "ckb",
         "translationOf": "page_sections:why-royalcore:en",
         "data": {
-          "title": "بۆچی ROYALCORE",
+          "title": "بۆچی ROYALCORE هەڵدەبژێریت",
           "items": [
             {
-              "title": "بەپێی کارەکەت",
-              "text": "سیستەمەکە شوێن کارەکەت دەکەوێت، نەک بە پێچەوانەوە."
+              "title": "لە کێشەکەی تۆوە دەست پێ دەکەین",
+              "text": "سەرەتا فێر دەبین چۆن کار دەکەیت، پاشان سیستەمێک پێشنیار دەکەین."
             },
             {
-              "title": "سێ زمان",
-              "text": "ئینگلیزی و عەرەبی و کوردی، بە ئاراستەی خوێندنەوەی دروست."
+              "title": "یەک کۆمپانیا بۆ هەموو کارەکە",
+              "text": "ڕاوێژ، دیزاین، نەرمەکاڵا، بنکەدراوە و شیکاری داتا، هەمووی لە یەک شوێن."
             },
             {
-              "title": "یەک تیم بۆ قسەکردن",
-              "text": "ئەوانەی سیستەمەکەت دروست دەکەن وەڵامی پرسیارەکانیشت دەدەنەوە."
+              "title": "تایبەت بە تۆ یان ئامادە بۆ بەکارهێنان",
+              "text": "سیستەمێکت بۆ دروست دەکەین، یان بەشداری لە یەکێک لە بەرهەمە ئامادەکانمان دەکەیت."
+            },
+            {
+              "title": "سەرەتا هەموو شتێک بە نووسین",
+              "text": "پێش ئەوەی دەست پێ بکەین، تۆ ڕەزامەندی لەسەر کار و کات و نرخ دەدەیت."
+            },
+            {
+              "title": "پێشکەوتنەکە دەبینیت",
+              "text": "لە ماوەی پرۆژەکەدا بەشە کارپێکراوەکانت پیشان دەدەین، نەک تەنها لە کۆتاییدا."
+            },
+            {
+              "title": "دوای دەستپێکردنیش لەگەڵتین",
+              "text": "تیمەکەت ڕادەهێنین و پشتگیری سیستەمەکە دەکەین."
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       },
       {
@@ -5365,23 +5401,47 @@
           "title": "How we work",
           "items": [
             {
-              "title": "We listen",
-              "text": "You show us how you work today."
+              "title": "Listen",
+              "text": "We meet, ask questions and see how you work today.",
+              "receive": "A short summary of the problem and the goal"
             },
             {
-              "title": "We propose",
-              "text": "You receive a clear plan and a quotation."
+              "title": "Plan",
+              "text": "We decide what the system must do and what can wait.",
+              "receive": "A clear list of features"
             },
             {
-              "title": "We build",
-              "text": "You see the work as it grows, and give your opinion."
+              "title": "Agree",
+              "text": "We write the work, the time and the price.",
+              "receive": "A proposal to approve"
             },
             {
-              "title": "We support",
-              "text": "We help your team start, and stay in touch."
+              "title": "Design",
+              "text": "We draw the main screens before we build them.",
+              "receive": "Screens to try and correct"
+            },
+            {
+              "title": "Build",
+              "text": "We build in small parts and show each one.",
+              "receive": "Working parts to review"
+            },
+            {
+              "title": "Test",
+              "text": "We check the system, and your team tries it with real tasks.",
+              "receive": "A list of problems found and fixed"
+            },
+            {
+              "title": "Launch",
+              "text": "We move your data, train your team and switch the system on.",
+              "receive": "A working system and a trained team"
+            },
+            {
+              "title": "Support",
+              "text": "We fix problems and improve the system as you grow.",
+              "receive": "Help after launch"
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       },
       {
@@ -5395,22 +5455,46 @@
           "items": [
             {
               "title": "نستمع",
-              "text": "ترينا كيف تعمل اليوم."
+              "text": "نلتقي بك ونطرح الأسئلة ونرى كيف تعمل اليوم.",
+              "receive": "ملخّص قصير للمشكلة والهدف"
             },
             {
-              "title": "نقترح",
-              "text": "تستلم خطة واضحة وعرض سعر."
+              "title": "نخطّط",
+              "text": "نحدّد ما يجب أن يفعله النظام وما يمكن تأجيله.",
+              "receive": "قائمة واضحة بالمزايا"
+            },
+            {
+              "title": "نتّفق",
+              "text": "نكتب العمل والمدة والسعر.",
+              "receive": "عرض للموافقة عليه"
+            },
+            {
+              "title": "نصمّم",
+              "text": "نرسم الشاشات الرئيسية قبل أن نبنيها.",
+              "receive": "شاشات تجرّبها وتصحّحها"
             },
             {
               "title": "نبني",
-              "text": "ترى العمل وهو ينمو وتبدي رأيك."
+              "text": "نبني على أجزاء صغيرة ونعرض عليك كل جزء.",
+              "receive": "أجزاء تعمل لتراجعها"
+            },
+            {
+              "title": "نختبر",
+              "text": "نفحص النظام، ويجرّبه فريقك في مهام حقيقية.",
+              "receive": "قائمة بالمشكلات التي وُجدت وأُصلحت"
+            },
+            {
+              "title": "نُطلق",
+              "text": "ننقل بياناتك وندرّب فريقك ونشغّل النظام.",
+              "receive": "نظام يعمل وفريق مدرّب"
             },
             {
               "title": "ندعم",
-              "text": "نساعد فريقك على البدء ونبقى على تواصل."
+              "text": "نصلح المشكلات ونطوّر النظام مع نموّ عملك.",
+              "receive": "مساعدة بعد الإطلاق"
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       },
       {
@@ -5424,22 +5508,46 @@
           "items": [
             {
               "title": "گوێ دەگرین",
-              "text": "پیشانمان دەدەیت ئەمڕۆ چۆن کار دەکەیت."
+              "text": "چاومان پێت دەکەوێت، پرسیار دەکەین و دەبینین ئەمڕۆ چۆن کار دەکەیت.",
+              "receive": "پوختەیەکی کورتی کێشەکە و ئامانجەکە"
             },
             {
-              "title": "پێشنیار دەکەین",
-              "text": "پلانێکی ڕوون و نرخێکت پێ دەگات."
+              "title": "پلان دادەنێین",
+              "text": "بڕیار دەدەین سیستەمەکە دەبێت چی بکات و چی دەتوانێت چاوەڕێ بکات.",
+              "receive": "لیستێکی ڕوونی تایبەتمەندییەکان"
             },
             {
-              "title": "دروستی دەکەین",
-              "text": "کارەکە دەبینیت چۆن گەشە دەکات و ڕای خۆت دەدەیت."
+              "title": "ڕێک دەکەوین",
+              "text": "کار و کات و نرخ دەنووسین.",
+              "receive": "پێشنیازێک بۆ پەسەندکردن"
+            },
+            {
+              "title": "دیزاین دەکەین",
+              "text": "پێش دروستکردن، شاشە سەرەکییەکان دەکێشین.",
+              "receive": "شاشەکان بۆ تاقیکردنەوە و ڕاستکردنەوە"
+            },
+            {
+              "title": "دروست دەکەین",
+              "text": "بەش بەش دروستی دەکەین و هەر بەشێکت پیشان دەدەین.",
+              "receive": "بەشە کارپێکراوەکان بۆ پێداچوونەوە"
+            },
+            {
+              "title": "تاقی دەکەینەوە",
+              "text": "سیستەمەکە دەپشکنین و تیمەکەت بە کاری ڕاستەقینە تاقی دەکاتەوە.",
+              "receive": "لیستی ئەو کێشانەی دۆزرانەوە و چارەسەر کران"
+            },
+            {
+              "title": "دەستی پێ دەکەین",
+              "text": "داتاکانت دەگوازینەوە، تیمەکەت ڕادەهێنین و سیستەمەکە دەخەینە کار.",
+              "receive": "سیستەمێکی کارا و تیمێکی ڕاهێنراو"
             },
             {
               "title": "پشتگیری دەکەین",
-              "text": "یارمەتی تیمەکەت دەدەین و لە پەیوەندیدا دەبین."
+              "text": "کێشەکان چارەسەر دەکەین و لەگەڵ گەشەکردنت سیستەمەکە باشتر دەکەین.",
+              "receive": "یارمەتی دوای دەستپێکردن"
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       },
       {
@@ -5519,8 +5627,8 @@
         "locale": "en",
         "data": {
           "title": "Mission",
-          "text": "Your mission in one or two sentences.",
-          "is_placeholder": true
+          "text": "We help businesses simplify their daily work with dependable software, clear advice and ready-to-use systems.",
+          "is_placeholder": false
         }
       },
       {
@@ -5531,8 +5639,8 @@
         "translationOf": "page_sections:mission:en",
         "data": {
           "title": "رسالتنا",
-          "text": "رسالتكم في جملة أو جملتين.",
-          "is_placeholder": true
+          "text": "نساعد الشركات على تبسيط عملها اليومي ببرمجيات يمكن الاعتماد عليها واستشارات واضحة وأنظمة جاهزة للاستخدام.",
+          "is_placeholder": false
         }
       },
       {
@@ -5543,8 +5651,8 @@
         "translationOf": "page_sections:mission:en",
         "data": {
           "title": "ئامانجمان",
-          "text": "ئامانجتان لە یەک یان دوو ڕستەدا.",
-          "is_placeholder": true
+          "text": "یارمەتی کۆمپانیاکان دەدەین کاری ڕۆژانەیان ئاسانتر بکەن، بە نەرمەکاڵای جێی متمانە و ڕاوێژی ڕوون و سیستەمی ئامادە بۆ بەکارهێنان.",
+          "is_placeholder": false
         }
       },
       {
@@ -5591,19 +5699,27 @@
           "title": "Our values",
           "items": [
             {
-              "title": "First value",
-              "text": "What it means in daily work."
+              "title": "Dependable",
+              "text": "We build systems you can rely on every working day."
             },
             {
-              "title": "Second value",
-              "text": "What it means in daily work."
+              "title": "Clear",
+              "text": "We use plain words, so you always know what you are getting."
             },
             {
-              "title": "Third value",
-              "text": "What it means in daily work."
+              "title": "Honest",
+              "text": "We tell you what you need, and what you do not need."
+            },
+            {
+              "title": "Useful",
+              "text": "We choose new technology only when it makes your work better."
+            },
+            {
+              "title": "Responsible",
+              "text": "We treat your business and your data with care."
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       },
       {
@@ -5616,19 +5732,27 @@
           "title": "قيمنا",
           "items": [
             {
-              "title": "القيمة الأولى",
-              "text": "ماذا تعني في العمل اليومي."
+              "title": "الاعتمادية",
+              "text": "نبني أنظمة يمكنك الاعتماد عليها في كل يوم عمل."
             },
             {
-              "title": "القيمة الثانية",
-              "text": "ماذا تعني في العمل اليومي."
+              "title": "الوضوح",
+              "text": "نستخدم كلمات بسيطة، لتعرف دائماً ما الذي تحصل عليه."
             },
             {
-              "title": "القيمة الثالثة",
-              "text": "ماذا تعني في العمل اليومي."
+              "title": "الصدق",
+              "text": "نخبرك بما تحتاج إليه، وبما لا تحتاج إليه."
+            },
+            {
+              "title": "الفائدة",
+              "text": "نختار التقنية الجديدة فقط عندما تجعل عملك أفضل."
+            },
+            {
+              "title": "المسؤولية",
+              "text": "نتعامل مع عملك وبياناتك بعناية."
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       },
       {
@@ -5641,19 +5765,27 @@
           "title": "بەهاکانمان",
           "items": [
             {
-              "title": "بەهای یەکەم",
-              "text": "لە کاری ڕۆژانەدا چی دەگەیەنێت."
+              "title": "جێی متمانە",
+              "text": "سیستەمێک دروست دەکەین کە هەموو ڕۆژێکی کار پشتی پێ ببەستیت."
             },
             {
-              "title": "بەهای دووەم",
-              "text": "لە کاری ڕۆژانەدا چی دەگەیەنێت."
+              "title": "ڕوون",
+              "text": "وشەی سادە بەکار دەهێنین، بۆ ئەوەی هەمیشە بزانیت چی وەردەگریت."
             },
             {
-              "title": "بەهای سێیەم",
-              "text": "لە کاری ڕۆژانەدا چی دەگەیەنێت."
+              "title": "ڕاستگۆ",
+              "text": "پێت دەڵێین پێویستت بە چییە، و پێویستت بە چی نییە."
+            },
+            {
+              "title": "بەسوود",
+              "text": "تەکنەلۆژیای نوێ تەنها کاتێک هەڵدەبژێرین کە کارەکەت باشتر بکات."
+            },
+            {
+              "title": "بەرپرسیار",
+              "text": "بە وریاییەوە مامەڵە لەگەڵ کار و داتاکانت دەکەین."
             }
           ],
-          "is_placeholder": true
+          "is_placeholder": false
         }
       }
     ]

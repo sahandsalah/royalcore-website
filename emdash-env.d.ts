@@ -155,7 +155,7 @@ export interface PageSection {
   status: string;
   title: string;
   text?: string;
-  items?: { "title": string; "text"?: string | null }[];
+  items?: { "title": string; "text"?: string | null; "receive"?: string | null }[];
   is_placeholder?: boolean;
   createdAt: Date;
   updatedAt: Date;

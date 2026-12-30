@@ -17,6 +17,8 @@ const [text, products, custom] = await Promise.all([
   loadList("products", locale, byOrder),
   loadList("services", locale, { where: { slug: "custom-software" } }),
 ]);
+// The page stays hidden until the first product is published.
+if (products.length === 0) return Astro.rewrite("/404");
 // Products that can be used today come first.
 const isReady = (item: (typeof products)[number]) =>
   item.data.product_status === "ready";
@@ -34,13 +36,11 @@ const service = custom[0]?.data;
   />
   <div class="sheet">
     <div>
-      {products.length > 0 && (
-        <Section>
-          {products.map((item) => (
-            <ProductCard locale={locale} item={item} full />
-          ))}
-        </Section>
-      )}
+      <Section>
+        {products.map((item) => (
+          <ProductCard locale={locale} item={item} full />
+        ))}
+      </Section>
       <Call
         locale={locale}
         topic={words.madeForYou}

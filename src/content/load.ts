@@ -139,7 +139,7 @@ export function loadFrame(locals: object, locale: Locale): Promise<SiteFrame> {
     frame = readFrame(locale).catch((error: unknown) => {
       console.error("Could not read the menus", error);
       return {
-        menu: usualLinks(locale, "services", "products", "about"),
+        menu: usualLinks(locale, "services", "about"),
         more: usualLinks(locale, "industries"),
         contact: undefined,
       };
@@ -165,7 +165,8 @@ async function readFrame(locale: Locale): Promise<SiteFrame> {
     getPluginSetting<ContactDetails>(PLUGIN_ID, CONTACT_SETTING),
     database()
       .prepare(
-        `SELECT ${visible("ec_projects")} AS projects,
+        `SELECT ${visible("ec_products")} AS products,
+           ${visible("ec_projects")} AS projects,
            ${visible("ec_articles")} AS insights,
            ${visible("ec_pages", "AND slug = 'privacy'")} AS privacy,
            ${visible("ec_pages", "AND slug = 'about'")} AS about`,
@@ -174,6 +175,7 @@ async function readFrame(locale: Locale): Promise<SiteFrame> {
       .first<Record<HiddenPage, number>>(),
   ]);
   const shown = {
+    products: Boolean(has?.products),
     projects: Boolean(has?.projects),
     insights: Boolean(has?.insights),
     privacy: Boolean(has?.privacy),

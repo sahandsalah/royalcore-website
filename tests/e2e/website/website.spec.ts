@@ -213,3 +213,23 @@ test("the sitemap lists real pages with their language", async ({
     expect(response.status(), address).toBe(200);
   }
 });
+
+test("the approved words of the company are on the pages", async ({ page }) => {
+  await page.goto("/en/");
+  await expect(page.getByText("We start with your problem")).toBeVisible();
+  await expect(page.locator(".steps li")).toHaveCount(8);
+  await expect(page.locator(".steps li").nth(2)).toContainText(
+    "You receive: A proposal to approve",
+  );
+  await page.goto("/en/about");
+  await expect(page.getByText(/simplify their daily work/)).toBeVisible();
+  await expect(page.locator(".rows h3")).toHaveText([
+    "Dependable",
+    "Clear",
+    "Honest",
+    "Useful",
+    "Responsible",
+  ]);
+  // Only the vision still waits for its words.
+  await expect(page.locator("main .example")).toHaveCount(1);
+});

@@ -4,7 +4,8 @@ export interface MenuLink {
 }
 
 /** Pages that stay out of the menus until they have something to show. */
-export type HiddenPage = "projects" | "insights" | "privacy" | "about";
+export type HiddenPage =
+  "products" | "projects" | "insights" | "privacy" | "about";
 
 /** Menu from the admin area, or the usual pages when it is empty. */
 export function chooseMenu(

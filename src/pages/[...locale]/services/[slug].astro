@@ -93,7 +93,7 @@ const quotation = contactPath(locale, "quotation", result.slug);
       )}
       {data.steps && data.steps.length > 0 && (
         <Section title={words.steps}>
-          <Steps items={data.steps} />
+          <Steps locale={locale} items={data.steps} />
         </Section>
       )}
       {products.length > 0 && (

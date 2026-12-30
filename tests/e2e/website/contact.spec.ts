@@ -92,3 +92,20 @@ test("a visitor who sends too much is asked to wait", async ({ page }) => {
   expect(limited).toBe(true);
   await expect(page.locator("#message")).toHaveValue("Example words");
 });
+
+test("damaged and very large forms are refused", async ({
+  request,
+  baseURL,
+}) => {
+  const send = async (type: string, data: string) =>
+    (
+      await request.post("/en/contact", {
+        headers: { Origin: baseURL!, "Content-Type": type },
+        data,
+      })
+    ).status();
+  expect(await send("application/json", "{}")).toBe(400);
+  expect(await send("multipart/form-data; boundary=x", "damaged")).toBe(400);
+  const large = `name=a&message=${"x".repeat(200_000)}`;
+  expect(await send("application/x-www-form-urlencoded", large)).toBe(413);
+});

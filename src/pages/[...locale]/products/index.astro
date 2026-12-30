@@ -3,7 +3,12 @@ import Call from "../../../components/Call.astro";
 import PageTop from "../../../components/PageTop.astro";
 import ProductCard from "../../../components/ProductCard.astro";
 import Section from "../../../components/Section.astro";
-import { byOrder, loadList, loadPageText } from "../../../content/load";
+import {
+  byOrder,
+  loadList,
+  loadPageText,
+  localesWith,
+} from "../../../content/load";
 import { localePath } from "../../../i18n/config";
 import { pageLocale } from "../../../i18n/page";
 import { WORDS } from "../../../i18n/ui";
@@ -18,7 +23,10 @@ const [text, products, custom] = await Promise.all([
   loadList("services", locale, { where: { slug: "custom-software" } }),
 ]);
 // The page stays hidden until the first product is published.
-if (products.length === 0) return Astro.rewrite("/404");
+const available = await localesWith("products");
+if (products.length === 0) {
+  return Astro.rewrite(available.includes("en") ? "/untranslated" : "/404");
+}
 // Products that can be used today come first.
 const isReady = (item: (typeof products)[number]) =>
   item.data.product_status === "ready";
@@ -27,7 +35,7 @@ const title = text?.entry.data.title ?? words.products;
 const service = custom[0]?.data;
 ---
 
-<FixedPage locale={locale} text={text} title={title}>
+<FixedPage locale={locale} text={text} title={title} available={available}>
   <PageTop
     locale={locale}
     title={title}

@@ -676,3 +676,50 @@ test("our screens fit a phone and follow the accessibility rules", async () => {
     ).toEqual([]);
   }
 });
+
+test("every content type can be created, changed, published and deleted", async () => {
+  const required: Record<string, Record<string, unknown>> = {
+    pages: {},
+    services: { summary: "Short" },
+    industries: {},
+    products: { summary: "Short", product_status: "under_development" },
+    projects: { summary: "Short", project_status: "completed" },
+    articles: { summary: "Short" },
+    faqs: { answer: text("Answer") },
+    page_sections: {},
+  };
+  for (const [type, data] of Object.entries(required)) {
+    const made = await api(editor, "POST", `/content/${type}`, {
+      slug: "circle",
+      data: { title: "Circle", ...data },
+    });
+    expect(made.status, `create ${type}`).toBe(201);
+    const item = `/content/${type}/${made.data.item.id}`;
+    const steps = [
+      ["PUT", item, { data: { title: "Changed" } }],
+      ["POST", `${item}/publish`, {}],
+      ["POST", `${item}/unpublish`, {}],
+      ["DELETE", item, undefined],
+      ["POST", `${item}/restore`, {}],
+    ] as const;
+    for (const [method, path, body] of steps) {
+      const { status } = await api(editor, method, path, body);
+      expect(status, `${method} ${path}`).toBe(200);
+    }
+    const kept = await api(editor, "GET", item);
+    expect(kept.data.item.data.title, type).toBe("Changed");
+    expect(kept.data.item.status, type).not.toBe("published");
+    await api(owner, "DELETE", item);
+    const gone = await api(owner, "DELETE", `${item}/permanent`);
+    expect(gone.status, `permanent ${type}`).toBe(200);
+    expect((await api(owner, "GET", item)).status).toBe(404);
+  }
+});
+
+test("search in the admin area works, and is closed to strangers", async ({
+  request,
+}) => {
+  const path = "/_emdash/api/search?q=title";
+  expect((await owner.request.get(path)).status()).toBe(200);
+  expect((await request.get(path)).status()).toBe(404);
+});

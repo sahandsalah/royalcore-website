@@ -145,7 +145,7 @@ It uses the same colors, fonts and form parts, with tighter spacing and tables. 
 - Things to press are at least 44 by 44 px.
 - Pages still work at 200% zoom.
 
-These are design rules. Compliance is tested in Phase 9.
+These are design rules. The test results are in `TESTING_REPORT.md`, section 4.
 
 ## 9. Not known yet
 

@@ -30,6 +30,7 @@ export default defineConfig({
         config: {},
       },
       maxUploadSize: 25 * 1024 * 1024, // The most Workers KV accepts.
+      mcp: false, // No outside programs in the admin area.
       // Our own screens: inquiries, contact details, what is not ready,
       // activity and price plans.
       plugins: [

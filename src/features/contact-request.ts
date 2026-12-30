@@ -59,11 +59,11 @@ export type SendResult =
 
 export async function sendForm(
   request: Request,
+  data: FormData,
   locale: Locale,
   item: AskedItem | null,
   plan: string | null,
 ): Promise<SendResult> {
-  const data = await request.formData();
   // People do not see this field. A program that fills it in is told that the
   // message was sent, so it does not try again.
   if (data.get("website")) return { sent: true };

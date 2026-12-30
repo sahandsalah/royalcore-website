@@ -3,7 +3,12 @@ import Call from "../../../components/Call.astro";
 import PageTop from "../../../components/PageTop.astro";
 import ProjectCards from "../../../components/ProjectCards.astro";
 import Section from "../../../components/Section.astro";
-import { byOrder, loadList, loadPageText } from "../../../content/load";
+import {
+  byOrder,
+  loadList,
+  loadPageText,
+  localesWith,
+} from "../../../content/load";
 import { pageLocale } from "../../../i18n/page";
 import { WORDS } from "../../../i18n/ui";
 import FixedPage from "../../../layouts/FixedPage.astro";
@@ -16,11 +21,14 @@ const [text, projects] = await Promise.all([
   loadList("projects", locale, byOrder),
 ]);
 // The page stays hidden until the first project is published.
-if (projects.length === 0) return Astro.rewrite("/404");
+const available = await localesWith("projects");
+if (projects.length === 0) {
+  return Astro.rewrite(available.includes("en") ? "/untranslated" : "/404");
+}
 const title = text?.entry.data.title ?? words.projects;
 ---
 
-<FixedPage locale={locale} text={text} title={title}>
+<FixedPage locale={locale} text={text} title={title} available={available}>
   <PageTop
     locale={locale}
     title={title}

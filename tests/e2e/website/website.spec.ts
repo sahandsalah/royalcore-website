@@ -127,6 +127,7 @@ test("a page that exists in English only offers the English page", async ({
   );
   // Without a translated project, the list and its menu item stay hidden.
   expect((await page.goto("/ckb/projects"))?.status()).toBe(404);
+  await expect(page.locator("main a")).toHaveAttribute("href", "/en/projects");
   await expect(
     page.locator("a[href='/ckb/projects']:not([data-locale])"),
   ).toHaveCount(0);
@@ -232,4 +233,82 @@ test("the approved words of the company are on the pages", async ({ page }) => {
   ]);
   // Only the vision still waits for its words.
   await expect(page.locator("main .example")).toHaveCount(1);
+});
+
+test("a list names only the languages it exists in", async ({ page }) => {
+  for (const path of ["projects", "insights"]) {
+    await page.goto(`/en/${path}`);
+    await expect(page.locator("link[hreflang=en]")).toHaveCount(1);
+    await expect(page.locator("link[hreflang=ar]")).toHaveCount(0);
+  }
+  await page.goto("/en/products");
+  await expect(page.locator("link[hreflang=ar]")).toHaveCount(1);
+});
+
+test("a shared link shows a picture", async ({ page, request }) => {
+  for (const address of ["/en/", "/ar/products/test-product"]) {
+    await page.goto(address);
+    const picture = await page
+      .locator("meta[property='og:image']")
+      .getAttribute("content");
+    expect(picture, address).toMatch(/^http/);
+    const response = await request.get(new URL(picture!).pathname);
+    expect(response.headers()["content-type"]).toBe("image/jpeg");
+  }
+});
+
+test("headings follow each other without a gap", async ({ page }) => {
+  for (const address of pageList) {
+    await page.goto(address);
+    const levels = await page
+      .locator("h1, h2, h3, h4")
+      .evaluateAll((all) =>
+        all
+          .filter((item) => !item.closest("dialog"))
+          .map((item) => Number(item.tagName[1])),
+      );
+    levels.forEach((level, index) =>
+      expect(level, address).toBeLessThanOrEqual((levels[index - 1] ?? 0) + 1),
+    );
+  }
+});
+
+test("strangers cannot find examples behind the pages", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/");
+  for (const address of [
+    "/_emdash/api/search?q=example",
+    "/_emdash/api/search/suggest?q=example",
+    "/sitemap-pages.xml",
+    "/_emdash/oauth/authorize",
+    "/.well-known/oauth-authorization-server",
+  ]) {
+    const response = await request.get(address);
+    expect(response.status(), address).toBe(404);
+  }
+  const register = await request.post("/_emdash/api/oauth/register", {
+    data: { redirect_uris: ["https://example.com/"], client_name: "x" },
+  });
+  expect(register.status()).toBe(404);
+});
+
+test("the first words of the homepage stay beside the laptop", async ({
+  page,
+}) => {
+  for (const code of LANGUAGES) {
+    for (const width of [1100, 1300, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/${code}/`);
+      const share = await page.locator("h1").evaluate((title) => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        const box = range.getBoundingClientRect();
+        const end = document.dir === "rtl" ? innerWidth - box.left : box.right;
+        return end / innerWidth;
+      });
+      expect(share, `${code} at ${width}`).toBeLessThan(0.45);
+    }
+  }
 });

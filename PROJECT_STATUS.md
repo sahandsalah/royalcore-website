@@ -2,9 +2,9 @@
 
 Updated: 30 December 2026
 
-**Current phase:** Phase 8, Public Website Development
+**Current phase:** Phase 9, Testing and Quality Assurance
 **Status:** Finished and tested, waiting for approval
-**Next phase:** Phase 9, testing and quality assurance (starts only after Phase 8 is approved)
+**Next phase:** Phase 10, deployment preparation and launch (starts only after Phase 9 is approved)
 
 ## Phases
 
@@ -18,8 +18,9 @@ Updated: 30 December 2026
 | 5. Technical architecture | Approved 29 December 2026 |
 | 6. Development foundation | Approved 29 December 2026 |
 | 7. CMS development | Approved 29 December 2026 |
-| 8. Public website development | Waiting for approval |
-| 9 and 10 | Not started |
+| 8. Public website development | Approved 30 December 2026 |
+| 9. Testing and quality assurance | Waiting for approval |
+| 10. Deployment preparation and launch | Not started |
 
 ## Completed work
 
@@ -38,6 +39,7 @@ Updated: 30 December 2026
 - Built the public website (Phase 8): homepage, services, products, projects with case studies, insights, industries, about, contact, privacy, a page for missing translations, and error pages, in three languages. All texts and pictures come from the admin area. The contact form saves messages in the admin area. WhatsApp and email links appear as soon as the owner enters them.
 - Put the finished pages on the locked test website. The owner's account was kept.
 - Added the owner's texts of 30 December 2026: mission, five values, six reasons to choose ROYALCORE, and eight work steps with what the customer receives. The WhatsApp number is entered under Contact details, where the owner can change it.
+- Tested the whole website and the admin area (Phase 9). 9 of 10 problems found are fixed. The results are in `TESTING_REPORT.md`.
 
 ## Approved decisions
 
@@ -66,14 +68,15 @@ Updated: 30 December 2026
 | The owner supplied the mission, the values, the reasons to choose ROYALCORE and the work steps in English. They are real content now | 30 December 2026 |
 | The website address will be `royalcore.ltd` | 30 December 2026 |
 | There are no real products yet. The test product stays on the test website only. The live website has no Products page or menu item until the first real product is published | 30 December 2026 |
+| The public website (Phase 8) is approved | 30 December 2026 |
 
 ## Pending approvals
 
-- Phase 8: the public website
+- Phase 9: the test results
 
 ## Known issues
 
-- **The finished pages need more computing time than the free Cloudflare plan promises:** 11 to 42 ms for each visit, and the plan promises 10 ms. All 300 measured visits worked, but Cloudflare may stop some visits. The plan is to keep ready copies of the pages on the live website, which is only possible with a real domain. If that is not enough, the $5 monthly plan solves it.
+- **The finished pages need more computing time than the free Cloudflare plan promises:** 12 to 44 ms for each visit (median), and the plan promises 10 ms. All 517 requests of the last test worked, but Cloudflare may stop some visits. The plan is to keep ready copies of the pages on the live website, which is only possible with a real domain. If that is not enough, the $5 monthly plan solves it.
 - The check that a person sends the contact form (Cloudflare Turnstile) is prepared but switched off. It needs the final domain, and it could not be tested. The hidden trap field and the limit of 5 messages a minute for each visitor work now.
 - New messages are visible in the admin area only. An email to the owner needs the domain.
 - These texts are examples and carry a label: vision, service details, privacy, the test product, one project and two articles. The live website hides them until they are approved, so it would have few pages today.
@@ -83,7 +86,8 @@ Updated: 30 December 2026
 - Saving and publishing in the admin area use more computing time than the free plan promises (10 ms). All worked in the test, but Cloudflare may stop such a request. If that happens, the $5 monthly plan solves it.
 - The first visit after a quiet time takes 1 to 5 seconds on the test website.
 - Updating the website on Cloudflare still needs a permanent method. The test used a temporary one. This is needed before launch.
-- Only Chromium was tested. Safari, Firefox and real phones are not tested yet.
+- Real phones, the real Safari and a real screen reader are not tested yet. Firefox and the engine of Safari were tested.
+- In Safari's engine on Linux, Arabic words with tanween stand slightly too high. The owner checks this on a real iPhone.
 - All Arabic and Kurdish texts need a check by a native reader before launch. This includes the translations of the owner's texts of 30 December 2026.
 - The admin area has no Sorani Kurdish screens. EmDash's screens are in English or Arabic, and our own screens are in English. Website content in Kurdish works.
 - Editors see the names of the administrator screens in the menu, but the server refuses to open them.

@@ -4,7 +4,7 @@ import ArticleCard from "../../../components/ArticleCard.astro";
 import Call from "../../../components/Call.astro";
 import PageTop from "../../../components/PageTop.astro";
 import Section from "../../../components/Section.astro";
-import { loadList, loadPageText } from "../../../content/load";
+import { loadList, loadPageText, localesWith } from "../../../content/load";
 import { localePath } from "../../../i18n/config";
 import { pageLocale } from "../../../i18n/page";
 import { WORDS } from "../../../i18n/ui";
@@ -20,7 +20,10 @@ const [text, all, categories, tags] = await Promise.all([
   getTaxonomyTerms("tag", { locale }),
 ]);
 // The page stays hidden until the first article is published.
-if (all.length === 0) return Astro.rewrite("/404");
+const available = await localesWith("articles");
+if (all.length === 0) {
+  return Astro.rewrite(available.includes("en") ? "/untranslated" : "/404");
+}
 
 const title = text?.entry.data.title ?? words.insights;
 const filters = [
@@ -42,7 +45,7 @@ const [newest, ...others] = chosen
 const here = localePath(locale, "insights");
 ---
 
-<FixedPage locale={locale} text={text} title={title}>
+<FixedPage locale={locale} text={text} title={title} available={available}>
   <PageTop
     locale={locale}
     title={title}

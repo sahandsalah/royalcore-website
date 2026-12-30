@@ -244,6 +244,7 @@ The foundation ran as a locked test website on the owner's Cloudflare account. T
 | Saving in the admin area (Phase 7) | 20 to 70 ms. Every request worked |
 | Publishing in the admin area (Phase 7) | 65 to 150 ms. Every request worked |
 | Finished pages (Phase 8), about 200 visits | 11 to 42 ms (median of each page), homepage and product page 31 to 33 ms. None was stopped |
+| Finished pages (Phase 9), 517 requests, 20 visitors at the same time | 12 to 44 ms (median of each page), homepage 20 to 25 ms. None was stopped |
 | Contact form (Phase 8) | 7 to 15 ms. The limit stops the 7th message in a row |
 | First visit after a quiet time | Up to 163 ms of processing, and 1 to 5 seconds of waiting |
 | Admin actions | Often 10 to 40 ms, publishing up to 169 ms. All worked |

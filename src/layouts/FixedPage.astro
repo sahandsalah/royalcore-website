@@ -10,8 +10,10 @@ interface Props {
   text: Awaited<ReturnType<typeof loadPageText>>;
   /** Used until the text exists in this language. */
   title: string;
+  /** Languages of a list that is hidden while it is empty. */
+  available?: readonly Locale[];
 }
-const { locale, text, title } = Astro.props;
+const { locale, text, title, available } = Astro.props;
 const seo = text && getSeoMeta(text.entry);
 ---
 
@@ -19,6 +21,7 @@ const seo = text && getSeoMeta(text.entry);
   locale={locale}
   title={seo?.title || title}
   description={seo?.description ?? text?.entry.data.lead}
+  available={available}
   preview={text?.isPreview}
   content={
     (text && {

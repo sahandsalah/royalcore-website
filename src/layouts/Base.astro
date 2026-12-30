@@ -5,6 +5,7 @@ import "@fontsource-variable/vazirmatn";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/site.css";
+import type { ImageMetadata } from "astro";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import Footer from "../components/Footer.astro";
@@ -37,6 +38,12 @@ const {
 } = Astro.props;
 
 const words = WORDS[locale];
+// WhatsApp and others show this picture beside a shared link.
+const pictures = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/share/*.jpg",
+  { eager: true },
+);
+const picture = pictures[`../assets/share/${locale}.jpg`]!.default.src;
 const path = visitedPath(Astro.originPathname);
 const address = (code: Locale) =>
   new URL(localePath(code, path), Astro.url).href;
@@ -51,6 +58,7 @@ const page = createPublicPageContext({
   description,
   canonical: address(locale),
   content,
+  image: new URL(picture, Astro.url).href,
   siteName: "ROYALCORE",
 });
 ---

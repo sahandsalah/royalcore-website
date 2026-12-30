@@ -37,6 +37,19 @@ export async function loadList<T extends Type>(
   return entries.filter(({ data }) => !isHidden(data, siteMode()));
 }
 
+/** Languages in which at least one item of this type can be seen. */
+export async function localesWith(type: "products" | "projects" | "articles") {
+  const { results } = await database()
+    .prepare(
+      `SELECT DISTINCT locale FROM ec_${type}
+       WHERE status = 'published' AND deleted_at IS NULL
+         AND (?1 OR NOT coalesce(is_placeholder, 0))`,
+    )
+    .bind(siteMode() === "live" ? 0 : 1)
+    .all<{ locale: string }>();
+  return results.map(({ locale }) => locale).filter(isLocale);
+}
+
 export const byOrder = { orderBy: { order: "asc" as const } };
 
 /**

@@ -1,5 +1,6 @@
 import { defineMiddleware } from "astro:middleware";
 import { recordRequest, explainUpload } from "./features/admin/requests";
+import { isClosed } from "./features/closed";
 import { personCheckKey } from "./features/environment";
 import { LOCALE_COOKIE } from "./i18n/config";
 import { decideRoute } from "./i18n/routing";
@@ -11,6 +12,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // this code already decided the address and adds the headers.
   if (url.pathname === "/404" || url.pathname === "/untranslated") {
     if (context.originPathname !== url.pathname) return next();
+  }
+  const { user } = context.locals as { user?: object | null };
+  if (!user && isClosed(url.pathname)) {
+    return new Response("Not found", { status: 404 });
   }
   const route = decideRoute(url.pathname, cookies.get(LOCALE_COOKIE)?.value);
 
